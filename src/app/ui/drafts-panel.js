@@ -1,12 +1,27 @@
-import { listDrafts, loadDraft, deleteDraft, setCurrentId, clearCurrentId, getCurrentId, getAutoSave, setAutoSave } from '../draft.js';
-import { importImages } from '../image-upload.js';
+import { listDrafts, loadDraft, saveDraft, deleteDraft, setCurrentId, clearCurrentId, getCurrentId, getAutoSave, setAutoSave } from '../draft.js';
+import { importImages, exportImages } from '../image-upload.js';
 import { dom } from '../dom.js';
 import { showToast } from '../toast.js';
 import { refresh } from './preview.js';
 import { t } from '../i18n.js';
 
+const SIDEBAR_COLLAPSED_KEY = 'mdcard-sidebar-collapsed';
+
 let panelEl = null;
-let isOpen = false;
+
+function isPanelVisible() {
+    return Boolean(panelEl && panelEl.overlay.style.display === 'flex');
+}
+
+export function syncAutoSaveButtons() {
+    const enabled = getAutoSave();
+    if (dom.sidebarAutosave) {
+        dom.sidebarAutosave.classList.toggle('mc__drafts-autosave--on', enabled);
+    }
+    if (panelEl?.autosaveToggle) {
+        panelEl.autosaveToggle.classList.toggle('mc__drafts-autosave--on', enabled);
+    }
+}
 
 function createPanel() {
     if (panelEl) return panelEl;
@@ -35,14 +50,9 @@ function createPanel() {
     autosaveToggle.setAttribute('data-i18n', 'toolbar.autosave');
     autosaveToggle.textContent = t('toolbar.autosave');
     autosaveToggle.addEventListener('click', () => {
-        const enabled = !getAutoSave();
-        setAutoSave(enabled);
-        autosaveToggle.classList.toggle('mc__drafts-autosave--on', enabled);
+        setAutoSave(!getAutoSave());
+        syncAutoSaveButtons();
     });
-    // Set initial state
-    if (getAutoSave()) {
-        autosaveToggle.classList.add('mc__drafts-autosave--on');
-    }
 
     header.appendChild(title);
     header.appendChild(autosaveToggle);
@@ -66,7 +76,8 @@ function createPanel() {
     });
 
     document.body.appendChild(overlay);
-    panelEl = { overlay, panel, listContainer, emptyEl };
+    panelEl = { overlay, panel, listContainer, emptyEl, autosaveToggle };
+    syncAutoSaveButtons();
     return panelEl;
 }
 
@@ -94,6 +105,7 @@ async function handleLoad(draftId) {
     setCurrentId(draftId);
     refresh();
     closeDraftsPanel();
+    await refreshDraftSidebar();
     showToast(t('draft.restored', { title: draft.title }));
 }
 
@@ -104,24 +116,65 @@ async function handleDelete(draftId, title) {
     if (currentId === draftId) {
         clearCurrentId();
     }
-    await renderDraftList();
+    if (isPanelVisible()) {
+        await renderDraftList();
+    }
+    await refreshDraftSidebar();
 }
 
-async function renderDraftList() {
-    const el = panelEl || createPanel();
-    const drafts = await listDrafts();
-    const currentId = getCurrentId();
+function renderDraftItems(listContainer, emptyEl, drafts, currentId, { compact = false } = {}) {
+    if (!listContainer) return;
 
-    el.listContainer.innerHTML = '';
+    listContainer.innerHTML = '';
 
     if (drafts.length === 0) {
-        el.emptyEl.style.display = '';
+        if (emptyEl) emptyEl.style.display = 'block';
         return;
     }
 
-    el.emptyEl.style.display = 'none';
+    if (emptyEl) emptyEl.style.display = 'none';
 
     for (const draft of drafts) {
+        if (compact) {
+            const item = document.createElement('div');
+            item.className = 'mc__sidebar-item';
+            if (draft.id === currentId) {
+                item.classList.add('mc__sidebar-item--active');
+            }
+            item.addEventListener('click', () => handleLoad(draft.id));
+
+            const body = document.createElement('div');
+            body.className = 'mc__sidebar-item__body';
+
+            const titleEl = document.createElement('div');
+            titleEl.className = 'mc__sidebar-item__title';
+            titleEl.textContent = draft.title;
+            titleEl.title = draft.title;
+
+            const timeEl = document.createElement('div');
+            timeEl.className = 'mc__sidebar-item__time';
+            timeEl.textContent = formatTime(draft.updatedAt);
+
+            body.appendChild(titleEl);
+            body.appendChild(timeEl);
+
+            const deleteBtn = document.createElement('button');
+            deleteBtn.type = 'button';
+            deleteBtn.className = 'mc__btn mc__btn--icon mc__sidebar-item__delete';
+            deleteBtn.title = t('draft.delete');
+            deleteBtn.setAttribute('aria-label', t('draft.delete'));
+            deleteBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg>';
+            deleteBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                handleDelete(draft.id, draft.title);
+            });
+
+            item.appendChild(body);
+            item.appendChild(deleteBtn);
+            listContainer.appendChild(item);
+            continue;
+        }
+
         const item = document.createElement('div');
         item.className = 'mc__draft-item';
         if (draft.id === currentId) {
@@ -160,19 +213,94 @@ async function renderDraftList() {
 
         item.appendChild(info);
         item.appendChild(actions);
-        el.listContainer.appendChild(item);
+        listContainer.appendChild(item);
     }
 }
 
+async function renderDraftList() {
+    const el = panelEl || createPanel();
+    try {
+        const drafts = await listDrafts();
+        renderDraftItems(el.listContainer, el.emptyEl, drafts, getCurrentId(), { compact: false });
+    } catch {
+        el.listContainer.innerHTML = '';
+        el.emptyEl.style.display = 'block';
+    }
+    syncAutoSaveButtons();
+}
+
+export async function refreshDraftSidebar() {
+    if (!dom.sidebarList) {
+        syncAutoSaveButtons();
+        return;
+    }
+    try {
+        const drafts = await listDrafts();
+        renderDraftItems(dom.sidebarList, dom.sidebarEmpty, drafts, getCurrentId(), { compact: true });
+    } catch {
+        dom.sidebarList.innerHTML = '';
+        if (dom.sidebarEmpty) dom.sidebarEmpty.style.display = 'block';
+    }
+    syncAutoSaveButtons();
+}
+
+export async function createNewDraft() {
+    if (dom.markdown.value.trim() && getAutoSave()) {
+        try {
+            await saveDraft(dom.markdown.value, exportImages(), getCurrentId());
+        } catch {
+            // IndexedDB unavailable in private mode — continue creating blank draft
+        }
+    }
+    clearCurrentId();
+    importImages([]);
+    dom.markdown.value = '';
+    refresh();
+    await refreshDraftSidebar();
+    dom.markdown.focus();
+    showToast(t('draft.created'));
+}
+
+export function setSidebarCollapsed(collapsed) {
+    dom.workspace?.classList.toggle('mc__workspace--sidebar-collapsed', collapsed);
+    try {
+        localStorage.setItem(SIDEBAR_COLLAPSED_KEY, collapsed ? '1' : '0');
+    } catch {
+        // localStorage unavailable — ignore
+    }
+}
+
+export function toggleDraftSidebar() {
+    const isCollapsed = dom.workspace?.classList.contains('mc__workspace--sidebar-collapsed') ?? false;
+    setSidebarCollapsed(!isCollapsed);
+}
+
+export function initDraftSidebar() {
+    let collapsed = false;
+    try {
+        collapsed = localStorage.getItem(SIDEBAR_COLLAPSED_KEY) === '1';
+    } catch {
+        // localStorage unavailable — keep default expanded state
+    }
+    dom.workspace?.classList.toggle('mc__workspace--sidebar-collapsed', collapsed);
+
+    dom.sidebarNew?.addEventListener('click', createNewDraft);
+    dom.sidebarCollapse?.addEventListener('click', () => setSidebarCollapsed(true));
+    dom.sidebarAutosave?.addEventListener('click', () => {
+        setAutoSave(!getAutoSave());
+        syncAutoSaveButtons();
+    });
+
+    refreshDraftSidebar();
+}
+
 export function openDraftsPanel() {
-    isOpen = true;
     const el = createPanel();
     el.overlay.style.display = 'flex';
     renderDraftList();
 }
 
 export function closeDraftsPanel() {
-    isOpen = false;
     if (panelEl) {
         panelEl.overlay.style.display = 'none';
     }

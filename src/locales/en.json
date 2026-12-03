@@ -164,7 +164,11 @@
     "daysAgo": "{n}d ago",
     "untitled": "Untitled draft",
     "notFound": "Draft not found",
-    "emergency": "Emergency recovered draft"
+    "emergency": "Emergency recovered draft",
+    "new": "New Draft",
+    "collapse": "Collapse sidebar",
+    "expand": "Expand sidebar",
+    "created": "New blank draft created"
   },
   "footer": {
     "links": "Links"

@@ -6,6 +6,7 @@ import { renderPalettes, renderLayouts, renderImageModes, initCollapsibleGroups,
 import { refresh } from './ui/preview.js';
 import { bindEvents } from './ui/toolbar.js';
 import { initSheet } from './ui/sheet.js';
+import { initDraftSidebar, refreshDraftSidebar } from './ui/drafts-panel.js';
 import { t, init as initI18n, onLocaleChange, getLocale } from './i18n.js';
 import { loadDraft, getCurrentId, setCurrentId } from './draft.js';
 import { importImages } from './image-upload.js';
@@ -100,9 +101,11 @@ function init() {
             });
         }
         refresh();
+        refreshDraftSidebar();
     });
 
     bindEvents();
+    initDraftSidebar();
     initSheet();
 }
 

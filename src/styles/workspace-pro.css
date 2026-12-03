@@ -1,0 +1,207 @@
+/* ===========================================================================
+   Workspace Pro — desktop three-column workspace and collapsible draft sidebar
+   =========================================================================== */
+
+/* Default hidden on mobile (<= 768px) and medium viewports (< 1100px) */
+.mc__sidebar {
+    display: none;
+}
+
+/* Medium desktop (769px ~ 1099px): two-column layout, drafts via modal */
+@media (min-width: 769px) and (max-width: 1099px) {
+    .mc__workspace {
+        grid-template-columns: minmax(320px, 1fr) minmax(360px, 1.2fr);
+    }
+}
+
+/* Wide desktop (>= 1100px): three-column layout with collapsible left sidebar */
+@media (min-width: 1100px) {
+    .mc__workspace {
+        grid-template-columns: 220px minmax(340px, 1fr) minmax(420px, 1.3fr);
+    }
+
+    .mc__workspace.mc__workspace--sidebar-collapsed {
+        grid-template-columns: minmax(340px, 1fr) minmax(420px, 1.3fr);
+    }
+
+    .mc__sidebar {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        overflow: hidden;
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .mc__workspace--sidebar-collapsed .mc__sidebar {
+        display: none;
+    }
+}
+
+/* ── Sidebar header & actions ──────────────────────────────────────────── */
+
+.mc__sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--mc-glass-border);
+    flex-shrink: 0;
+}
+
+.mc__sidebar-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--mc-text-primary);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mc__sidebar-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.mc__sidebar-btn {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border-radius: var(--mc-radius-sm);
+    color: var(--mc-text-muted);
+    background: transparent;
+    border: 1px solid transparent;
+    transition: background var(--mc-transition), color var(--mc-transition), border-color var(--mc-transition);
+}
+
+@media (hover: hover) {
+    .mc__sidebar-btn:hover {
+        background: var(--mc-glass-hover);
+        color: var(--mc-text-primary);
+        border-color: var(--mc-glass-border);
+    }
+}
+
+.mc__sidebar-subbar {
+    flex-shrink: 0;
+}
+
+.mc__sidebar-autosave {
+    width: 100%;
+    margin: 0;
+    justify-content: center;
+    font-size: 0.76rem;
+    padding: 5px 10px;
+}
+
+/* ── Sidebar draft list ────────────────────────────────────────────────── */
+
+.mc__sidebar-list {
+    flex: 1;
+    overflow-y: auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--mc-glass-border) transparent;
+}
+
+.mc__sidebar-list::-webkit-scrollbar {
+    width: 5px;
+}
+
+.mc__sidebar-list::-webkit-scrollbar-thumb {
+    background: var(--mc-glass-border);
+    border-radius: var(--mc-radius-xs);
+}
+
+.mc__sidebar-empty {
+    display: none;
+    padding: 24px 8px;
+    text-align: center;
+    color: var(--mc-text-muted);
+    font-size: 0.82rem;
+}
+
+/* ── Compact draft item ────────────────────────────────────────────────── */
+
+.mc__sidebar-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 10px;
+    border-radius: var(--mc-radius-sm);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background var(--mc-transition), border-color var(--mc-transition);
+}
+
+@media (hover: hover) {
+    .mc__sidebar-item:hover {
+        background: var(--mc-glass-hover);
+    }
+}
+
+.mc__sidebar-item--active {
+    background: var(--mc-accent-soft);
+    border-color: rgba(27, 167, 132, 0.35);
+}
+
+.mc__sidebar-item__body {
+    flex: 1;
+    min-width: 0;
+}
+
+.mc__sidebar-item__title {
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--mc-text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.35;
+}
+
+.mc__sidebar-item--active .mc__sidebar-item__title {
+    color: var(--mc-text-secondary);
+    font-weight: 600;
+}
+
+.mc__sidebar-item__time {
+    font-size: 0.72rem;
+    color: var(--mc-text-muted);
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mc__sidebar-item__delete {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    flex-shrink: 0;
+    border-radius: var(--mc-radius-xs);
+    color: var(--mc-danger);
+    background: transparent;
+    border: none;
+    opacity: 0;
+    transition: opacity var(--mc-transition), background var(--mc-transition);
+}
+
+.mc__sidebar-item:hover .mc__sidebar-item__delete,
+.mc__sidebar-item:focus-within .mc__sidebar-item__delete {
+    opacity: 1;
+}
+
+@media (hover: hover) {
+    .mc__sidebar-item__delete:hover {
+        background: var(--mc-danger-alpha);
+    }
+}

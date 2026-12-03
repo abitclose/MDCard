@@ -111,7 +111,25 @@
             </div>
         </header>
 
-        <main class="mc__workspace">
+        <main class="mc__workspace" id="mc-workspace">
+            <aside class="mc__sidebar mc__glass" id="mc-sidebar">
+                <div class="mc__sidebar-header">
+                    <span class="mc__sidebar-title" data-i18n="draft.panelTitle">草稿列表</span>
+                    <div class="mc__sidebar-actions">
+                        <button type="button" class="mc__btn mc__btn--icon mc__sidebar-btn" id="mc-sidebar-new" data-i18n-title="draft.new">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        </button>
+                        <button type="button" class="mc__btn mc__btn--icon mc__sidebar-btn" id="mc-sidebar-collapse" data-i18n-title="draft.collapse">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="mc__sidebar-subbar">
+                    <button type="button" class="mc__btn mc__btn--sm mc__drafts-autosave mc__sidebar-autosave" id="mc-sidebar-autosave" data-i18n="toolbar.autosave">自动保存</button>
+                </div>
+                <div class="mc__sidebar-list" id="mc-sidebar-list"></div>
+                <div class="mc__sidebar-empty" id="mc-sidebar-empty" data-i18n="draft.empty">暂无草稿</div>
+            </aside>
             <section class="mc__editor mc__glass">
                 <textarea class="mc__editor-input" id="mc-markdown" data-i18n-placeholder="editor.placeholder" placeholder="# 在此输入标题&#10;&#10;用 Markdown 编写内容...&#10;&#10;- **粗体** 和 *斜体*&#10;- 列表和 > 引用&#10;&#10;用 === 单独一行强制分页&#10;用 --- 渲染分割线"></textarea>
             </section>

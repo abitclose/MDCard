@@ -164,7 +164,11 @@
     "daysAgo": "{n} 天前",
     "untitled": "未命名草稿",
     "notFound": "草稿不存在或已被删除",
-    "emergency": "已恢复紧急保存的内容"
+    "emergency": "已恢复紧急保存的内容",
+    "new": "新建草稿",
+    "collapse": "收起草稿栏",
+    "expand": "展开草稿栏",
+    "created": "已新建空白草稿"
   },
   "footer": {
     "links": "友情链接"

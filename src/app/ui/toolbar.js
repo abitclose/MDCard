@@ -13,7 +13,7 @@ import { renderPalettes, renderLayouts, renderImageModes, openDrawer, closeDrawe
 import { refresh } from './preview.js';
 import { persist } from '../storage.js';
 import { saveDraft, getCurrentId, setCurrentId, clearCurrentId, getAutoSave } from '../draft.js';
-import { openDraftsPanel } from './drafts-panel.js';
+import { openDraftsPanel, refreshDraftSidebar, toggleDraftSidebar } from './drafts-panel.js';
 import JSZip from 'jszip';
 
 function debounce(fn, ms) {
@@ -129,10 +129,15 @@ export function bindEvents() {
 
     const performAutoSave = async () => {
         const md = dom.markdown.value;
-        if (!md.trim()) { clearCurrentId(); return; }
+        if (!md.trim()) {
+            clearCurrentId();
+            refreshDraftSidebar();
+            return;
+        }
         const currentId = getCurrentId();
         const savedId = await saveDraft(md, exportImages(), currentId);
         if (currentId == null) setCurrentId(savedId);
+        refreshDraftSidebar();
     };
 
     const debouncedAutoSave = debounce(() => {
@@ -275,17 +280,26 @@ export function bindEvents() {
         }
     });
 
-    const handleLoadDemo = () => loadImageModeDemo({
-        textarea: dom.markdown,
-        t,
-        importImages,
-        clearCurrentId,
-        refresh,
-        showToast,
-    });
+    const handleLoadDemo = () => {
+        loadImageModeDemo({
+            textarea: dom.markdown,
+            t,
+            importImages,
+            clearCurrentId,
+            refresh,
+            showToast,
+        });
+        refreshDraftSidebar();
+    };
 
     if (dom.demoBtn) dom.demoBtn.addEventListener('click', handleLoadDemo);
-    dom.draftsBtn.addEventListener('click', openDraftsPanel);
+    dom.draftsBtn.addEventListener('click', () => {
+        if (window.matchMedia('(min-width: 1100px)').matches) {
+            toggleDraftSidebar();
+        } else {
+            openDraftsPanel();
+        }
+    });
 
     // ── Mobile overflow menu ──────────────────────────────────────────────
     const overflowArea = document.getElementById('mc-overflow-area');
