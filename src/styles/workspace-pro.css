@@ -482,3 +482,83 @@
         gap: 16px;
     }
 }
+
+/* ===========================================================================
+   Blockquote Cover Cards (`>` auto-cover syntax)
+   =========================================================================== */
+
+/* Pure-text magazine cover (no card-level image) */
+.mc__card.mc__card--cover:not(.mc__card--has-image) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.mc__card.mc__card--cover:not(.mc__card--has-image) .mc__card-body {
+    width: 100%;
+    text-align: center;
+    position: relative;
+    padding: 18px 0;
+}
+
+.mc__card.mc__card--cover:not(.mc__card--has-image) .mc__card-body::before,
+.mc__card.mc__card--cover:not(.mc__card--has-image) .mc__card-body::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 36px;
+    height: 1.5px;
+    background: var(--c-head);
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+.mc__card.mc__card--cover:not(.mc__card--has-image) .mc__card-body::before {
+    top: 0;
+}
+
+.mc__card.mc__card--cover:not(.mc__card--has-image) .mc__card-body::after {
+    bottom: 0;
+}
+
+.mc__card.mc__card--cover:not(.mc__card--has-image) .mc__card-body > :first-child {
+    margin-top: 0;
+}
+
+.mc__card.mc__card--cover:not(.mc__card--has-image) .mc__card-body h1,
+.mc__card.mc__card--cover:not(.mc__card--has-image) .mc__card-body h2,
+.mc__card.mc__card--cover:not(.mc__card--has-image) .mc__card-body h3 {
+    text-align: center;
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 0.55em;
+}
+
+.mc__card.mc__card--cover:not(.mc__card--has-image) .mc__card-body h1::after {
+    display: none;
+    content: none;
+}
+
+.mc__card.mc__card--cover:not(.mc__card--has-image) .mc__card-body p {
+    text-indent: 0;
+    text-align: center;
+    text-align-last: center;
+    margin-bottom: 0.6em;
+    opacity: 0.86;
+}
+
+.mc__card.mc__card--cover:not(.mc__card--has-image) .mc__card-body > :last-child {
+    margin-bottom: 0;
+}
+
+/* Image-backed cover card */
+.mc__card.mc__card--cover.mc__card--has-image .mc__card-body p {
+    text-indent: 0;
+}
+
+.mc__card.mc__card--cover.mc__card--has-image .mc__card-body > :last-child {
+    margin-bottom: 0;
+}

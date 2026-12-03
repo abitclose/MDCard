@@ -146,7 +146,7 @@
     "card3Caption": "Sunset over the sea",
     "card3Body": "A gently tilted Polaroid frame adds warm analog character to reflections and travel notes.",
     "card4Title": "Switch Image Modes Inline",
-    "card4Body": "Prefix an image's alt text with a mode tag to style any single card:\n\n- `#bg-gradient` full background with bottom gradient\n- `#top-bleed` edge-to-edge top banner\n- `#polaroid-tilt` tilted Polaroid frame\n- `#sticker-br` bottom-right floating sticker"
+    "card4Body": "Prefix an image's alt text with a mode tag to style any single card:\n\n- `> ` blockquote-only card auto-styles as cover\n- `#bg-gradient` full background with bottom gradient\n- `#top-bleed` edge-to-edge top banner\n- `#polaroid-tilt` tilted Polaroid frame\n- `#sticker-br` bottom-right floating sticker"
   },
   "draft": {
     "restored": "Draft \"{title}\" restored",

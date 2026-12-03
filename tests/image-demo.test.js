@@ -3,6 +3,7 @@ import { DEFAULTS } from '../src/app/config.js';
 import { importImages, resolveMarkdown } from '../src/app/image-upload.js';
 import { paginateCards } from '../src/app/paginator.js';
 import { getDemoImages, getDemoMarkdown, loadImageModeDemo } from '../src/app/image-demo.js';
+import { generateTitle } from '../src/app/draft.js';
 
 const MOCK_DICT = {
     'demo.content': '# Default Welcome\n\nDefault onboarding text.',
@@ -61,6 +62,10 @@ describe('image-demo', () => {
         it('produces 4 cards with expected image modes, variants, captions and resolved data URLs', () => {
             importImages(getDemoImages());
             const rawMd = getDemoMarkdown(mockT);
+            expect(rawMd).toContain('![](img:1)\n\n> # Dusk Horizon');
+            expect(rawMd).not.toContain('![#bg-gradient](img:1)');
+            expect(generateTitle(rawMd)).toBe('Dusk Horizon');
+
             const resolvedMd = resolveMarkdown(rawMd);
             const settings = { ...DEFAULTS, imageMode: 'inline' };
 
@@ -68,22 +73,28 @@ describe('image-demo', () => {
             expect(cards).toHaveLength(4);
 
             const expected = [
-                { mode: 'bg', variant: 'gradient' },
-                { mode: 'top', variant: 'bleed' },
-                { mode: 'polaroid', variant: 'tilt' },
-                { mode: 'sticker', variant: 'br' },
+                { mode: 'bg', variant: 'gradient', cover: true },
+                { mode: 'top', variant: 'bleed', cover: false },
+                { mode: 'polaroid', variant: 'tilt', cover: false },
+                { mode: 'sticker', variant: 'br', cover: false },
             ];
 
             cards.forEach((card, idx) => {
                 expect(card.image).not.toBeNull();
                 expect(card.image.mode).toBe(expected[idx].mode);
                 expect(card.image.variant).toBe(expected[idx].variant);
+                expect(card.cover).toBe(expected[idx].cover);
                 expect(card.image.src.startsWith('data:image/svg+xml;base64,')).toBe(true);
                 expect(card.image.src.startsWith('img:')).toBe(false);
             });
 
+            expect(cards[0].html).not.toContain('<blockquote>');
             expect(cards[2].image.caption).toBe(MOCK_DICT['demoCards.card3Caption']);
             expect(cards[2].image.caption.length).toBeGreaterThan(0);
+
+            expect(generateTitle('![](img:1)\n\n> ## Subtitle Cover\n>\n> Notes')).toBe(
+                'Subtitle Cover'
+            );
         });
     });
 

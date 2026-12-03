@@ -34,7 +34,7 @@ export function refresh() {
     const total = store.pages.length;
 
     dom.cards.innerHTML = store.pages.map((page, i) => {
-        const imgClasses = getCardImageClasses(page.image);
+        const imgClasses = getCardImageClasses(page.image, page.cover);
         const imgSlot = renderCardImageSlot(page.image, escHtml);
         const slotH = page.image ? getSlotHeight(fmt, page.image.mode) : 0;
         const styleAttr = slotH > 0 ? ` style="--mc-img-slot-h:${slotH}px"` : '';

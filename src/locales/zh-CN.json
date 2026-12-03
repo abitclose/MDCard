@@ -146,7 +146,7 @@
     "card3Caption": "橘子海与黄昏",
     "card3Body": "微微倾斜的拍立得相框，为随笔和旅行片段保留一份胶片温度。",
     "card4Title": "用图片标签自由切换版式",
-    "card4Body": "在图片的 alt 文本前加上模式标签，即可为单张卡片指定版式：\n\n- `#bg-gradient` 全屏底图底部渐变\n- `#top-bleed` 上图下文通栏出血\n- `#polaroid-tilt` 拍立得微倾相框\n- `#sticker-br` 右下角悬浮贴图"
+    "card4Body": "在图片的 alt 文本前加上模式标签，即可为单张卡片指定版式：\n\n- `> ` 全篇引用开头自动生成封面\n- `#bg-gradient` 全屏底图底部渐变\n- `#top-bleed` 上图下文通栏出血\n- `#polaroid-tilt` 拍立得微倾相框\n- `#sticker-br` 右下角悬浮贴图"
   },
   "draft": {
     "restored": "已恢复草稿「{title}」",

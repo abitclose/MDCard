@@ -146,7 +146,7 @@
     "card3Caption": "夕焼けの海辺",
     "card3Body": "わずかに傾いたポラロイド風の枠が、エッセイや旅の記録に温かみを添えます。",
     "card4Title": "タグでカードごとに画像スタイルを指定",
-    "card4Body": "画像の alt テキスト先頭にタグを書くと、1枚ごとにレイアウトを切り替えられます：\n\n- `#bg-gradient` 全面背景・下部グラデ\n- `#top-bleed` 上画像・フルブリード\n- `#polaroid-tilt` ポラロイド・傾き\n- `#sticker-br` 右下ステッカー"
+    "card4Body": "画像の alt テキスト先頭にタグを書くと、1枚ごとにレイアウトを切り替えられます：\n\n- `> ` 引用のみのカードは自動で表紙化\n- `#bg-gradient` 全面背景・下部グラデ\n- `#top-bleed` 上画像・フルブリード\n- `#polaroid-tilt` ポラロイド・傾き\n- `#sticker-br` 右下ステッカー"
   },
   "draft": {
     "restored": "下書き「{title}」を復元しました",

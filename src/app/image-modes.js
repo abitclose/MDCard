@@ -77,14 +77,11 @@ export function resolveVariant(modeObj, variant) {
 }
 
 /**
- * Parse whitelist `#mode` or `#mode-variant` tag from image alt text.
- * Non-whitelisted `#tags` are preserved untouched in the caption.
+ * Locate the first whitelisted `#mode` or `#mode-variant` tag in alt text.
  * @param {string} alt
- * @param {string} [globalMode=DEFAULT_IMAGE_MODE]
- * @param {string} [globalVariant='']
- * @returns {{ mode: string, variant: string, caption: string }}
+ * @returns {{ match: RegExpExecArray, fullTag: string, modeObj: typeof IMAGE_MODES[number], variantId: string, rawAlt: string } | null}
  */
-export function resolveImageSpec(alt, globalMode = DEFAULT_IMAGE_MODE, globalVariant = '') {
+function findExplicitImageTag(alt) {
     const rawAlt = typeof alt === 'string' ? alt : '';
     const tagPattern = /(?:^|\s)(#([a-zA-Z0-9]+)(?:-([a-zA-Z0-9]+))?)(?=$|\s)/g;
 
@@ -101,6 +98,35 @@ export function resolveImageSpec(alt, globalMode = DEFAULT_IMAGE_MODE, globalVar
             continue;
         }
 
+        return { match, fullTag, modeObj, variantId, rawAlt };
+    }
+
+    return null;
+}
+
+/**
+ * Check whether alt text explicitly contains a whitelisted `#mode` or `#mode-variant` tag.
+ * @param {string} alt
+ * @returns {boolean}
+ */
+function hasExplicitImageTag(alt) {
+    return findExplicitImageTag(alt) !== null;
+}
+
+/**
+ * Parse whitelist `#mode` or `#mode-variant` tag from image alt text.
+ * Non-whitelisted `#tags` are preserved untouched in the caption.
+ * @param {string} alt
+ * @param {string} [globalMode=DEFAULT_IMAGE_MODE]
+ * @param {string} [globalVariant='']
+ * @returns {{ mode: string, variant: string, caption: string }}
+ */
+export function resolveImageSpec(alt, globalMode = DEFAULT_IMAGE_MODE, globalVariant = '') {
+    const rawAlt = typeof alt === 'string' ? alt : '';
+    const found = findExplicitImageTag(rawAlt);
+
+    if (found) {
+        const { match, fullTag, modeObj, variantId } = found;
         const tagStart = match.index + match[0].indexOf(fullTag);
         const tagEnd = tagStart + fullTag.length;
         const caption = (rawAlt.slice(0, tagStart) + ' ' + rawAlt.slice(tagEnd))
@@ -179,12 +205,149 @@ function serializeNodes(nodes) {
 }
 
 /**
+ * Check whether a DOM node is a `<blockquote>` element.
+ * @param {Node} node
+ * @returns {boolean}
+ */
+function isBlockquoteNode(node) {
+    return node.nodeType === Node.ELEMENT_NODE && /** @type {HTMLElement} */ (node).tagName === 'BLOCKQUOTE';
+}
+
+/**
+ * Check whether the given nodes + image form a cover card candidate.
+ * @param {Node[]} nodes
+ * @param {{ src: string, alt: string, caption: string, mode: string, variant: string } | null} image
+ * @param {string} globalMode
+ * @param {string} globalVariant
+ * @returns {boolean}
+ */
+function isCoverCandidate(nodes, image, globalMode, globalVariant) {
+    const meaningful = nodes.filter(n => !(n.nodeType === Node.TEXT_NODE && !n.textContent.trim()));
+    if (image !== null) {
+        return meaningful.length >= 1 && meaningful.every(isBlockquoteNode);
+    }
+
+    const imgNodes = [];
+    const bqNodes = [];
+    for (const n of meaningful) {
+        if (extractStandaloneImage(n)) {
+            imgNodes.push(n);
+        } else if (isBlockquoteNode(n)) {
+            bqNodes.push(n);
+        } else {
+            return false;
+        }
+    }
+
+    if (bqNodes.length === 0 || imgNodes.length > 1) return false;
+    if (imgNodes.length === 1) {
+        const imgEl = extractStandaloneImage(imgNodes[0]);
+        const rawAlt = imgEl ? imgEl.getAttribute('alt') || '' : '';
+        if (hasExplicitImageTag(rawAlt) && resolveImageSpec(rawAlt, globalMode, globalVariant).mode === 'inline') {
+            return false;
+        }
+        return true;
+    }
+
+    const inner = bqNodes.map(n => /** @type {HTMLElement} */ (n).innerHTML).join('');
+    return inner.trim().length > 0;
+}
+
+/**
+ * Finalize a logical card chunk, applying `>` cover detection, `<blockquote>` unwrapping,
+ * and automatic `bg-gradient` upgrade for untagged cover images.
+ * @param {Node[]} nodes
+ * @param {{ src: string, alt: string, caption: string, mode: string, variant: string } | null} image
+ * @param {string} globalMode
+ * @param {string} globalVariant
+ * @returns {{ html: string, image: { src: string, alt: string, caption: string, mode: string, variant: string } | null, cover?: boolean } | null}
+ */
+function finalizeChunk(nodes, image, globalMode, globalVariant) {
+    const meaningful = nodes.filter(n => !(n.nodeType === Node.TEXT_NODE && !n.textContent.trim()));
+
+    if (image !== null) {
+        if (meaningful.length >= 1 && meaningful.every(isBlockquoteNode)) {
+            const inner = meaningful.map(n => /** @type {HTMLElement} */ (n).innerHTML).join('');
+            const finalImage = hasExplicitImageTag(image.alt)
+                ? image
+                : { ...image, mode: 'bg', variant: 'gradient' };
+            return {
+                html: inner.trim() ? inner : '',
+                image: finalImage,
+                cover: true,
+            };
+        }
+
+        return {
+            html: serializeNodes(nodes),
+            image,
+        };
+    }
+
+    const imgNodes = [];
+    const bqNodes = [];
+    const otherNodes = [];
+    for (const n of meaningful) {
+        if (extractStandaloneImage(n)) {
+            imgNodes.push(n);
+        } else if (isBlockquoteNode(n)) {
+            bqNodes.push(n);
+        } else {
+            otherNodes.push(n);
+        }
+    }
+
+    if (otherNodes.length === 0 && bqNodes.length >= 1 && imgNodes.length === 1) {
+        const imgEl = extractStandaloneImage(imgNodes[0]);
+        const rawAlt = imgEl ? imgEl.getAttribute('alt') || '' : '';
+        const explicitInline =
+            hasExplicitImageTag(rawAlt) &&
+            resolveImageSpec(rawAlt, globalMode, globalVariant).mode === 'inline';
+
+        if (!explicitInline && imgEl) {
+            const inner = bqNodes.map(n => /** @type {HTMLElement} */ (n).innerHTML).join('');
+            const upgradedImage = {
+                src: imgEl.getAttribute('src') || '',
+                alt: rawAlt,
+                caption: rawAlt.trim(),
+                mode: 'bg',
+                variant: 'gradient',
+            };
+            return {
+                html: inner.trim() ? inner : '',
+                image: upgradedImage,
+                cover: true,
+            };
+        }
+    }
+
+    if (otherNodes.length === 0 && bqNodes.length >= 1 && imgNodes.length === 0) {
+        const inner = bqNodes.map(n => /** @type {HTMLElement} */ (n).innerHTML).join('');
+        if (!inner.trim()) return null;
+        return {
+            html: inner,
+            image: null,
+            cover: true,
+        };
+    }
+
+    if (meaningful.length === 0) {
+        return null;
+    }
+
+    return {
+        html: serializeNodes(nodes),
+        image: null,
+    };
+}
+
+/**
  * Split rendered section HTML into logical card chunks enforcing one-image-per-card
- * for non-inline image modes.
+ * for non-inline image modes and `>` cover card detection.
  * @param {string} html
  * @param {string} [globalMode=DEFAULT_IMAGE_MODE]
  * @param {string} [globalVariant='']
- * @returns {Array<{ html: string, image: { src: string, alt: string, caption: string, mode: string, variant: string } | null }>}
+ * @returns {Array<{ html: string, image: { src: string, alt: string, caption: string, mode: string, variant: string } | null, cover?: boolean }>}
  */
 export function splitSectionByCardImage(html, globalMode = DEFAULT_IMAGE_MODE, globalVariant = '') {
     if (!html || !html.trim()) return [];
@@ -205,30 +368,46 @@ export function splitSectionByCardImage(html, globalMode = DEFAULT_IMAGE_MODE, g
         if (img) {
             const rawAlt = img.getAttribute('alt') || '';
             const spec = resolveImageSpec(rawAlt, globalMode, globalVariant);
+            const explicitInline = hasExplicitImageTag(rawAlt) && spec.mode === 'inline';
+            const hasPriorStandaloneImg = currentNodes.some(n => extractStandaloneImage(n) !== null);
+            const alreadyHasImage = currentImage !== null || hasPriorStandaloneImg;
+
+            if (alreadyHasImage) {
+                const priorIsCover = isCoverCandidate(
+                    currentNodes,
+                    currentImage,
+                    globalMode,
+                    globalVariant
+                );
+                const shouldFlush = spec.mode !== 'inline' || (priorIsCover && !explicitInline);
+
+                if (shouldFlush) {
+                    const finalized = finalizeChunk(
+                        currentNodes,
+                        currentImage,
+                        globalMode,
+                        globalVariant
+                    );
+                    if (finalized) {
+                        chunks.push(finalized);
+                    }
+                    currentNodes = [];
+                    currentImage = null;
+                }
+            }
 
             if (spec.mode === 'inline') {
                 currentNodes.push(node);
                 continue;
             }
 
-            const imageObj = {
+            currentImage = {
                 src: img.getAttribute('src') || '',
                 alt: rawAlt,
                 caption: spec.caption,
                 mode: spec.mode,
                 variant: spec.variant,
             };
-
-            if (currentImage) {
-                chunks.push({
-                    html: serializeNodes(currentNodes),
-                    image: currentImage,
-                });
-                currentNodes = [];
-                currentImage = imageObj;
-            } else {
-                currentImage = imageObj;
-            }
             continue;
         }
 
@@ -236,27 +415,33 @@ export function splitSectionByCardImage(html, globalMode = DEFAULT_IMAGE_MODE, g
     }
 
     if (currentNodes.length > 0 || currentImage) {
-        chunks.push({
-            html: serializeNodes(currentNodes),
-            image: currentImage,
-        });
+        const finalized = finalizeChunk(currentNodes, currentImage, globalMode, globalVariant);
+        if (finalized) {
+            chunks.push(finalized);
+        }
     }
 
     return chunks;
 }
 
 /**
- * Build semantic CSS classes for a card carrying an extracted image.
+ * Build semantic CSS classes for a card carrying an extracted image or cover flag.
  * @param {{ mode: string, variant?: string } | null | undefined} image
+ * @param {boolean} [isCover=false]
  * @returns {string}
  */
-export function getCardImageClasses(image) {
-    if (!image || image.mode === 'inline') return '';
-    let cls = `mc__card--has-image mc__card--img-${image.mode}`;
-    if (image.variant) {
-        cls += ` mc__card--img-${image.mode}-${image.variant}`;
+export function getCardImageClasses(image, isCover = false) {
+    const classes = [];
+    if (isCover) {
+        classes.push('mc__card--cover');
     }
-    return cls;
+    if (image && image.mode !== 'inline') {
+        classes.push('mc__card--has-image', `mc__card--img-${image.mode}`);
+        if (image.variant) {
+            classes.push(`mc__card--img-${image.mode}-${image.variant}`);
+        }
+    }
+    return classes.join(' ');
 }
 
 /**

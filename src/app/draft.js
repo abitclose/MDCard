@@ -28,11 +28,27 @@ function openDB() {
 
 export function generateTitle(md) {
     if (!md) return null;
-    const headingMatch = md.match(/^#\s+(.+)/m);
+    const headingMatch = md.match(/^(?:>\s*)?#\s+(.+)/m);
     if (headingMatch) return headingMatch[1].trim().slice(0, 60);
-    const firstLine = md.trim().split('\n')[0];
-    if (firstLine) return firstLine.slice(0, 30) || firstLine;
-    return null;
+
+    const lines = md
+        .trim()
+        .split('\n')
+        .map((line) => line.trim())
+        .filter(Boolean);
+    if (lines.length === 0) return null;
+
+    for (const line of lines) {
+        if (/^!\[[^\]]*\]\([^)]+\)$/.test(line) || /^===$/.test(line)) {
+            continue;
+        }
+        const cleaned = line.replace(/^(?:>\s*)+/, '').replace(/^#+\s*/, '').trim();
+        if (cleaned) {
+            return cleaned.slice(0, 30);
+        }
+    }
+
+    return lines[0].slice(0, 30) || lines[0];
 }
 
 export async function saveDraft(md, images, id) {

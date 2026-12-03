@@ -245,14 +245,151 @@ describe('image-modes', () => {
     });
   });
 
+  describe('cover syntax (>)', () => {
+    it('should upgrade untagged standalone image + blockquote to bg/gradient cover in inline mode and unwrap blockquote', () => {
+      const htmlBefore = '<p><img src="img:1" alt="Sunset"></p><blockquote><h1>Cover Title</h1><p>Subtitle</p></blockquote>';
+      const chunksBefore = splitSectionByCardImage(htmlBefore, 'inline', '');
+      expect(chunksBefore).toHaveLength(1);
+      expect(chunksBefore[0]).toEqual({
+        html: '<h1>Cover Title</h1><p>Subtitle</p>',
+        image: {
+          src: 'img:1',
+          alt: 'Sunset',
+          caption: 'Sunset',
+          mode: 'bg',
+          variant: 'gradient',
+        },
+        cover: true,
+      });
+      expect(chunksBefore[0].html).not.toContain('<blockquote>');
+
+      const htmlAfter = '<blockquote><h1>Cover After</h1></blockquote><p><img src="img:2" alt=""></p>';
+      const chunksAfter = splitSectionByCardImage(htmlAfter, 'inline', '');
+      expect(chunksAfter).toHaveLength(1);
+      expect(chunksAfter[0].cover).toBe(true);
+      expect(chunksAfter[0].image).toMatchObject({ src: 'img:2', mode: 'bg', variant: 'gradient' });
+      expect(chunksAfter[0].html).toBe('<h1>Cover After</h1>');
+    });
+
+    it('should detect pure text blockquote cover without image and unwrap blockquote', () => {
+      const html = '<blockquote><h1>Magazine Issue 04</h1><p>Autumn Notes</p></blockquote>';
+      const chunks = splitSectionByCardImage(html, 'inline', '');
+      expect(chunks).toHaveLength(1);
+      expect(chunks[0]).toEqual({
+        html: '<h1>Magazine Issue 04</h1><p>Autumn Notes</p>',
+        image: null,
+        cover: true,
+      });
+    });
+
+    it('should merge adjacent blockquotes when blank line omits > into a single cover', () => {
+      const html = '<blockquote><h1>Main Title</h1></blockquote>\n<blockquote><p>Second Quote Block</p></blockquote>';
+      const chunks = splitSectionByCardImage(html, 'inline', '');
+      expect(chunks).toHaveLength(1);
+      expect(chunks[0]).toEqual({
+        html: '<h1>Main Title</h1><p>Second Quote Block</p>',
+        image: null,
+        cover: true,
+      });
+    });
+
+    it('should respect explicit #mode-variant tags on cover images while upgrading untagged global modes', () => {
+      const blurHtml = '<p><img src="img:1" alt="#bg-blur Misty"></p><blockquote><h1>Blur Cover</h1></blockquote>';
+      const blurChunks = splitSectionByCardImage(blurHtml, 'inline', '');
+      expect(blurChunks).toHaveLength(1);
+      expect(blurChunks[0]).toEqual({
+        html: '<h1>Blur Cover</h1>',
+        image: {
+          src: 'img:1',
+          alt: '#bg-blur Misty',
+          caption: 'Misty',
+          mode: 'bg',
+          variant: 'blur',
+        },
+        cover: true,
+      });
+
+      const polaroidHtml = '<p><img src="img:2" alt="#polaroid-straight Trip"></p><blockquote><h1>Polaroid Cover</h1></blockquote>';
+      const polaroidChunks = splitSectionByCardImage(polaroidHtml, 'inline', '');
+      expect(polaroidChunks).toHaveLength(1);
+      expect(polaroidChunks[0].cover).toBe(true);
+      expect(polaroidChunks[0].image).toMatchObject({
+        src: 'img:2',
+        caption: 'Trip',
+        mode: 'polaroid',
+        variant: 'straight',
+      });
+
+      const globalTopUntagged = '<p><img src="img:3" alt=""></p><blockquote><h1>Auto Upgrade</h1></blockquote>';
+      const topChunks = splitSectionByCardImage(globalTopUntagged, 'top', 'inset');
+      expect(topChunks).toHaveLength(1);
+      expect(topChunks[0].cover).toBe(true);
+      expect(topChunks[0].image).toMatchObject({
+        src: 'img:3',
+        mode: 'bg',
+        variant: 'gradient',
+      });
+
+      const explicitInline = '<p><img src="img:4" alt="#inline Keep"></p><blockquote><p>Not upgraded</p></blockquote>';
+      const inlineChunks = splitSectionByCardImage(explicitInline, 'top', 'bleed');
+      expect(inlineChunks).toHaveLength(1);
+      expect(inlineChunks[0].image).toBeNull();
+      expect(inlineChunks[0].cover).toBeUndefined();
+      expect(inlineChunks[0].html).toContain('<blockquote>');
+    });
+
+    it('should split cover card and subsequent image card even without === separator', () => {
+      const html =
+        '<p><img src="img:1" alt=""></p><blockquote><h1>Cover</h1></blockquote>' +
+        '<p><img src="img:2" alt="#top-bleed"></p><h2>Section Two</h2>';
+      const chunks = splitSectionByCardImage(html, 'inline', '');
+      expect(chunks).toHaveLength(2);
+      expect(chunks[0]).toEqual({
+        html: '<h1>Cover</h1>',
+        image: {
+          src: 'img:1',
+          alt: '',
+          caption: '',
+          mode: 'bg',
+          variant: 'gradient',
+        },
+        cover: true,
+      });
+      expect(chunks[1]).toEqual({
+        html: '<h2>Section Two</h2>',
+        image: {
+          src: 'img:2',
+          alt: '#top-bleed',
+          caption: '',
+          mode: 'top',
+          variant: 'bleed',
+        },
+      });
+    });
+
+    it('should not treat normal mixed headings/paragraphs + blockquote as a cover card', () => {
+      const html = '<h1>Article Heading</h1><p>Intro paragraph</p><blockquote><p>Regular quote</p></blockquote>';
+      const chunks = splitSectionByCardImage(html, 'inline', '');
+      expect(chunks).toHaveLength(1);
+      expect(chunks[0].cover).toBeUndefined();
+      expect(chunks[0].html).toContain('<blockquote><p>Regular quote</p></blockquote>');
+    });
+
+    it('should safely ignore empty blockquote without image', () => {
+      expect(splitSectionByCardImage('<blockquote>\n</blockquote>', 'inline', '')).toEqual([]);
+      expect(splitSectionByCardImage('<blockquote>   </blockquote>', 'inline', '')).toEqual([]);
+    });
+  });
+
   describe('getCardImageClasses', () => {
-    it('should return empty string for null or inline image', () => {
+    it('should return empty string for null or inline image when not cover', () => {
       expect(getCardImageClasses(null)).toBe('');
       expect(getCardImageClasses(undefined)).toBe('');
       expect(getCardImageClasses({ mode: 'inline', variant: '' })).toBe('');
+      expect(getCardImageClasses(null, false)).toBe('');
     });
 
-    it('should return semantic mode and variant classes', () => {
+    it('should return semantic mode, variant, and optional cover classes', () => {
       expect(getCardImageClasses({ mode: 'top', variant: 'inset' })).toBe(
         'mc__card--has-image mc__card--img-top mc__card--img-top-inset'
       );
@@ -261,6 +398,11 @@ describe('image-modes', () => {
       );
       expect(getCardImageClasses({ mode: 'bg', variant: '' })).toBe(
         'mc__card--has-image mc__card--img-bg'
+      );
+      expect(getCardImageClasses(null, true)).toBe('mc__card--cover');
+      expect(getCardImageClasses({ mode: 'inline', variant: '' }, true)).toBe('mc__card--cover');
+      expect(getCardImageClasses({ mode: 'bg', variant: 'gradient' }, true)).toBe(
+        'mc__card--cover mc__card--has-image mc__card--img-bg mc__card--img-bg-gradient'
       );
     });
   });

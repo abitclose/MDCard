@@ -11,7 +11,7 @@ const UNSPLITTABLE_TAGS = new Set(['H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'HR']);
  * @param {import('./config.js').DEFAULTS} s - Current style settings
  * @param {Function} [onWarn] - Callback when an image exceeds page height
  * @param {string} [tplClass] - Template CSS class for accurate measurement
- * @returns {Array<{ html: string, image: { src: string, alt: string, caption: string, mode: string, variant: string } | null }>}
+ * @returns {Array<{ html: string, image: { src: string, alt: string, caption: string, mode: string, variant: string } | null, cover: boolean }>}
  */
 export function paginateCards(raw, fmt, s, onWarn, tplClass) {
     if (!raw.trim()) return [];
@@ -37,8 +37,11 @@ export function paginateCards(raw, fmt, s, onWarn, tplClass) {
         const chunks = splitSectionByCardImage(secHtml, globalMode, globalVariant);
 
         for (const chunk of chunks) {
+            const isCover = Boolean(chunk.cover);
+            probe.classList.toggle('mc__card--cover', isCover);
+
             if (!chunk.html.trim() && chunk.image) {
-                cards.push({ html: '', image: chunk.image });
+                cards.push({ html: '', image: chunk.image, cover: isCover });
                 continue;
             }
 
@@ -50,6 +53,7 @@ export function paginateCards(raw, fmt, s, onWarn, tplClass) {
                 cards.push({
                     html: secPages[i],
                     image: i === 0 ? chunk.image : null,
+                    cover: i === 0 ? isCover : false,
                 });
             }
         }

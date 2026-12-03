@@ -170,8 +170,12 @@ export function getDemoImages() {
  * @returns {string}
  */
 export function getDemoMarkdown(t) {
+    const card1Lines = String(t('demoCards.card1Body') || '')
+        .split('\n')
+        .map(line => (line.trim() ? `> ${line}` : '>'))
+        .join('\n');
     const cards = [
-        `![#bg-gradient](img:1)\n\n# ${t('demoCards.card1Title')}\n\n${t('demoCards.card1Body')}`,
+        `![](img:1)\n\n> # ${t('demoCards.card1Title')}\n>\n${card1Lines}`,
         `![#top-bleed](img:2)\n\n## ${t('demoCards.card2Title')}\n\n${t('demoCards.card2Body')}`,
         `![#polaroid-tilt ${t('demoCards.card3Caption')}](img:3)\n\n${t('demoCards.card3Body')}`,
         `![#sticker-br](img:4)\n\n## ${t('demoCards.card4Title')}\n\n${t('demoCards.card4Body')}`,

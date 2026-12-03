@@ -223,5 +223,53 @@ describe('paginator', () => {
         }
       }
     });
+
+    it('should set cover: true on blockquote cover cards and cover: false on overflow continuation pages', async () => {
+      const { paginateCards } = await import('../src/app/paginator.js');
+
+      const singleMd = '> # Cover Heading\n>\n> Short subtitle\n\n===\n\n# Normal Page\n\nBody text';
+      const singleCards = paginateCards(singleMd, 'portrait', createMockSettings({ imageMode: 'inline' }));
+      expect(singleCards).toHaveLength(2);
+      expect(singleCards[0].cover).toBe(true);
+      expect(singleCards[0].html).not.toContain('<blockquote>');
+      expect(singleCards[0].html).toContain('Cover Heading');
+      expect(singleCards[1].cover).toBe(false);
+
+      const originalDesc = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'scrollHeight');
+      Object.defineProperty(HTMLElement.prototype, 'scrollHeight', {
+        configurable: true,
+        get() {
+          const pCount = this.querySelectorAll ? this.querySelectorAll('p').length : 0;
+          return pCount * 100;
+        },
+      });
+
+      try {
+        const overflowCoverMd =
+          '![](img:cover)\n\n> # Long Cover\n>\n> Line 1\n>\n> Line 2\n>\n> Line 3\n>\n> Line 4\n>\n> Line 5';
+        const overflowCards = paginateCards(
+          overflowCoverMd,
+          'portrait',
+          createMockSettings({ imageMode: 'inline' }),
+        );
+        expect(overflowCards.length).toBeGreaterThan(1);
+        expect(overflowCards[0].cover).toBe(true);
+        expect(overflowCards[0].image).toMatchObject({
+          src: 'img:cover',
+          mode: 'bg',
+          variant: 'gradient',
+        });
+        for (let i = 1; i < overflowCards.length; i++) {
+          expect(overflowCards[i].cover).toBe(false);
+          expect(overflowCards[i].image).toBeNull();
+        }
+      } finally {
+        if (originalDesc) {
+          Object.defineProperty(HTMLElement.prototype, 'scrollHeight', originalDesc);
+        } else {
+          delete HTMLElement.prototype.scrollHeight;
+        }
+      }
+    });
   });
 });
