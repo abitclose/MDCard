@@ -9,18 +9,39 @@ import domtoimage from 'dom-to-image-more';
  */
 export async function renderToImage(cardEl, fmt) {
     const cfg = FORMATS[fmt];
-    const scale = cfg.w / cfg.pw;
+    const pw = cardEl && cardEl.offsetWidth > 0 ? cardEl.offsetWidth : cfg.pw;
+    const scale = cfg.w / pw;
+    const ph = cfg.h / scale;
+
+    let hasBorder = false;
+    if (cardEl && typeof getComputedStyle === 'function') {
+        try {
+            const computed = getComputedStyle(cardEl);
+            hasBorder = [
+                computed.borderTopWidth,
+                computed.borderRightWidth,
+                computed.borderBottomWidth,
+                computed.borderLeftWidth,
+            ].some((w) => (parseFloat(w) || 0) > 0);
+        } catch {
+            hasBorder = false;
+        }
+    }
 
     const options = {
         width: cfg.w,
         height: cfg.h,
         style: {
+            width: `${pw}px`,
+            height: `${ph}px`,
             transform: `scale(${scale})`,
             transformOrigin: 'top left',
         },
         onclone(clone) {
-            clone.style.overflow = 'visible';
-            clone.style.border = 'none';
+            clone.style.overflow = 'hidden';
+            if (!hasBorder) {
+                clone.style.border = 'none';
+            }
             clone.style.outline = 'none';
             clone.style.boxShadow = 'none';
         },

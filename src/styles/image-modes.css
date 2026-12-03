@@ -183,6 +183,16 @@
     color: #ffffff;
 }
 
+.mc__card--img-bg-dark .mc__card-body h1,
+.mc__card--img-bg-gradient .mc__card-body h1 {
+    border-bottom-color: rgba(255, 255, 255, 0.35);
+}
+
+.mc__card--img-bg-dark .mc__card-body h1::after,
+.mc__card--img-bg-gradient .mc__card-body h1::after {
+    background: rgba(255, 255, 255, 0.55);
+}
+
 .mc__card--img-bg-dark .mc__card-body ul > li::before,
 .mc__card--img-bg-dark .mc__card-body ol > li::before,
 .mc__card--img-bg-gradient .mc__card-body ul > li::before,

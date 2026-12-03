@@ -1,7 +1,153 @@
-import { describe, it, expect } from 'vitest';
-import { dataUrlToBlob, triggerDownload } from '../src/app/renderer.js';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
+
+vi.mock('dom-to-image-more', () => ({
+  default: {
+    toPng: vi.fn(),
+  },
+}));
+
+import domtoimage from 'dom-to-image-more';
+import { FORMATS } from '../src/app/config.js';
+import { renderToImage, dataUrlToBlob, triggerDownload } from '../src/app/renderer.js';
 
 describe('renderer', () => {
+  describe('renderToImage', () => {
+    beforeEach(() => {
+      domtoimage.toPng.mockReset();
+      domtoimage.toPng.mockResolvedValue('data:image/png;base64,MOCK');
+    });
+
+    it.each(['portrait', 'story', 'square', 'wide'])(
+      'should pass explicit preview dimensions and scale for %s format',
+      async (fmt) => {
+        const cfg = FORMATS[fmt];
+        const cardEl = document.createElement('div');
+        Object.defineProperty(cardEl, 'offsetWidth', {
+          value: cfg.pw,
+          configurable: true,
+        });
+
+        const result = await renderToImage(cardEl, fmt);
+
+        expect(result).toBe('data:image/png;base64,MOCK');
+        expect(domtoimage.toPng).toHaveBeenCalledTimes(1);
+
+        const [elArg, options] = domtoimage.toPng.mock.calls[0];
+        const expectedScale = cfg.w / cfg.pw;
+        const expectedPh = cfg.h / expectedScale;
+
+        expect(elArg).toBe(cardEl);
+        expect(options.width).toBe(cfg.w);
+        expect(options.height).toBe(cfg.h);
+        expect(options.style).toEqual({
+          width: `${cfg.pw}px`,
+          height: `${expectedPh}px`,
+          transform: `scale(${expectedScale})`,
+          transformOrigin: 'top left',
+        });
+      },
+    );
+
+    it('should adapt scale and preview dimensions to responsive card offsetWidth', async () => {
+      const cardEl = document.createElement('div');
+      Object.defineProperty(cardEl, 'offsetWidth', {
+        value: 200,
+        configurable: true,
+      });
+
+      await renderToImage(cardEl, 'portrait');
+
+      const [, options] = domtoimage.toPng.mock.calls[0];
+      const expectedScale = 1080 / 200;
+
+      expect(options.width).toBe(1080);
+      expect(options.height).toBe(1440);
+      expect(options.style).toEqual({
+        width: '200px',
+        height: `${1440 / expectedScale}px`,
+        transform: `scale(${expectedScale})`,
+        transformOrigin: 'top left',
+      });
+    });
+
+    it('should fall back to cfg.pw when cardEl.offsetWidth is 0', async () => {
+      const cfg = FORMATS.portrait;
+      const cardEl = document.createElement('div');
+      Object.defineProperty(cardEl, 'offsetWidth', {
+        value: 0,
+        configurable: true,
+      });
+
+      await renderToImage(cardEl, 'portrait');
+
+      const [, options] = domtoimage.toPng.mock.calls[0];
+      const expectedScale = cfg.w / cfg.pw;
+
+      expect(options.style).toEqual({
+        width: `${cfg.pw}px`,
+        height: `${cfg.h / expectedScale}px`,
+        transform: `scale(${expectedScale})`,
+        transformOrigin: 'top left',
+      });
+    });
+
+    it('should set overflow hidden and clear border on clone when cardEl has 0px border', async () => {
+      const cardEl = document.createElement('div');
+      cardEl.style.border = '0px solid rgb(224, 224, 224)';
+      Object.defineProperty(cardEl, 'offsetWidth', {
+        value: 300,
+        configurable: true,
+      });
+
+      await renderToImage(cardEl, 'portrait');
+
+      const [, options] = domtoimage.toPng.mock.calls[0];
+      const clone = {
+        style: {
+          border: '0px solid rgb(224, 224, 224)',
+          overflow: 'visible',
+          outline: '1px solid red',
+          boxShadow: '0 4px 12px rgba(0, 0, 0, 0.2)',
+        },
+      };
+
+      options.onclone(clone);
+
+      expect(clone.style.overflow).toBe('hidden');
+      expect(clone.style.border).toBe('none');
+      expect(clone.style.outline).toBe('none');
+      expect(clone.style.boxShadow).toBe('none');
+    });
+
+    it('should preserve clone border when cardEl has a non-zero border', async () => {
+      const cardEl = document.createElement('div');
+      cardEl.style.border = '2px solid rgb(255, 0, 0)';
+      Object.defineProperty(cardEl, 'offsetWidth', {
+        value: 300,
+        configurable: true,
+      });
+
+      await renderToImage(cardEl, 'portrait');
+
+      const [, options] = domtoimage.toPng.mock.calls[0];
+      const clone = {
+        style: {
+          border: '2px solid rgb(255, 0, 0)',
+          overflow: 'visible',
+          outline: '1px solid red',
+          boxShadow: '0 4px 12px rgba(0, 0, 0, 0.2)',
+        },
+      };
+
+      options.onclone(clone);
+
+      expect(clone.style.overflow).toBe('hidden');
+      expect(clone.style.border).toBe('2px solid rgb(255, 0, 0)');
+      expect(clone.style.outline).toBe('none');
+      expect(clone.style.boxShadow).toBe('none');
+    });
+  });
+
   describe('dataUrlToBlob', () => {
     it('should convert a PNG data URL to a Blob', () => {
       const dataUrl = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
