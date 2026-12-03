@@ -6,6 +6,7 @@ import { dom } from '../dom.js';
 import { store, writeDomSettings } from '../store.js';
 import { t } from '../i18n.js';
 import { refresh } from './preview.js';
+import { syncPreviewBar } from './preview-bar.js';
 
 export function renderPalettes() {
     const dark = PALETTES.slice(0, 5);
@@ -88,6 +89,7 @@ export function pickImageMode(id) {
     store.opts.imageVariant = modeObj.defaultVariant || '';
     renderImageModes();
     refresh();
+    syncPreviewBar();
 }
 
 export function pickImageVariant(variant) {
@@ -95,6 +97,7 @@ export function pickImageVariant(variant) {
     store.opts.imageVariant = resolveVariant(modeObj, variant);
     renderImageModes();
     refresh();
+    syncPreviewBar();
 }
 
 export function applyPalette(idx) {
@@ -110,6 +113,7 @@ export function pickPalette(idx) {
     writeDomSettings();
     renderPalettes();
     refresh();
+    syncPreviewBar();
 }
 
 export function pickLayout(id) {
@@ -126,6 +130,7 @@ export function pickLayout(id) {
     writeDomSettings();
     renderLayouts();
     refresh();
+    syncPreviewBar();
 }
 
 export function openDrawer() {

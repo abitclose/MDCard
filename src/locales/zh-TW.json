@@ -177,5 +177,8 @@
     "edit": "編輯",
     "preview": "預覽",
     "style": "樣式"
+  },
+  "previewBar": {
+    "moreSettings": "更多設定"
   }
 }

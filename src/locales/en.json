@@ -177,5 +177,8 @@
     "edit": "Edit",
     "preview": "Preview",
     "style": "Style"
+  },
+  "previewBar": {
+    "moreSettings": "More settings"
   }
 }

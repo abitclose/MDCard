@@ -11,6 +11,7 @@ import { dom } from '../dom.js';
 import { store, readDomSettings, writeDomSettings } from '../store.js';
 import { renderPalettes, renderLayouts, renderImageModes, openDrawer, closeDrawer } from './drawer.js';
 import { refresh } from './preview.js';
+import { syncPreviewBar } from './preview-bar.js';
 import { persist } from '../storage.js';
 import { saveDraft, getCurrentId, setCurrentId, clearCurrentId, getAutoSave } from '../draft.js';
 import { openDraftsPanel, refreshDraftSidebar, toggleDraftSidebar } from './drafts-panel.js';
@@ -105,6 +106,7 @@ export function resetAll() {
     renderLayouts();
     renderImageModes();
     refresh();
+    syncPreviewBar();
     showToast(t('toast.resetDone'));
 }
 
@@ -178,6 +180,7 @@ export function bindEvents() {
 
     dom.format.addEventListener('change', () => {
         refresh();
+        syncPreviewBar();
         if (getAutoSave()) performAutoSave();
     });
 

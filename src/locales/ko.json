@@ -177,5 +177,8 @@
     "edit": "편집",
     "preview": "미리보기",
     "style": "스타일"
+  },
+  "previewBar": {
+    "moreSettings": "추가 설정"
   }
 }

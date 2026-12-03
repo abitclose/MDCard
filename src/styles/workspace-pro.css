@@ -205,3 +205,280 @@
         background: var(--mc-danger-alpha);
     }
 }
+
+/* ===========================================================================
+   Compact Toolbar & Right-side Buttons
+   =========================================================================== */
+
+.mc__toolbar {
+    padding: 7px 20px;
+    padding-top: calc(7px + env(safe-area-inset-top, 0px));
+    gap: 12px;
+}
+
+.mc__brand-text {
+    font-size: 1rem;
+}
+
+.mc__toolbar-right {
+    gap: 8px;
+}
+
+.mc__toolbar-right .mc__btn:not(.mc__overflow-item):not(.mc__btn--icon) {
+    padding: 6px 12px;
+    font-size: 12.5px;
+    gap: 6px;
+}
+
+.mc__toolbar-right .mc__btn:not(.mc__overflow-item):not(.mc__btn--icon) svg {
+    width: 14px;
+    height: 14px;
+}
+
+.mc__toolbar-right .mc__lang-btn {
+    padding: 6px 10px;
+    font-size: 12.5px;
+}
+
+.mc__toolbar-right .mc__github {
+    padding: 6px 8px;
+}
+
+.mc__toolbar-sep {
+    height: 16px;
+}
+
+/* ===========================================================================
+   Two-tier Preview Area: Quick Toolbar + Padded Scroll Stage
+   =========================================================================== */
+
+.mc__preview {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    padding: 0;
+    gap: 0;
+}
+
+.mc__preview-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 14px;
+    border-bottom: 1px solid var(--mc-glass-border);
+    background: var(--mc-glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: var(--mc-radius-md) var(--mc-radius-md) 0 0;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 10;
+    overflow: visible;
+}
+
+.mc__preview-bar-left {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 0;
+}
+
+.mc__preview-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.mc__pb-select {
+    height: 28px;
+    padding: 0 8px;
+    font-size: 12px;
+    font-family: inherit;
+    color: var(--mc-text-primary);
+    background: var(--mc-editor-bg);
+    border: 1px solid var(--mc-glass-border);
+    border-radius: var(--mc-radius-sm);
+    cursor: pointer;
+    outline: none;
+    transition: border-color var(--mc-transition), background var(--mc-transition);
+}
+
+.mc__pb-select[hidden] {
+    display: none;
+}
+
+.mc__pb-select:focus {
+    border-color: var(--mc-accent);
+}
+
+@media (hover: hover) {
+    .mc__pb-select:hover {
+        background: var(--mc-glass-hover);
+        border-color: var(--mc-accent);
+    }
+}
+
+.mc__pb-palette {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.mc__pb-palette-btn {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--mc-radius-sm);
+    border: 1px solid var(--mc-glass-border);
+    background: var(--mc-editor-bg);
+    cursor: pointer;
+    transition: border-color var(--mc-transition), background var(--mc-transition);
+}
+
+@media (hover: hover) {
+    .mc__pb-palette-btn:hover {
+        background: var(--mc-glass-hover);
+        border-color: var(--mc-accent);
+    }
+}
+
+.mc__pb-swatch {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1px solid rgba(128, 128, 128, 0.35);
+    display: block;
+}
+
+.mc__pb-palette-pop {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 6px);
+    display: grid;
+    grid-template-columns: repeat(5, 24px);
+    gap: 6px;
+    padding: 8px;
+    border-radius: var(--mc-radius-md);
+    z-index: 30;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.mc__pb-palette-pop[hidden] {
+    display: none;
+}
+
+.mc__pb-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid rgba(128, 128, 128, 0.3);
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+@media (hover: hover) {
+    .mc__pb-dot:hover {
+        transform: scale(1.12);
+    }
+}
+
+.mc__pb-dot--active {
+    border-color: var(--mc-accent);
+    box-shadow: 0 0 0 2px var(--mc-accent-soft);
+}
+
+.mc__pb-count {
+    font-size: 12px;
+    color: var(--mc-text-muted);
+    white-space: nowrap;
+    padding: 0 4px;
+}
+
+.mc__pb-count[hidden] {
+    display: none;
+}
+
+.mc__pb-more {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border-radius: var(--mc-radius-sm);
+    color: var(--mc-text-muted);
+    background: transparent;
+    border: 1px solid transparent;
+    transition: background var(--mc-transition), color var(--mc-transition), border-color var(--mc-transition);
+}
+
+@media (hover: hover) {
+    .mc__pb-more:hover {
+        background: var(--mc-glass-hover);
+        color: var(--mc-text-primary);
+        border-color: var(--mc-glass-border);
+    }
+}
+
+.mc__preview-stage {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    padding: 36px 40px 48px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--mc-glass-border) transparent;
+}
+
+.mc__preview-stage::-webkit-scrollbar {
+    width: 6px;
+}
+
+.mc__preview-stage::-webkit-scrollbar-thumb {
+    background: var(--mc-glass-border);
+    border-radius: var(--mc-radius-xs);
+}
+
+.mc__preview-stage .mc__preview-cards {
+    gap: 28px;
+}
+
+@media (max-width: 768px) {
+    .mc__toolbar {
+        padding: 7px 14px;
+        padding-top: calc(7px + env(safe-area-inset-top, 0px));
+        padding-right: calc(14px + env(safe-area-inset-right, 0px));
+        gap: 8px;
+    }
+
+    .mc__toolbar-right .mc__btn:not(.mc__overflow-item),
+    .mc__toolbar-right .mc__lang-btn {
+        min-height: 34px;
+    }
+
+    .mc__sheet .mc__preview {
+        overflow: hidden;
+        padding: 0;
+        min-height: 0;
+    }
+
+    .mc__preview-bar {
+        border-radius: 0;
+        padding: 6px 12px;
+    }
+
+    .mc__preview-stage {
+        padding: 16px;
+    }
+
+    .mc__preview-stage .mc__preview-cards {
+        gap: 16px;
+    }
+}

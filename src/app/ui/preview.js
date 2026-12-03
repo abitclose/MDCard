@@ -7,6 +7,7 @@ import { dom } from '../dom.js';
 import { store, readDomSettings } from '../store.js';
 import { showToast } from '../toast.js';
 import { t } from '../i18n.js';
+import { updatePreviewCardCount } from './preview-bar.js';
 
 export function refresh() {
     readDomSettings();
@@ -25,6 +26,7 @@ export function refresh() {
         dom.empty.style.display = '';
         dom.exportPng.disabled = true;
         dom.status.textContent = '';
+        updatePreviewCardCount(0);
         return;
     }
 
@@ -55,6 +57,7 @@ export function refresh() {
 
     dom.exportPng.disabled = false;
     dom.status.textContent = '';
+    updatePreviewCardCount(total);
 }
 
 export function escHtml(s) {
