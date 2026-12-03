@@ -64,14 +64,16 @@ export function applyCardVars(cardEl, s) {
  * Calculate the available content height for a card, minus padding and borders.
  * @param {string} fmt - Format key from FORMATS
  * @param {typeof DEFAULTS} s - Style settings object
+ * @param {number} [extraOffset=0] - Additional height offset (e.g. image slot height)
  * @returns {number} Available height in CSS pixels
  */
 const WATERMARK_HEIGHT_ESTIMATE = 20;
+const MIN_CONTENT_HEIGHT = 60;
 
-export function availableHeight(fmt, s) {
+export function availableHeight(fmt, s, extraOffset = 0) {
     const cfg = FORMATS[fmt];
     const borderOff = s.bw * 2;
     const padOff = (s.pad * 2) + (s.my * 2);
     const watermarkOff = s.watermark ? WATERMARK_HEIGHT_ESTIMATE : 0;
-    return cfg.ph - padOff - borderOff - watermarkOff;
+    return Math.max(MIN_CONTENT_HEIGHT, cfg.ph - padOff - borderOff - watermarkOff - extraOffset);
 }

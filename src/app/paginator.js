@@ -1,6 +1,63 @@
 import { applyCardVars, availableHeight } from './settings.js';
+import { splitSectionByCardImage, getSlotHeight } from './image-modes.js';
 
 const UNSPLITTABLE_TAGS = new Set(['H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'HR']);
+
+/**
+ * Parse and paginate raw Markdown text into an array of card descriptors
+ * containing HTML and optional extracted card-level image metadata.
+ * @param {string} raw - Raw Markdown input
+ * @param {string} fmt - Format key from FORMATS (portrait|story|square|wide)
+ * @param {import('./config.js').DEFAULTS} s - Current style settings
+ * @param {Function} [onWarn] - Callback when an image exceeds page height
+ * @param {string} [tplClass] - Template CSS class for accurate measurement
+ * @returns {Array<{ html: string, image: { src: string, alt: string, caption: string, mode: string, variant: string } | null }>}
+ */
+export function paginateCards(raw, fmt, s, onWarn, tplClass) {
+    if (!raw.trim()) return [];
+
+    const sections = raw.split(/^===$/m).map(t => t.trim()).filter(Boolean);
+    const cards = [];
+
+    const probe = document.createElement('div');
+    probe.className = `mc__card mc__card--${fmt}${tplClass ? ' ' + tplClass : ''}`;
+    probe.style.cssText = 'position:absolute;left:-9999px;top:0;';
+    applyCardVars(probe, s);
+    document.body.appendChild(probe);
+
+    const contentBox = document.createElement('div');
+    contentBox.className = 'mc__card-body';
+    probe.appendChild(contentBox);
+
+    const globalMode = s?.imageMode;
+    const globalVariant = s?.imageVariant;
+
+    for (const sec of sections) {
+        const secHtml = marked.parse(sec);
+        const chunks = splitSectionByCardImage(secHtml, globalMode, globalVariant);
+
+        for (const chunk of chunks) {
+            if (!chunk.html.trim() && chunk.image) {
+                cards.push({ html: '', image: chunk.image });
+                continue;
+            }
+
+            const slotOffset = chunk.image ? getSlotHeight(fmt, chunk.image.mode) : 0;
+            const maxH = availableHeight(fmt, s, slotOffset);
+            const secPages = paginateSection(contentBox, chunk.html, maxH, onWarn);
+
+            for (let i = 0; i < secPages.length; i++) {
+                cards.push({
+                    html: secPages[i],
+                    image: i === 0 ? chunk.image : null,
+                });
+            }
+        }
+    }
+
+    document.body.removeChild(probe);
+    return cards;
+}
 
 /**
  * Parse and paginate raw Markdown text into an array of HTML strings.
@@ -14,31 +71,7 @@ const UNSPLITTABLE_TAGS = new Set(['H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'HR']);
  * @returns {string[]} Array of HTML strings, one per page
  */
 export function paginateMarkdown(raw, fmt, s, onWarn, tplClass) {
-    if (!raw.trim()) return [];
-
-    const sections = raw.split(/^===$/m).map(t => t.trim()).filter(Boolean);
-    const pages = [];
-
-    const probe = document.createElement('div');
-    probe.className = `mc__card mc__card--${fmt}${tplClass ? ' ' + tplClass : ''}`;
-    probe.style.cssText = 'position:absolute;left:-9999px;top:0;';
-    applyCardVars(probe, s);
-    document.body.appendChild(probe);
-
-    const contentBox = document.createElement('div');
-    contentBox.className = 'mc__card-body';
-    probe.appendChild(contentBox);
-
-    const maxH = availableHeight(fmt, s);
-
-    for (const sec of sections) {
-        const secHtml = marked.parse(sec);
-        const secPages = paginateSection(contentBox, secHtml, maxH, onWarn);
-        pages.push(...secPages);
-    }
-
-    document.body.removeChild(probe);
-    return pages;
+    return paginateCards(raw, fmt, s, onWarn, tplClass).map(p => p.html);
 }
 
 // ── Streaming pagination ──────────────────────────────────────────────

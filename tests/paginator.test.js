@@ -143,4 +143,85 @@ describe('paginator', () => {
       });
     }
   });
+
+  describe('paginateCards - card image modes', () => {
+    it('should keep default inline mode compatible with image: null', async () => {
+      const { paginateCards, paginateMarkdown } = await import('../src/app/paginator.js');
+      const md = '![Photo](img:1)\n\nHello inline';
+      const settings = createMockSettings({ imageMode: 'inline' });
+      const cards = paginateCards(md, 'portrait', settings);
+      expect(cards).toHaveLength(1);
+      expect(cards[0].image).toBeNull();
+      expect(cards[0].html).toContain('img:1');
+      expect(paginateMarkdown(md, 'portrait', settings)).toEqual(cards.map(c => c.html));
+    });
+
+    it('should auto-split cards on multiple images in non-inline mode', async () => {
+      const { paginateCards } = await import('../src/app/paginator.js');
+      const md = '![First](img:1)\n\nText one\n\n![Second](img:2)\n\nText two';
+      const settings = createMockSettings({ imageMode: 'top', imageVariant: 'inset' });
+      const cards = paginateCards(md, 'portrait', settings);
+      expect(cards).toHaveLength(2);
+      expect(cards[0].image).toMatchObject({ src: 'img:1', mode: 'top', variant: 'inset' });
+      expect(cards[0].html).toContain('Text one');
+      expect(cards[1].image).toMatchObject({ src: 'img:2', mode: 'top', variant: 'inset' });
+      expect(cards[1].html).toContain('Text two');
+    });
+
+    it('should support pure image card without body text', async () => {
+      const { paginateCards } = await import('../src/app/paginator.js');
+      const md = '![Cover](img:solo)';
+      const settings = createMockSettings({ imageMode: 'bg', imageVariant: 'blur' });
+      const cards = paginateCards(md, 'portrait', settings);
+      expect(cards).toHaveLength(1);
+      expect(cards[0].html).toBe('');
+      expect(cards[0].image).toMatchObject({ src: 'img:solo', mode: 'bg', variant: 'blur' });
+    });
+
+    it('should deduct slot height and enforce MIN_CONTENT_HEIGHT floor', async () => {
+      const { availableHeight } = await import('../src/app/settings.js');
+      const { getSlotHeight } = await import('../src/app/image-modes.js');
+      const baseH = availableHeight('portrait', createMockSettings());
+      const topSlot = getSlotHeight('portrait', 'top');
+      const withSlotH = availableHeight('portrait', createMockSettings(), topSlot);
+      expect(withSlotH).toBe(baseH - topSlot);
+
+      const extreme = createMockSettings({ pad: 96, my: 60, bw: 16 });
+      expect(availableHeight('wide', extreme, getSlotHeight('wide', 'polaroid'))).toBe(60);
+    });
+
+    it('should attach image only to the first page when a chunk overflows to multiple pages', async () => {
+      const { paginateCards } = await import('../src/app/paginator.js');
+      const originalDesc = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'scrollHeight');
+      Object.defineProperty(HTMLElement.prototype, 'scrollHeight', {
+        configurable: true,
+        get() {
+          // Simulate each <p> taking 80px height so multiple paragraphs overflow a card
+          const pCount = this.querySelectorAll ? this.querySelectorAll('p').length : 0;
+          return pCount * 80;
+        },
+      });
+
+      try {
+        const md = '![#top-bleed Hero](img:hero)\n\nParagraph 1\n\nParagraph 2\n\nParagraph 3\n\nParagraph 4';
+        const cards = paginateCards(md, 'portrait', createMockSettings({ imageMode: 'inline' }));
+        expect(cards.length).toBeGreaterThan(1);
+        expect(cards[0].image).toMatchObject({
+          src: 'img:hero',
+          mode: 'top',
+          variant: 'bleed',
+          caption: 'Hero',
+        });
+        for (let i = 1; i < cards.length; i++) {
+          expect(cards[i].image).toBeNull();
+        }
+      } finally {
+        if (originalDesc) {
+          Object.defineProperty(HTMLElement.prototype, 'scrollHeight', originalDesc);
+        } else {
+          delete HTMLElement.prototype.scrollHeight;
+        }
+      }
+    });
+  });
 });
