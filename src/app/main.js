@@ -8,6 +8,7 @@ import { bindEvents } from './ui/toolbar.js';
 import { initSheet } from './ui/sheet.js';
 import { initDraftSidebar, refreshDraftSidebar } from './ui/drafts-panel.js';
 import { initPreviewBar, syncPreviewBar } from './ui/preview-bar.js';
+import { initEditorToolbar, refreshEditorToolbarLabels } from './ui/editor-toolbar.js';
 import { t, init as initI18n, onLocaleChange, getLocale } from './i18n.js';
 import { loadDraft, getCurrentId, setCurrentId } from './draft.js';
 import { importImages } from './image-upload.js';
@@ -105,9 +106,11 @@ function init() {
         refresh();
         refreshDraftSidebar();
         syncPreviewBar();
+        refreshEditorToolbarLabels();
     });
 
     bindEvents();
+    initEditorToolbar();
     initPreviewBar();
     initDraftSidebar();
     initSheet();

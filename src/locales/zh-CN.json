@@ -143,5 +143,31 @@
   },
   "previewBar": {
     "moreSettings": "更多设置"
+  },
+  "editorToolbar": {
+    "imageStyle": "图片样式",
+    "imageStyleHint": "将光标移至 Markdown 图片行即可切换样式"
+  },
+  "imageStylePicker": {
+    "title": "选择图片样式",
+    "switchStyle": "切换图片样式",
+    "groups": {
+      "inline": "行内插图",
+      "top": "上图下文",
+      "bg": "全屏底图",
+      "polaroid": "拍立得",
+      "sticker": "悬浮贴图"
+    },
+    "options": {
+      "inline": "默认行内",
+      "top-bleed": "通栏出血",
+      "top-inset": "留白圆角",
+      "bg-dark": "均匀暗罩",
+      "bg-gradient": "底部渐变",
+      "bg-blur": "柔焦磨砂",
+      "polaroid-tilt": "微倾相框",
+      "polaroid-straight": "端正相框",
+      "sticker-br": "右下贴图"
+    }
   }
 }

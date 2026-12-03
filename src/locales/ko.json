@@ -143,5 +143,31 @@
   },
   "previewBar": {
     "moreSettings": "추가 설정"
+  },
+  "editorToolbar": {
+    "imageStyle": "이미지 스타일",
+    "imageStyleHint": "Markdown 이미지 줄에 커서를 두면 스타일을 변경할 수 있습니다"
+  },
+  "imageStylePicker": {
+    "title": "이미지 스타일 선택",
+    "switchStyle": "이미지 스타일 전환",
+    "groups": {
+      "inline": "인라인",
+      "top": "상단 배너",
+      "bg": "전체 배경",
+      "polaroid": "폴라로이드",
+      "sticker": "스티커"
+    },
+    "options": {
+      "inline": "기본 인라인",
+      "top-bleed": "풀 블리드",
+      "top-inset": "여백 둥근 모서리",
+      "bg-dark": "다크 오버레이",
+      "bg-gradient": "하단 그라데이션",
+      "bg-blur": "소프트 블러",
+      "polaroid-tilt": "기울어진 프레임",
+      "polaroid-straight": "수평 프레임",
+      "sticker-br": "우측 하단 스티커"
+    }
   }
 }

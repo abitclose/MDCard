@@ -143,5 +143,31 @@
   },
   "previewBar": {
     "moreSettings": "詳細設定"
+  },
+  "editorToolbar": {
+    "imageStyle": "画像スタイル",
+    "imageStyleHint": "Markdown 画像行にカーソルを置くとスタイルを変更できます"
+  },
+  "imageStylePicker": {
+    "title": "画像スタイルを選択",
+    "switchStyle": "画像スタイルを切替",
+    "groups": {
+      "inline": "インライン",
+      "top": "上部バナー",
+      "bg": "全面背景",
+      "polaroid": "ポラロイド",
+      "sticker": "ステッカー"
+    },
+    "options": {
+      "inline": "標準インライン",
+      "top-bleed": "フルブリード",
+      "top-inset": "余白・角丸",
+      "bg-dark": "ダークオーバーレイ",
+      "bg-gradient": "下部グラデーション",
+      "bg-blur": "ソフトブラー",
+      "polaroid-tilt": "傾きフレーム",
+      "polaroid-straight": "水平フレーム",
+      "sticker-br": "右下ステッカー"
+    }
   }
 }

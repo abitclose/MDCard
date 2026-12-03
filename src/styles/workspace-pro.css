@@ -587,3 +587,271 @@
 .mc__card.mc__card--cover.mc__card--has-image .mc__card-body > :last-child {
     margin-bottom: 0;
 }
+
+/* ===========================================================================
+   Editor Toolbar (Extensible Plugin Toolbar)
+   =========================================================================== */
+
+.mc__editor-toolbar {
+    display: flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 10px;
+    gap: 6px;
+    border-bottom: 1px solid var(--mc-glass-border);
+    background: var(--mc-surface-muted, rgba(128, 128, 128, 0.04));
+    border-radius: var(--mc-radius-md) var(--mc-radius-md) 0 0;
+    flex-shrink: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.mc__editor-toolbar::-webkit-scrollbar {
+    display: none;
+}
+
+.mc__editor-toolbar + .mc__editor-input {
+    border-radius: 0 0 var(--mc-radius-md) var(--mc-radius-md);
+}
+
+.mc__et-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.mc__et-sep {
+    display: inline-block;
+    width: 1px;
+    height: 16px;
+    background: var(--mc-glass-border);
+    flex-shrink: 0;
+}
+
+.mc__et-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 26px;
+    padding: 0 9px;
+    border-radius: var(--mc-radius-xs);
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--mc-text-primary);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background var(--mc-transition), color var(--mc-transition), border-color var(--mc-transition), opacity var(--mc-transition);
+}
+
+.mc__et-icon {
+    flex-shrink: 0;
+}
+
+@media (hover: hover) {
+    .mc__et-btn:not(:disabled):hover {
+        background: var(--mc-glass-hover);
+        border-color: var(--mc-glass-border);
+    }
+}
+
+.mc__et-btn--active {
+    background: var(--mc-accent-soft);
+    color: var(--mc-accent);
+    border-color: rgba(27, 167, 132, 0.32);
+}
+
+@media (hover: hover) {
+    .mc__et-btn--active:not(:disabled):hover {
+        background: var(--mc-accent-soft);
+        border-color: var(--mc-accent);
+    }
+}
+
+.mc__et-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* ===========================================================================
+   Preview Card Badge Reposition (D-1) & Card Quick Actions
+   =========================================================================== */
+
+.mc__card-badge {
+    left: 8px;
+    right: auto;
+}
+
+.mc__card-actions {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+@media (hover: hover) {
+    .mc__card-actions {
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-2px);
+    }
+
+    .mc__card-wrapper:hover .mc__card-actions,
+    .mc__card-wrapper:focus-within .mc__card-actions,
+    .mc__card-wrapper--menu-open .mc__card-actions {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
+}
+
+@media (hover: none) {
+    .mc__card-actions {
+        opacity: 0.9;
+        pointer-events: auto;
+    }
+}
+
+.mc__card-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 26px;
+    padding: 0 8px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    background: rgba(20, 22, 28, 0.78);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.24);
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.mc__card-action-btn svg {
+    flex-shrink: 0;
+}
+
+@media (hover: hover) {
+    .mc__card-action-btn:hover {
+        background: rgba(20, 22, 28, 0.92);
+        border-color: rgba(255, 255, 255, 0.34);
+    }
+}
+
+.mc__card-wrapper--menu-open .mc__card-action-btn {
+    background: rgba(27, 167, 132, 0.92);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* ===========================================================================
+   Image Style Popover (Singleton Floating Menu on document.body)
+   =========================================================================== */
+
+.mc__img-popover {
+    position: fixed;
+    z-index: 60;
+    width: 224px;
+    max-height: min(420px, calc(100vh - 16px));
+    overflow-y: auto;
+    padding: 8px;
+    border-radius: var(--mc-radius-md);
+    background: var(--mc-toast-bg);
+    border: 1px solid var(--mc-glass-border);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    color: var(--mc-text-primary);
+    scrollbar-width: thin;
+    scrollbar-color: var(--mc-glass-border) transparent;
+}
+
+.mc__img-popover[hidden] {
+    display: none;
+}
+
+.mc__img-pop-header {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--mc-text-primary);
+    padding: 4px 6px 8px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid var(--mc-glass-border);
+}
+
+.mc__img-pop-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.mc__img-pop-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.mc__img-pop-group-label {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: var(--mc-text-muted);
+    padding: 2px 6px;
+}
+
+.mc__img-pop-opts {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.mc__img-pop-opt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid transparent;
+    border-radius: var(--mc-radius-xs);
+    background: transparent;
+    color: var(--mc-text-primary);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+@media (hover: hover) {
+    .mc__img-pop-opt:hover {
+        background: var(--mc-glass-hover);
+    }
+}
+
+.mc__img-pop-opt--active {
+    background: var(--mc-accent-soft);
+    color: var(--mc-text-secondary);
+    border-color: rgba(27, 167, 132, 0.32);
+    font-weight: 600;
+}
+
+.mc__img-pop-check {
+    flex-shrink: 0;
+    color: var(--mc-accent);
+}

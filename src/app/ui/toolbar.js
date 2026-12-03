@@ -17,6 +17,13 @@ import { saveDraft, getCurrentId, setCurrentId, clearCurrentId, getAutoSave } fr
 import { openDraftsPanel, refreshDraftSidebar, toggleDraftSidebar } from './drafts-panel.js';
 import JSZip from 'jszip';
 
+let triggerAutoSave = null;
+
+export function notifyMarkdownChanged() {
+    refresh();
+    if (triggerAutoSave) triggerAutoSave();
+}
+
 function debounce(fn, ms) {
     let id = 0;
     return (...args) => {
@@ -146,6 +153,7 @@ export function bindEvents() {
     const debouncedAutoSave = debounce(() => {
         if (getAutoSave()) performAutoSave();
     }, 2000);
+    triggerAutoSave = debouncedAutoSave;
 
     dom.markdown.addEventListener('input', () => {
         debouncedRefresh();

@@ -1,6 +1,7 @@
 const $ = (id) => document.getElementById(id);
 
 export const dom = {
+    editorToolbar: $('mc-editor-toolbar'),
     markdown:     $('mc-markdown'),
     cards:        $('mc-cards'),
     empty:        $('mc-preview-empty'),

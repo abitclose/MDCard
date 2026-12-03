@@ -143,5 +143,31 @@
   },
   "previewBar": {
     "moreSettings": "More settings"
+  },
+  "editorToolbar": {
+    "imageStyle": "Image Style",
+    "imageStyleHint": "Place cursor on a Markdown image line to change style"
+  },
+  "imageStylePicker": {
+    "title": "Choose Image Style",
+    "switchStyle": "Switch image style",
+    "groups": {
+      "inline": "Inline",
+      "top": "Top Banner",
+      "bg": "Full Background",
+      "polaroid": "Polaroid",
+      "sticker": "Floating Sticker"
+    },
+    "options": {
+      "inline": "Default Inline",
+      "top-bleed": "Full Bleed",
+      "top-inset": "Inset Rounded",
+      "bg-dark": "Dark Scrim",
+      "bg-gradient": "Bottom Gradient",
+      "bg-blur": "Soft Blur",
+      "polaroid-tilt": "Tilted Frame",
+      "polaroid-straight": "Straight Frame",
+      "sticker-br": "Bottom-Right Sticker"
+    }
   }
 }
