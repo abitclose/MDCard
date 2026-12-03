@@ -146,6 +146,96 @@ describe('renderer', () => {
       expect(clone.style.outline).toBe('none');
       expect(clone.style.boxShadow).toBe('none');
     });
+
+    it('should strip multi-layer Artboard box-shadow and outline when exporting .mc__preview-cards card with 0px border', async () => {
+      const stageShadow =
+        '0 0 0 1px rgba(0, 0, 0, 0.08), 0 12px 28px -6px rgba(15, 23, 20, 0.14), 0 3px 8px -2px rgba(15, 23, 20, 0.07)';
+      const wrapper = document.createElement('div');
+      wrapper.className = 'mc__preview-cards';
+      const cardEl = document.createElement('div');
+      cardEl.className = 'mc__card';
+      cardEl.style.border = '0px solid rgb(224, 224, 224)';
+      cardEl.style.borderRadius = '12px';
+      cardEl.style.boxShadow = stageShadow;
+      Object.defineProperty(cardEl, 'offsetWidth', {
+        value: FORMATS.portrait.pw,
+        configurable: true,
+      });
+      wrapper.appendChild(cardEl);
+      document.body.appendChild(wrapper);
+
+      try {
+        await renderToImage(cardEl, 'portrait');
+
+        const [, options] = domtoimage.toPng.mock.calls[0];
+        expect(options.style.width).toBe(`${FORMATS.portrait.pw}px`);
+
+        const clone = {
+          style: {
+            border: cardEl.style.border,
+            borderRadius: cardEl.style.borderRadius,
+            overflow: 'visible',
+            outline: '1px solid rgba(0, 0, 0, 0.08)',
+            boxShadow: stageShadow,
+          },
+        };
+
+        options.onclone(clone);
+
+        expect(clone.style.overflow).toBe('hidden');
+        expect(clone.style.border).toBe('none');
+        expect(clone.style.outline).toBe('none');
+        expect(clone.style.boxShadow).toBe('none');
+        expect(clone.style.borderRadius).toBe('12px');
+      } finally {
+        wrapper.remove();
+      }
+    });
+
+    it('should strip multi-layer Artboard box-shadow while preserving custom 2px solid border inside .mc__preview-cards', async () => {
+      const darkStageShadow =
+        '0 0 0 1px rgba(255, 255, 255, 0.14), 0 14px 32px -6px rgba(0, 0, 0, 0.58), 0 4px 10px -2px rgba(0, 0, 0, 0.38)';
+      const wrapper = document.createElement('div');
+      wrapper.className = 'mc__preview-cards';
+      const cardEl = document.createElement('div');
+      cardEl.className = 'mc__card';
+      cardEl.style.border = '2px solid rgb(59, 130, 246)';
+      cardEl.style.borderRadius = '12px';
+      cardEl.style.boxShadow = darkStageShadow;
+      Object.defineProperty(cardEl, 'offsetWidth', {
+        value: FORMATS.portrait.pw,
+        configurable: true,
+      });
+      wrapper.appendChild(cardEl);
+      document.body.appendChild(wrapper);
+
+      try {
+        await renderToImage(cardEl, 'portrait');
+
+        const [, options] = domtoimage.toPng.mock.calls[0];
+        expect(options.style.width).toBe(`${FORMATS.portrait.pw}px`);
+
+        const clone = {
+          style: {
+            border: cardEl.style.border,
+            borderRadius: cardEl.style.borderRadius,
+            overflow: 'visible',
+            outline: '1px solid rgba(255, 255, 255, 0.14)',
+            boxShadow: darkStageShadow,
+          },
+        };
+
+        options.onclone(clone);
+
+        expect(clone.style.overflow).toBe('hidden');
+        expect(clone.style.border).toBe('2px solid rgb(59, 130, 246)');
+        expect(clone.style.outline).toBe('none');
+        expect(clone.style.boxShadow).toBe('none');
+        expect(clone.style.borderRadius).toBe('12px');
+      } finally {
+        wrapper.remove();
+      }
+    });
   });
 
   describe('dataUrlToBlob', () => {
