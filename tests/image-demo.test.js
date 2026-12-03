@@ -1,0 +1,172 @@
+import { describe, it, expect, vi, afterEach } from 'vitest';
+import { DEFAULTS } from '../src/app/config.js';
+import { importImages, resolveMarkdown } from '../src/app/image-upload.js';
+import { paginateCards } from '../src/app/paginator.js';
+import { getDemoImages, getDemoMarkdown, loadImageModeDemo } from '../src/app/image-demo.js';
+
+const MOCK_DICT = {
+    'demo.content': '# Default Welcome\n\nDefault onboarding text.',
+    'demoCards.card1Title': 'Dusk Horizon',
+    'demoCards.card1Body': 'Background gradient overlay keeps text legible.',
+    'demoCards.card2Title': 'Editorial Top Cover',
+    'demoCards.card2Body': 'Full-bleed header image with structured body below.',
+    'demoCards.card3Caption': 'Sunset by the orange sea',
+    'demoCards.card3Body': 'Polaroid frame with tilted border and handwritten note.',
+    'demoCards.card4Title': 'Corner Sticker',
+    'demoCards.card4Body': 'Transparent seal anchored at bottom right.',
+    'demoCards.confirmLoad': 'Replace current content with image mode demo?',
+    'demoCards.loaded': 'Image mode demo loaded.',
+};
+
+function mockT(key) {
+    return MOCK_DICT[key] || key;
+}
+
+describe('image-demo', () => {
+    afterEach(() => {
+        importImages([]);
+    });
+
+    describe('getDemoImages', () => {
+        it('returns 4 valid pure-ASCII base64 SVG data URLs with ids 1..4', () => {
+            const entries = getDemoImages();
+            expect(entries).toHaveLength(4);
+
+            entries.forEach(([id, dataUrl], index) => {
+                expect(id).toBe(index + 1);
+                expect(typeof dataUrl).toBe('string');
+                expect(dataUrl.startsWith('data:image/svg+xml;base64,')).toBe(true);
+                expect(dataUrl.includes('#')).toBe(false);
+
+                const base64 = dataUrl.slice('data:image/svg+xml;base64,'.length);
+                const decoded = atob(base64);
+                expect(decoded).toContain('<svg');
+                expect(decoded).toContain('xmlns="http://www.w3.org/2000/svg"');
+                expect(decoded).toContain('</svg>');
+
+                // Verify strictly ASCII characters only
+                for (let i = 0; i < decoded.length; i++) {
+                    expect(decoded.charCodeAt(i)).toBeLessThanOrEqual(127);
+                }
+            });
+
+            // Sticker (id 4) should have a transparent background (no background rect)
+            const stickerBase64 = entries[3][1].slice('data:image/svg+xml;base64,'.length);
+            const stickerSvg = atob(stickerBase64);
+            expect(stickerSvg).not.toContain('<rect');
+        });
+    });
+
+    describe('integration with importImages + resolveMarkdown + paginateCards', () => {
+        it('produces 4 cards with expected image modes, variants, captions and resolved data URLs', () => {
+            importImages(getDemoImages());
+            const rawMd = getDemoMarkdown(mockT);
+            const resolvedMd = resolveMarkdown(rawMd);
+            const settings = { ...DEFAULTS, imageMode: 'inline' };
+
+            const cards = paginateCards(resolvedMd, 'portrait', settings);
+            expect(cards).toHaveLength(4);
+
+            const expected = [
+                { mode: 'bg', variant: 'gradient' },
+                { mode: 'top', variant: 'bleed' },
+                { mode: 'polaroid', variant: 'tilt' },
+                { mode: 'sticker', variant: 'br' },
+            ];
+
+            cards.forEach((card, idx) => {
+                expect(card.image).not.toBeNull();
+                expect(card.image.mode).toBe(expected[idx].mode);
+                expect(card.image.variant).toBe(expected[idx].variant);
+                expect(card.image.src.startsWith('data:image/svg+xml;base64,')).toBe(true);
+                expect(card.image.src.startsWith('img:')).toBe(false);
+            });
+
+            expect(cards[2].image.caption).toBe(MOCK_DICT['demoCards.card3Caption']);
+            expect(cards[2].image.caption.length).toBeGreaterThan(0);
+        });
+    });
+
+    describe('loadImageModeDemo', () => {
+        function createDeps(initialValue = '') {
+            return {
+                textarea: { value: initialValue },
+                t: mockT,
+                importImages: vi.fn(),
+                clearCurrentId: vi.fn(),
+                refresh: vi.fn(),
+                showToast: vi.fn(),
+                confirmFn: vi.fn(() => true),
+            };
+        }
+
+        it('loads directly without confirmation when editor is empty', () => {
+            const deps = createDeps('   ');
+            const result = loadImageModeDemo(deps);
+
+            expect(result).toBe(true);
+            expect(deps.confirmFn).not.toHaveBeenCalled();
+            expect(deps.clearCurrentId).toHaveBeenCalledTimes(1);
+            expect(deps.importImages).toHaveBeenCalledTimes(1);
+            expect(deps.importImages).toHaveBeenCalledWith(getDemoImages());
+            expect(deps.textarea.value).toBe(getDemoMarkdown(mockT));
+            expect(deps.refresh).toHaveBeenCalledTimes(1);
+            expect(deps.showToast).toHaveBeenCalledWith(MOCK_DICT['demoCards.loaded']);
+        });
+
+        it('loads directly without confirmation when editor has default onboarding content', () => {
+            const deps = createDeps(MOCK_DICT['demo.content']);
+            const result = loadImageModeDemo(deps);
+
+            expect(result).toBe(true);
+            expect(deps.confirmFn).not.toHaveBeenCalled();
+            expect(deps.clearCurrentId).toHaveBeenCalledTimes(1);
+            expect(deps.importImages).toHaveBeenCalledTimes(1);
+            expect(deps.textarea.value).toBe(getDemoMarkdown(mockT));
+            expect(deps.refresh).toHaveBeenCalledTimes(1);
+            expect(deps.showToast).toHaveBeenCalledWith(MOCK_DICT['demoCards.loaded']);
+        });
+
+        it('loads directly without confirmation when editor already contains the demo markdown', () => {
+            const deps = createDeps(getDemoMarkdown(mockT));
+            const result = loadImageModeDemo(deps);
+
+            expect(result).toBe(true);
+            expect(deps.confirmFn).not.toHaveBeenCalled();
+            expect(deps.clearCurrentId).toHaveBeenCalledTimes(1);
+            expect(deps.importImages).toHaveBeenCalledTimes(1);
+        });
+
+        it('cancels loading and preserves content when user has custom text and confirmFn returns false', () => {
+            const customText = '# My Custom Draft\n\nDo not overwrite me.';
+            const deps = createDeps(customText);
+            deps.confirmFn = vi.fn(() => false);
+
+            const result = loadImageModeDemo(deps);
+
+            expect(result).toBe(false);
+            expect(deps.confirmFn).toHaveBeenCalledWith(MOCK_DICT['demoCards.confirmLoad']);
+            expect(deps.textarea.value).toBe(customText);
+            expect(deps.clearCurrentId).not.toHaveBeenCalled();
+            expect(deps.importImages).not.toHaveBeenCalled();
+            expect(deps.refresh).not.toHaveBeenCalled();
+            expect(deps.showToast).not.toHaveBeenCalled();
+        });
+
+        it('loads demo when user has custom text and confirmFn returns true', () => {
+            const customText = '# My Custom Draft\n\nOkay to replace.';
+            const deps = createDeps(customText);
+            deps.confirmFn = vi.fn(() => true);
+
+            const result = loadImageModeDemo(deps);
+
+            expect(result).toBe(true);
+            expect(deps.confirmFn).toHaveBeenCalledWith(MOCK_DICT['demoCards.confirmLoad']);
+            expect(deps.clearCurrentId).toHaveBeenCalledTimes(1);
+            expect(deps.importImages).toHaveBeenCalledWith(getDemoImages());
+            expect(deps.textarea.value).toBe(getDemoMarkdown(mockT));
+            expect(deps.refresh).toHaveBeenCalledTimes(1);
+            expect(deps.showToast).toHaveBeenCalledWith(MOCK_DICT['demoCards.loaded']);
+        });
+    });
+});
