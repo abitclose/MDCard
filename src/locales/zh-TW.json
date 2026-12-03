@@ -9,9 +9,7 @@
   },
   "format": {
     "portrait": "3:4 直式",
-    "story": "9:16 長圖",
-    "square": "1:1 方形",
-    "wide": "16:9 寬螢幕"
+    "story": "9:16 長圖"
   },
   "editor": {
     "placeholder": "# 在此輸入標題\u000a\u000a用 Markdown 編寫內容...\u000a\u000a- **粗體** 和 *斜體*\u000a- 列表和 > 引用\u000a\u000a用 === 單獨一行強制分頁\u000a用 --- 繪製分隔線",
@@ -20,7 +18,6 @@
   "drawer": {
     "title": "樣式設定",
     "template": "範本",
-    "imageMode": "圖片樣式",
     "theme": "主題",
     "typography": "排版",
     "color": "顏色",
@@ -87,37 +84,6 @@
     "swiss-minimal": { "name": "極簡", "desc": "瑞士國際主義：輕字重無襯線，極簡留白，適合文藝摘錄" },
     "swiss-card": { "name": "名片", "desc": "名片卡片：圓角投影，適合正式場合分享" },
     "swiss-poster": { "name": "海報", "desc": "海報風格：超大輕字重標題，單一強調色，適合觀點輸出" }
-  },
-  "imageModes": {
-    "inline": { "name": "文內嵌圖" },
-    "top": {
-      "name": "上圖下文",
-      "variants": {
-        "bleed": "滿版出血",
-        "inset": "圓角內嵌"
-      }
-    },
-    "bg": {
-      "name": "全螢幕底圖",
-      "variants": {
-        "dark": "深色遮罩",
-        "blur": "柔焦模糊",
-        "gradient": "底部漸層"
-      }
-    },
-    "polaroid": {
-      "name": "拍立得",
-      "variants": {
-        "tilt": "微傾",
-        "straight": "端正"
-      }
-    },
-    "sticker": {
-      "name": "角落貼圖",
-      "variants": {
-        "br": "右下角"
-      }
-    }
   },
   "palettes": {
     "0": "墨白",

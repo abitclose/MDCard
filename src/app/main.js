@@ -1,8 +1,8 @@
 import './analytics.js';
 import { dom } from './dom.js';
-import { store, writeDomSettings } from './store.js';
+import { store, writeDomSettings, syncFormatDom } from './store.js';
 import { loadFromHash, restore } from './storage.js';
-import { renderPalettes, renderLayouts, renderImageModes, initCollapsibleGroups, applyPalette } from './ui/drawer.js';
+import { renderPalettes, renderLayouts, initCollapsibleGroups, applyPalette } from './ui/drawer.js';
 import { refresh } from './ui/preview.js';
 import { bindEvents } from './ui/toolbar.js';
 import { initSheet } from './ui/sheet.js';
@@ -39,7 +39,6 @@ function init() {
     writeDomSettings();
     renderPalettes();
     renderLayouts();
-    renderImageModes();
     initCollapsibleGroups();
 
     const applyDefaultDemo = () => {
@@ -83,16 +82,12 @@ function init() {
     onLocaleChange(() => {
         renderPalettes();
         renderLayouts();
-        renderImageModes();
         if (isKnownDemoMarkdown(dom.markdown.value)) {
             importImages(getDemoImages());
             dom.markdown.value = getDemoMarkdown(t);
         }
         // Update format dropdown button label
-        const fmt = dom.format.value;
-        dom.formatDropdown.querySelectorAll('.mc__format-option').forEach(o => {
-            if (o.dataset.format === fmt) dom.formatLabel.textContent = o.textContent;
-        });
+        syncFormatDom();
         // Update language dropdown button label
         const locale = getLocale();
         dom.langDropdown.querySelectorAll('.mc__lang-option').forEach(o => {

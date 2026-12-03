@@ -48,12 +48,13 @@ test.describe('Settings Panel', () => {
   test('should change aspect ratio', async ({ page }) => {
     await page.goto('/');
     const formatSelect = page.locator('#mc-format');
-    await formatSelect.selectOption('square');
+    await formatSelect.selectOption('story');
 
     const card = page.locator('.mc__card').first();
+    await expect(card).toHaveClass(/mc__card--story/);
     const box = await card.boundingBox();
     if (box) {
-      expect(Math.abs(box.width - box.height)).toBeLessThan(10);
+      expect(box.height).toBeGreaterThan(box.width);
     }
   });
 

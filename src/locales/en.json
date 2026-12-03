@@ -9,9 +9,7 @@
   },
   "format": {
     "portrait": "3:4 Portrait",
-    "story": "9:16 Story",
-    "square": "1:1 Square",
-    "wide": "16:9 Wide"
+    "story": "9:16 Story"
   },
   "editor": {
     "placeholder": "# Enter heading here\u000a\u000aWrite Markdown content…\u000a\u000a- **Bold** and *italic*\u000a- Lists and > blockquotes\u000a\u000aUse === on a separate line to force page break\u000aUse --- to render a divider",
@@ -20,7 +18,6 @@
   "drawer": {
     "title": "Style Settings",
     "template": "Template",
-    "imageMode": "Image Style",
     "theme": "Theme",
     "typography": "Typography",
     "color": "Color",
@@ -87,37 +84,6 @@
     "swiss-minimal": { "name": "Minimal", "desc": "Swiss International: light sans-serif, minimal whitespace, for quotes" },
     "swiss-card": { "name": "Card", "desc": "Card layout: rounded corners and shadow, for formal sharing" },
     "swiss-poster": { "name": "Poster", "desc": "Poster style: oversized light titles, single accent color, for opinions" }
-  },
-  "imageModes": {
-    "inline": { "name": "Inline" },
-    "top": {
-      "name": "Top Banner",
-      "variants": {
-        "bleed": "Full Bleed",
-        "inset": "Rounded Inset"
-      }
-    },
-    "bg": {
-      "name": "Background",
-      "variants": {
-        "dark": "Dark Scrim",
-        "blur": "Soft Blur",
-        "gradient": "Bottom Gradient"
-      }
-    },
-    "polaroid": {
-      "name": "Polaroid",
-      "variants": {
-        "tilt": "Tilted",
-        "straight": "Straight"
-      }
-    },
-    "sticker": {
-      "name": "Sticker",
-      "variants": {
-        "br": "Bottom Right"
-      }
-    }
   },
   "palettes": {
     "0": "Monochrome",

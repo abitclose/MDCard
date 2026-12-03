@@ -1,6 +1,6 @@
 import { applyPalette } from './drawer.js';
 import LAYOUTS, { DEFAULT_LAYOUT } from '../templates.js';
-import { levelToValue } from '../config.js';
+import { DEFAULT_FORMAT, levelToValue } from '../config.js';
 import { createDefaults, availableHeight, applyCardVars } from '../settings.js';
 import { renderToImage, triggerDownload, dataUrlToBlob } from '../renderer.js';
 import { showToast } from '../toast.js';
@@ -8,11 +8,11 @@ import { setupImageUpload, exportImages, importImages } from '../image-upload.js
 import { loadImageModeDemo } from '../image-demo.js';
 import { setLocale, getLocale, t } from '../i18n.js';
 import { dom } from '../dom.js';
-import { store, readDomSettings, writeDomSettings } from '../store.js';
-import { renderPalettes, renderLayouts, renderImageModes, openDrawer, closeDrawer } from './drawer.js';
+import { store, readDomSettings, writeDomSettings, syncFormatDom } from '../store.js';
+import { renderPalettes, renderLayouts, openDrawer, closeDrawer } from './drawer.js';
 import { refresh } from './preview.js';
 import { syncPreviewBar } from './preview-bar.js';
-import { persist } from '../storage.js';
+import { persist, persistFormat } from '../storage.js';
 import { saveDraft, getCurrentId, setCurrentId, clearCurrentId, getAutoSave } from '../draft.js';
 import { openDraftsPanel, refreshDraftSidebar, toggleDraftSidebar } from './drafts-panel.js';
 import JSZip from 'jszip';
@@ -100,11 +100,12 @@ export function resetAll() {
     store.opts = createDefaults();
     store.paletteIdx = 5;
     store.layoutId = DEFAULT_LAYOUT;
+    store.format = DEFAULT_FORMAT;
+    persistFormat(store.format);
     applyPalette(store.paletteIdx);
     writeDomSettings();
     renderPalettes();
     renderLayouts();
-    renderImageModes();
     refresh();
     syncPreviewBar();
     showToast(t('toast.resetDone'));
@@ -112,7 +113,7 @@ export function resetAll() {
 
 export function shareConfig() {
     readDomSettings();
-    const payload = { ...store.opts, paletteIdx: store.paletteIdx, layoutId: store.layoutId };
+    const payload = { ...store.opts, paletteIdx: store.paletteIdx, layoutId: store.layoutId, format: store.format };
     const bytes = new TextEncoder().encode(JSON.stringify(payload));
     let binary = '';
     for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
@@ -150,13 +151,6 @@ export function bindEvents() {
         debouncedRefresh();
         debouncedAutoSave();
     });
-    const markFormatActive = (fmt) => {
-        dom.formatDropdown.querySelectorAll('.mc__format-option').forEach(o => {
-            o.classList.toggle('active', o.dataset.format === fmt);
-            if (o.dataset.format === fmt) dom.formatLabel.textContent = o.textContent;
-        });
-    };
-
     dom.formatBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         dom.formatArea.classList.toggle('mc__format--open');
@@ -165,10 +159,9 @@ export function bindEvents() {
     dom.formatDropdown.addEventListener('click', (e) => {
         const opt = e.target.closest('.mc__format-option');
         if (!opt) return;
-        const fmt = opt.dataset.format;
-        dom.format.value = fmt;
+        store.format = opt.dataset.format;
+        syncFormatDom();
         dom.format.dispatchEvent(new Event('change', { bubbles: true }));
-        markFormatActive(fmt);
         dom.formatArea.classList.remove('mc__format--open');
     });
 
@@ -179,6 +172,9 @@ export function bindEvents() {
     });
 
     dom.format.addEventListener('change', () => {
+        store.format = dom.format.value;
+        syncFormatDom();
+        persistFormat(store.format);
         refresh();
         syncPreviewBar();
         if (getAutoSave()) performAutoSave();
@@ -361,9 +357,6 @@ export function bindEvents() {
 }
 
 function checkImageFits(dataUrl) {
-    if (store.opts.imageMode && store.opts.imageMode !== 'inline') {
-        return Promise.resolve(true);
-    }
     return new Promise((resolve) => {
         readDomSettings();
         const fmt = dom.format.value;

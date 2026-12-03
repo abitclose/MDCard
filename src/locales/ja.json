@@ -9,9 +9,7 @@
   },
   "format": {
     "portrait": "3:4 縦向き",
-    "story": "9:16 ストーリー",
-    "square": "1:1 正方形",
-    "wide": "16:9 ワイド"
+    "story": "9:16 ストーリー"
   },
   "editor": {
     "placeholder": "# ここに見出しを入力\u000a\u000aMarkdownで内容を記述...\u000a\u000a- **太字** と *斜体*\u000a- リストと > 引用\u000a\u000a=== を単独行に入れると強制改ページ\u000a--- で区切り線を描画",
@@ -20,7 +18,6 @@
   "drawer": {
     "title": "スタイル設定",
     "template": "テンプレート",
-    "imageMode": "画像スタイル",
     "theme": "テーマ",
     "typography": "タイポグラフィ",
     "color": "カラー",
@@ -87,37 +84,6 @@
     "swiss-minimal": { "name": "ミニマル", "desc": "スイス国際主義：細字サンセリフ、ミニマル余白、引用向け" },
     "swiss-card": { "name": "カード", "desc": "カードレイアウト：角丸と影、フォーマルな共有に最適" },
     "swiss-poster": { "name": "ポスター", "desc": "ポスタースタイル：超大細字タイトル、単一アクセントカラー、主張向け" }
-  },
-  "imageModes": {
-    "inline": { "name": "インライン" },
-    "top": {
-      "name": "上画像",
-      "variants": {
-        "bleed": "フルブリード",
-        "inset": "角丸インセット"
-      }
-    },
-    "bg": {
-      "name": "全面背景",
-      "variants": {
-        "dark": "ダークマスク",
-        "blur": "ソフトぼかし",
-        "gradient": "下部グラデ"
-      }
-    },
-    "polaroid": {
-      "name": "ポラロイド",
-      "variants": {
-        "tilt": "傾き",
-        "straight": "まっすぐ"
-      }
-    },
-    "sticker": {
-      "name": "ステッカー",
-      "variants": {
-        "br": "右下"
-      }
-    }
   },
   "palettes": {
     "0": "墨白",

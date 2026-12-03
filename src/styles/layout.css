@@ -635,8 +635,6 @@ body {
 @media (max-width: 1024px) and (min-width: 769px) {
     .mc__card--portrait { width: 240px; height: 320px; }
     .mc__card--story    { width: 216px; height: 384px; }
-    .mc__card--square   { width: 240px; height: 240px; }
-    .mc__card--wide     { width: 288px; height: 162px; }
     .mc__drawer-panel   { width: 360px; }
 }
 
@@ -646,6 +644,4 @@ body {
     .mc__template-grid { grid-template-columns: repeat(2, 1fr); }
     .mc__card--portrait { width: 200px; height: 267px; }
     .mc__card--story    { width: 180px; height: 320px; }
-    .mc__card--square   { width: 200px; height: 200px; }
-    .mc__card--wide     { width: 240px; height: 135px; }
 }

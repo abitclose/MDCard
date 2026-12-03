@@ -1,15 +1,12 @@
 import { FORMATS } from '../config.js';
 import PALETTES from '../palettes.js';
 import LAYOUTS from '../templates.js';
-import { IMAGE_MODES, getImageMode, resolveVariant } from '../image-modes.js';
 import { dom } from '../dom.js';
-import { store } from '../store.js';
+import { store, syncFormatDom } from '../store.js';
 import { t } from '../i18n.js';
 import {
     pickPalette,
     pickLayout,
-    pickImageMode,
-    pickImageVariant,
     openDrawer,
 } from './drawer.js';
 
@@ -32,30 +29,7 @@ export function syncPreviewBar() {
         dom.pbFormat.innerHTML = formatKeys
             .map(key => `<option value="${key}">${t('format.' + key)}</option>`)
             .join('');
-        dom.pbFormat.value = dom.format ? dom.format.value : formatKeys[0];
-    }
-
-    const activeMode = getImageMode(store.opts.imageMode);
-    const activeVariant = resolveVariant(activeMode, store.opts.imageVariant);
-
-    if (dom.pbImageMode) {
-        dom.pbImageMode.innerHTML = IMAGE_MODES
-            .map(m => `<option value="${m.id}">${t('imageModes.' + m.id + '.name')}</option>`)
-            .join('');
-        dom.pbImageMode.value = activeMode.id;
-    }
-
-    if (dom.pbImageVariant) {
-        if (activeMode.variants.length === 0) {
-            dom.pbImageVariant.hidden = true;
-            dom.pbImageVariant.innerHTML = '';
-        } else {
-            dom.pbImageVariant.hidden = false;
-            dom.pbImageVariant.innerHTML = activeMode.variants
-                .map(v => `<option value="${v}">${t('imageModes.' + activeMode.id + '.variants.' + v)}</option>`)
-                .join('');
-            dom.pbImageVariant.value = activeVariant;
-        }
+        dom.pbFormat.value = store.format;
     }
 
     if (dom.pbTemplate) {
@@ -96,30 +70,11 @@ export function initPreviewBar() {
 
     if (dom.pbFormat) {
         dom.pbFormat.addEventListener('change', () => {
-            const val = dom.pbFormat.value;
-            if (!dom.format) return;
-            dom.format.value = val;
-            if (dom.formatDropdown) {
-                dom.formatDropdown.querySelectorAll('.mc__format-option').forEach(o => {
-                    o.classList.toggle('active', o.dataset.format === val);
-                    if (o.dataset.format === val && dom.formatLabel) {
-                        dom.formatLabel.textContent = o.textContent;
-                    }
-                });
+            store.format = dom.pbFormat.value;
+            syncFormatDom();
+            if (dom.format) {
+                dom.format.dispatchEvent(new Event('change', { bubbles: true }));
             }
-            dom.format.dispatchEvent(new Event('change', { bubbles: true }));
-        });
-    }
-
-    if (dom.pbImageMode) {
-        dom.pbImageMode.addEventListener('change', () => {
-            pickImageMode(dom.pbImageMode.value);
-        });
-    }
-
-    if (dom.pbImageVariant) {
-        dom.pbImageVariant.addEventListener('change', () => {
-            pickImageVariant(dom.pbImageVariant.value);
         });
     }
 

@@ -9,9 +9,7 @@
   },
   "format": {
     "portrait": "3:4 세로",
-    "story": "9:16 스토리",
-    "square": "1:1 정사각형",
-    "wide": "16:9 와이드"
+    "story": "9:16 스토리"
   },
   "editor": {
     "placeholder": "# 여기에 제목 입력\u000a\u000aMarkdown으로 내용 작성...\u000a\u000a- **굵게** 와 *기울임*\u000a- 목록과 > 인용\u000a\u000a=== 를 단독 줄에 넣으면 강제 페이지 나누기\u000a--- 로 구분선 그리기",
@@ -20,7 +18,6 @@
   "drawer": {
     "title": "스타일 설정",
     "template": "템플릿",
-    "imageMode": "이미지 스타일",
     "theme": "테마",
     "typography": "타이포그래피",
     "color": "색상",
@@ -87,37 +84,6 @@
     "swiss-minimal": { "name": "미니멀", "desc": "스위스 국제주의: 가는 산세리프, 미니멀 여백, 인용에 적합" },
     "swiss-card": { "name": "카드", "desc": "카드 레이아웃: 둥근 모서리와 그림자, 공식 공유에 적합" },
     "swiss-poster": { "name": "포스터", "desc": "포스터 스타일: 초대형 가는 제목, 단일 강조색, 의견 표출에 적합" }
-  },
-  "imageModes": {
-    "inline": { "name": "본문 삽입" },
-    "top": {
-      "name": "상단 배너",
-      "variants": {
-        "bleed": "풀 블리드",
-        "inset": "둥근 여백"
-      }
-    },
-    "bg": {
-      "name": "전체 배경",
-      "variants": {
-        "dark": "어두운 음영",
-        "blur": "소프트 블러",
-        "gradient": "하단 그라데이션"
-      }
-    },
-    "polaroid": {
-      "name": "폴라로이드",
-      "variants": {
-        "tilt": "기울기",
-        "straight": "정렬"
-      }
-    },
-    "sticker": {
-      "name": "스티커",
-      "variants": {
-        "br": "우측 하단"
-      }
-    }
   },
   "palettes": {
     "0": "모노크롬",

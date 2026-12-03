@@ -146,8 +146,6 @@
                     <div class="mc__preview-bar" id="mc-preview-bar">
                         <div class="mc__preview-bar-left">
                             <select class="mc__pb-select" id="mc-pb-format" data-i18n-title="drawer.ratio"></select>
-                            <select class="mc__pb-select" id="mc-pb-image-mode" data-i18n-title="drawer.imageMode"></select>
-                            <select class="mc__pb-select" id="mc-pb-image-variant" hidden></select>
                             <select class="mc__pb-select" id="mc-pb-template" data-i18n-title="drawer.template"></select>
                             <div class="mc__pb-palette" id="mc-pb-palette-wrap">
                                 <button type="button" class="mc__pb-palette-btn" id="mc-pb-palette-btn" data-i18n-title="drawer.theme">
@@ -200,27 +198,18 @@
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                             </button>
                             <div class="mc__format-dropdown" id="mc-format-dropdown">
-                                <button class="mc__format-option active" data-format="portrait">3:4 竖版</button>
-                                <button class="mc__format-option" data-format="story">9:16 长图</button>
-                                <button class="mc__format-option" data-format="square">1:1 方形</button>
-                                <button class="mc__format-option" data-format="wide">16:9 宽屏</button>
+                                <button class="mc__format-option active" data-format="portrait" data-i18n="format.portrait">3:4 竖版</button>
+                                <button class="mc__format-option" data-format="story" data-i18n="format.story">9:16 长图</button>
                             </div>
                             <select class="mc__select mc__format-select" id="mc-format" hidden>
                                 <option value="portrait" data-i18n="format.portrait" selected>3:4 竖版</option>
                                 <option value="story" data-i18n="format.story">9:16 长图</option>
-                                <option value="square" data-i18n="format.square">1:1 方形</option>
-                                <option value="wide" data-i18n="format.wide">16:9 宽屏</option>
                             </select>
                         </div>
                     </div>
                     <div class="mc__group">
                         <h4 class="mc__group-title" data-i18n="drawer.template">模板</h4>
                         <div class="mc__template-grid" id="mc-template-grid"></div>
-                    </div>
-                    <div class="mc__group">
-                        <h4 class="mc__group-title" data-i18n="drawer.imageMode">图片样式</h4>
-                        <div class="mc__img-mode-grid" id="mc-image-mode-grid"></div>
-                        <div class="mc__img-variant-bar" id="mc-image-variant-bar" hidden></div>
                     </div>
                     <div class="mc__group">
                         <h4 class="mc__group-title" data-i18n="drawer.theme">主题</h4>
