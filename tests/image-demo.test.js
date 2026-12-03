@@ -96,6 +96,57 @@ describe('image-demo', () => {
                 'Subtitle Cover'
             );
         });
+
+        it('produces the same 4 cards with production mdRenderer.image wrapper and no phantom <p></p>', () => {
+            const prevRenderer = marked.defaults.renderer;
+            const prevBreaks = marked.defaults.breaks;
+            const prevGfm = marked.defaults.gfm;
+
+            try {
+                marked.setOptions({ breaks: true, gfm: true });
+                const mdRenderer = new marked.Renderer();
+                mdRenderer.image = function ({ href, text }) {
+                    const alt = text || '';
+                    const src = href || '';
+                    return `<div class="md-img-wrap"><img src="${src}" alt="${alt}" /></div>`;
+                };
+                marked.setOptions({ renderer: mdRenderer });
+
+                importImages(getDemoImages());
+                const rawMd = getDemoMarkdown(mockT);
+                const resolvedMd = resolveMarkdown(rawMd);
+                const settings = { ...DEFAULTS, imageMode: 'inline' };
+
+                const cards = paginateCards(resolvedMd, 'portrait', settings);
+                expect(cards).toHaveLength(4);
+
+                const expected = [
+                    { mode: 'bg', variant: 'gradient', cover: true },
+                    { mode: 'top', variant: 'bleed', cover: false },
+                    { mode: 'polaroid', variant: 'tilt', cover: false },
+                    { mode: 'sticker', variant: 'br', cover: false },
+                ];
+
+                cards.forEach((card, idx) => {
+                    expect(card.image).not.toBeNull();
+                    expect(card.image.mode).toBe(expected[idx].mode);
+                    expect(card.image.variant).toBe(expected[idx].variant);
+                    expect(card.cover).toBe(expected[idx].cover);
+                    expect(card.image.src.startsWith('data:image/svg+xml;base64,')).toBe(true);
+                    expect(card.html).not.toContain('<p></p>');
+                });
+
+                expect(cards[0].html).not.toContain('<blockquote>');
+                expect(cards[0].html).toContain(MOCK_DICT['demoCards.card1Title']);
+                expect(cards[2].image.caption).toBe(MOCK_DICT['demoCards.card3Caption']);
+            } finally {
+                marked.setOptions({
+                    renderer: prevRenderer,
+                    breaks: prevBreaks,
+                    gfm: prevGfm,
+                });
+            }
+        });
     });
 
     describe('loadImageModeDemo', () => {

@@ -243,6 +243,75 @@ describe('image-modes', () => {
       expect(chunks2[0].image).toBeNull();
       expect(chunks2[0].html).toContain('img:2');
     });
+
+    it('should ignore phantom empty <p></p> siblings from mdRenderer.image wrapper in untagged cover card', () => {
+      const html =
+        '<p><div class="md-img-wrap"><img src="img:1" alt=""></div></p>\n' +
+        '<blockquote><h1>Title</h1><p>Subtitle</p></blockquote>';
+      const chunks = splitSectionByCardImage(html, 'inline', '');
+      expect(chunks).toHaveLength(1);
+      expect(chunks[0]).toEqual({
+        html: '<h1>Title</h1><p>Subtitle</p>',
+        image: {
+          src: 'img:1',
+          alt: '',
+          caption: '',
+          mode: 'bg',
+          variant: 'gradient',
+        },
+        cover: true,
+      });
+      expect(chunks[0].html).not.toContain('<blockquote>');
+      expect(chunks[0].html).not.toContain('<p></p>');
+    });
+
+    it('should ignore phantom empty <p></p> siblings for explicit tagged images like #top-bleed', () => {
+      const html =
+        '<p><div class="md-img-wrap"><img src="img:2" alt="#top-bleed"></div></p>' +
+        '<h2>Heading</h2><p>Body</p>';
+      const chunks = splitSectionByCardImage(html, 'inline', '');
+      expect(chunks).toHaveLength(1);
+      expect(chunks[0]).toEqual({
+        html: '<h2>Heading</h2><p>Body</p>',
+        image: {
+          src: 'img:2',
+          alt: '#top-bleed',
+          caption: '',
+          mode: 'top',
+          variant: 'bleed',
+        },
+      });
+      expect(chunks[0].html).not.toContain('<p></p>');
+    });
+
+    it('should ignore phantom empty <p></p> siblings for explicit tagged image + blockquote cover', () => {
+      const html =
+        '<p><div class="md-img-wrap"><img src="img:1" alt="#bg-blur"></div></p>' +
+        '<blockquote><h1>Title</h1></blockquote>';
+      const chunks = splitSectionByCardImage(html, 'inline', '');
+      expect(chunks).toHaveLength(1);
+      expect(chunks[0]).toEqual({
+        html: '<h1>Title</h1>',
+        image: {
+          src: 'img:1',
+          alt: '#bg-blur',
+          caption: '',
+          mode: 'bg',
+          variant: 'blur',
+        },
+        cover: true,
+      });
+      expect(chunks[0].html).not.toContain('<blockquote>');
+      expect(chunks[0].html).not.toContain('<p></p>');
+    });
+
+    it('should preserve non-empty paragraphs containing void elements such as <p><br></p>', () => {
+      const html = '<p><br></p><p>Body</p>';
+      const chunks = splitSectionByCardImage(html, 'inline', '');
+      expect(chunks).toHaveLength(1);
+      expect(chunks[0].image).toBeNull();
+      expect(chunks[0].html).toBe('<p><br></p><p>Body</p>');
+    });
   });
 
   describe('cover syntax (>)', () => {

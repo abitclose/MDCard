@@ -214,6 +214,30 @@ function isBlockquoteNode(node) {
 }
 
 /**
+ * Check whether a DOM node is an empty `<p>` element with no element children
+ * and only whitespace text (e.g. phantom `<p></p>` produced when HTML5 auto-closes
+ * `<p>` around block-level `<div class="md-img-wrap">`).
+ * @param {Node} node
+ * @returns {boolean}
+ */
+function isEmptyParagraph(node) {
+    if (node.nodeType !== Node.ELEMENT_NODE) return false;
+    const el = /** @type {HTMLElement} */ (node);
+    if (el.tagName !== 'P') return false;
+    return el.children.length === 0 && !el.textContent.trim();
+}
+
+/**
+ * Check whether a top-level DOM node can be safely ignored during card chunk splitting
+ * (whitespace-only text nodes or empty `<p></p>` elements).
+ * @param {Node} node
+ * @returns {boolean}
+ */
+function isIgnorableNode(node) {
+    return (node.nodeType === Node.TEXT_NODE && !node.textContent.trim()) || isEmptyParagraph(node);
+}
+
+/**
  * Check whether the given nodes + image form a cover card candidate.
  * @param {Node[]} nodes
  * @param {{ src: string, alt: string, caption: string, mode: string, variant: string } | null} image
@@ -222,7 +246,7 @@ function isBlockquoteNode(node) {
  * @returns {boolean}
  */
 function isCoverCandidate(nodes, image, globalMode, globalVariant) {
-    const meaningful = nodes.filter(n => !(n.nodeType === Node.TEXT_NODE && !n.textContent.trim()));
+    const meaningful = nodes.filter(n => !isIgnorableNode(n));
     if (image !== null) {
         return meaningful.length >= 1 && meaningful.every(isBlockquoteNode);
     }
@@ -263,7 +287,7 @@ function isCoverCandidate(nodes, image, globalMode, globalVariant) {
  * @returns {{ html: string, image: { src: string, alt: string, caption: string, mode: string, variant: string } | null, cover?: boolean } | null}
  */
 function finalizeChunk(nodes, image, globalMode, globalVariant) {
-    const meaningful = nodes.filter(n => !(n.nodeType === Node.TEXT_NODE && !n.textContent.trim()));
+    const meaningful = nodes.filter(n => !isIgnorableNode(n));
 
     if (image !== null) {
         if (meaningful.length >= 1 && meaningful.every(isBlockquoteNode)) {
@@ -360,7 +384,7 @@ export function splitSectionByCardImage(html, globalMode = DEFAULT_IMAGE_MODE, g
     let currentImage = null;
 
     for (const node of Array.from(container.childNodes)) {
-        if (node.nodeType === Node.TEXT_NODE && !node.textContent.trim()) {
+        if (isIgnorableNode(node)) {
             continue;
         }
 
