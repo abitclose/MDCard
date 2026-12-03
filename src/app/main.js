@@ -8,9 +8,9 @@ import { bindEvents } from './ui/toolbar.js';
 import { initSheet } from './ui/sheet.js';
 import { initDraftSidebar, refreshDraftSidebar } from './ui/drafts-panel.js';
 import { initPreviewBar, syncPreviewBar } from './ui/preview-bar.js';
-import { initEditorToolbar, refreshEditorToolbarLabels } from './ui/editor-toolbar.js';
+import { initEditorToolbar, refreshEditorToolbarLabels, syncEditorToolbar } from './ui/editor-toolbar.js';
 import { t, init as initI18n, onLocaleChange, getLocale } from './i18n.js';
-import { loadDraft, getCurrentId, setCurrentId } from './draft.js';
+import { loadDraft, getCurrentId, setCurrentId, clearCurrentId } from './draft.js';
 import { importImages } from './image-upload.js';
 import { getDemoImages, getDemoMarkdown, isKnownDemoMarkdown } from './image-demo.js';
 import { showToast } from './toast.js';
@@ -46,38 +46,59 @@ function init() {
         importImages(getDemoImages());
         dom.markdown.value = getDemoMarkdown(t);
         refresh();
+        syncEditorToolbar();
     };
 
-    if (!fromHash && !fromLocal) {
-        // Check for emergency draft from beforeunload crash recovery
-        const emergencyMd = localStorage.getItem('mdcard-emergency-draft');
-        if (emergencyMd) {
-            const emergencyId = localStorage.getItem('mdcard-emergency-draft-id');
-            localStorage.removeItem('mdcard-emergency-draft');
-            localStorage.removeItem('mdcard-emergency-draft-id');
-            dom.markdown.value = emergencyMd;
-            if (emergencyId) setCurrentId(+emergencyId || null);
-            showToast(t('draft.restored', { title: t('draft.emergency') }));
-            refresh();
+    const emergencyMd = localStorage.getItem('mdcard-emergency-draft');
+    const emergencyIdRaw = localStorage.getItem('mdcard-emergency-draft-id');
+    localStorage.removeItem('mdcard-emergency-draft');
+    localStorage.removeItem('mdcard-emergency-draft-id');
+
+    const emergencyId = emergencyIdRaw ? +emergencyIdRaw || null : null;
+    const draftId = emergencyId ?? getCurrentId();
+
+    if (emergencyMd) {
+        dom.markdown.value = emergencyMd;
+        if (draftId != null) {
+            setCurrentId(draftId);
+            loadDraft(draftId).then(draft => {
+                if (draft) {
+                    importImages(draft.images);
+                } else if (isKnownDemoMarkdown(emergencyMd)) {
+                    importImages(getDemoImages());
+                }
+                refresh();
+                syncEditorToolbar();
+                refreshDraftSidebar();
+            }).catch(() => {
+                refresh();
+                syncEditorToolbar();
+            });
         } else {
-            const draftId = getCurrentId();
-            if (draftId != null) {
-                loadDraft(draftId).then(draft => {
-                    if (draft) {
-                        importImages(draft.images);
-                        dom.markdown.value = draft.md;
-                        showToast(t('draft.restored', { title: draft.title }));
-                        refresh();
-                        return;
-                    }
-                    applyDefaultDemo();
-                });
-            } else {
-                applyDefaultDemo();
+            if (isKnownDemoMarkdown(emergencyMd)) {
+                importImages(getDemoImages());
             }
+            refresh();
+            syncEditorToolbar();
         }
+    } else if (draftId != null) {
+        loadDraft(draftId).then(draft => {
+            if (draft) {
+                importImages(draft.images);
+                dom.markdown.value = draft.md;
+                showToast(t('draft.restored', { title: draft.title }));
+                refresh();
+                syncEditorToolbar();
+                refreshDraftSidebar();
+                return;
+            }
+            clearCurrentId();
+            applyDefaultDemo();
+        }).catch(() => {
+            applyDefaultDemo();
+        });
     } else {
-        refresh();
+        applyDefaultDemo();
     }
 
     onLocaleChange(() => {
