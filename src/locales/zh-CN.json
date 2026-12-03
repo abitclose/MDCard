@@ -20,6 +20,7 @@
   "drawer": {
     "title": "样式设置",
     "template": "模板",
+    "imageMode": "图片样式",
     "theme": "主题",
     "typography": "排版",
     "color": "颜色",
@@ -86,6 +87,37 @@
     "swiss-minimal": { "name": "极简", "desc": "瑞士国际主义：轻字重无衬线，极简留白，适合文艺摘录" },
     "swiss-card": { "name": "名片", "desc": "名片卡片：圆角投影，适合正式场合分享" },
     "swiss-poster": { "name": "海报", "desc": "海报风格：超大轻字重标题，单一强调色，适合观点输出" }
+  },
+  "imageModes": {
+    "inline": { "name": "文内嵌图" },
+    "top": {
+      "name": "上图下文",
+      "variants": {
+        "bleed": "通栏出血",
+        "inset": "圆角内嵌"
+      }
+    },
+    "bg": {
+      "name": "全屏底图",
+      "variants": {
+        "dark": "深色遮罩",
+        "blur": "柔焦毛玻璃",
+        "gradient": "底部渐变"
+      }
+    },
+    "polaroid": {
+      "name": "拍立得",
+      "variants": {
+        "tilt": "微倾",
+        "straight": "端正"
+      }
+    },
+    "sticker": {
+      "name": "角落贴图",
+      "variants": {
+        "br": "右下角"
+      }
+    }
   },
   "palettes": {
     "0": "墨白",

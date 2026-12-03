@@ -8,7 +8,7 @@ import { setupImageUpload } from '../image-upload.js';
 import { setLocale, getLocale, t } from '../i18n.js';
 import { dom } from '../dom.js';
 import { store, readDomSettings, writeDomSettings } from '../store.js';
-import { renderPalettes, renderLayouts, openDrawer, closeDrawer } from './drawer.js';
+import { renderPalettes, renderLayouts, renderImageModes, openDrawer, closeDrawer } from './drawer.js';
 import { refresh } from './preview.js';
 import { persist } from '../storage.js';
 import { saveDraft, getCurrentId, setCurrentId, clearCurrentId, getAutoSave } from '../draft.js';
@@ -103,6 +103,7 @@ export function resetAll() {
     writeDomSettings();
     renderPalettes();
     renderLayouts();
+    renderImageModes();
     refresh();
     showToast(t('toast.resetDone'));
 }
@@ -325,6 +326,9 @@ export function bindEvents() {
 }
 
 function checkImageFits(dataUrl) {
+    if (store.opts.imageMode && store.opts.imageMode !== 'inline') {
+        return Promise.resolve(true);
+    }
     return new Promise((resolve) => {
         readDomSettings();
         const fmt = dom.format.value;

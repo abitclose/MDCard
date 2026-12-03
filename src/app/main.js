@@ -2,7 +2,7 @@ import './analytics.js';
 import { dom } from './dom.js';
 import { store, writeDomSettings } from './store.js';
 import { loadFromHash, restore } from './storage.js';
-import { renderPalettes, renderLayouts, initCollapsibleGroups, applyPalette } from './ui/drawer.js';
+import { renderPalettes, renderLayouts, renderImageModes, initCollapsibleGroups, applyPalette } from './ui/drawer.js';
 import { refresh } from './ui/preview.js';
 import { bindEvents } from './ui/toolbar.js';
 import { initSheet } from './ui/sheet.js';
@@ -36,6 +36,7 @@ function init() {
     writeDomSettings();
     renderPalettes();
     renderLayouts();
+    renderImageModes();
     initCollapsibleGroups();
 
     if (!fromHash && !fromLocal) {
@@ -75,6 +76,7 @@ function init() {
     onLocaleChange(() => {
         renderPalettes();
         renderLayouts();
+        renderImageModes();
         if (dom.markdown.value === t('demo.content')) {
             dom.markdown.value = t('demo.content');
         }

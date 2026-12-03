@@ -17,6 +17,8 @@ export const dom = {
     closeDrawer:  $('mc-close-drawer'),
     paletteGrid:  $('mc-theme-grid'),
     templateGrid: $('mc-template-grid'),
+    imageModeGrid: $('mc-image-mode-grid'),
+    imageVariantBar: $('mc-image-variant-bar'),
     resetBtn:     $('mc-reset'),
     shareBtn:     $('mc-share-config'),
     langBtn:      $('mc-lang-btn'),

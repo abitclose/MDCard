@@ -1,6 +1,7 @@
 import LAYOUTS from '../templates.js';
 import { applyCardVars } from '../settings.js';
-import { paginateMarkdown } from '../paginator.js';
+import { paginateCards } from '../paginator.js';
+import { getCardImageClasses, renderCardImageSlot, getSlotHeight } from '../image-modes.js';
 import { resolveMarkdown } from '../image-upload.js';
 import { dom } from '../dom.js';
 import { store, readDomSettings } from '../store.js';
@@ -15,7 +16,7 @@ export function refresh() {
     const familyClass = layout ? 'mc--' + layout.family : '';
     const layoutClass = layout ? layout.cssClass : '';
 
-    store.pages = paginateMarkdown(md, fmt, store.opts, () => {
+    store.pages = paginateCards(md, fmt, store.opts, () => {
         showToast(t('toast.imageTooLarge'));
     }, layoutClass);
 
@@ -30,15 +31,25 @@ export function refresh() {
     dom.empty.style.display = 'none';
     const total = store.pages.length;
 
-    dom.cards.innerHTML = store.pages.map((html, i) => `
+    dom.cards.innerHTML = store.pages.map((page, i) => {
+        const imgClasses = getCardImageClasses(page.image);
+        const imgSlot = renderCardImageSlot(page.image, escHtml);
+        const slotH = page.image ? getSlotHeight(fmt, page.image.mode) : 0;
+        const styleAttr = slotH > 0 ? ` style="--mc-img-slot-h:${slotH}px"` : '';
+        const bodyHtml = page.html ? `<div class="mc__card-body">${page.html}</div>` : '';
+        const cls = `mc__card mc__card--${fmt} ${familyClass} ${layoutClass}${imgClasses ? ' ' + imgClasses : ''}`;
+
+        return `
         <div class="mc__card-wrapper">
             <span class="mc__card-badge">${i + 1}/${total}</span>
-            <div class="mc__card mc__card--${fmt} ${familyClass} ${layoutClass}">
-                <div class="mc__card-body">${html}</div>
+            <div class="${cls}"${styleAttr}>
+                ${imgSlot}
+                ${bodyHtml}
                 ${store.opts.watermark ? `<div class="mc__card-watermark">${escHtml(store.opts.watermark)}</div>` : ''}
             </div>
         </div>
-    `).join('');
+    `;
+    }).join('');
 
     dom.cards.querySelectorAll('.mc__card').forEach(el => applyCardVars(el, store.opts));
 

@@ -20,6 +20,7 @@
   "drawer": {
     "title": "스타일 설정",
     "template": "템플릿",
+    "imageMode": "이미지 스타일",
     "theme": "테마",
     "typography": "타이포그래피",
     "color": "색상",
@@ -86,6 +87,37 @@
     "swiss-minimal": { "name": "미니멀", "desc": "스위스 국제주의: 가는 산세리프, 미니멀 여백, 인용에 적합" },
     "swiss-card": { "name": "카드", "desc": "카드 레이아웃: 둥근 모서리와 그림자, 공식 공유에 적합" },
     "swiss-poster": { "name": "포스터", "desc": "포스터 스타일: 초대형 가는 제목, 단일 강조색, 의견 표출에 적합" }
+  },
+  "imageModes": {
+    "inline": { "name": "본문 삽입" },
+    "top": {
+      "name": "상단 배너",
+      "variants": {
+        "bleed": "풀 블리드",
+        "inset": "둥근 여백"
+      }
+    },
+    "bg": {
+      "name": "전체 배경",
+      "variants": {
+        "dark": "어두운 음영",
+        "blur": "소프트 블러",
+        "gradient": "하단 그라데이션"
+      }
+    },
+    "polaroid": {
+      "name": "폴라로이드",
+      "variants": {
+        "tilt": "기울기",
+        "straight": "정렬"
+      }
+    },
+    "sticker": {
+      "name": "스티커",
+      "variants": {
+        "br": "우측 하단"
+      }
+    }
   },
   "palettes": {
     "0": "모노크롬",

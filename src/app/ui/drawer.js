@@ -1,6 +1,7 @@
 import PALETTES from '../palettes.js';
 import LAYOUTS from '../templates.js';
 import { DEFAULTS } from '../config.js';
+import { IMAGE_MODES, getImageMode, resolveVariant } from '../image-modes.js';
 import { dom } from '../dom.js';
 import { store, writeDomSettings } from '../store.js';
 import { t } from '../i18n.js';
@@ -44,6 +45,56 @@ export function renderLayouts() {
     dom.templateGrid.querySelectorAll('.mc__template-item').forEach(el => {
         el.addEventListener('click', () => pickLayout(el.dataset.id));
     });
+}
+
+export function renderImageModes() {
+    if (!dom.imageModeGrid) return;
+
+    const activeMode = getImageMode(store.opts.imageMode);
+    const activeVariant = resolveVariant(activeMode, store.opts.imageVariant);
+
+    dom.imageModeGrid.innerHTML = IMAGE_MODES.map(m => `
+        <button type="button" class="mc__img-mode-item ${m.id === activeMode.id ? 'mc__img-mode-item--active' : ''}" data-mode="${m.id}">
+            ${t('imageModes.' + m.id + '.name')}
+        </button>
+    `).join('');
+
+    dom.imageModeGrid.querySelectorAll('.mc__img-mode-item').forEach(el => {
+        el.addEventListener('click', () => pickImageMode(el.dataset.mode));
+    });
+
+    if (dom.imageVariantBar) {
+        if (activeMode.variants.length === 0) {
+            dom.imageVariantBar.hidden = true;
+            dom.imageVariantBar.innerHTML = '';
+        } else {
+            dom.imageVariantBar.hidden = false;
+            dom.imageVariantBar.innerHTML = activeMode.variants.map(v => `
+                <button type="button" class="mc__img-variant-pill ${v === activeVariant ? 'mc__img-variant-pill--active' : ''}" data-variant="${v}">
+                    ${t('imageModes.' + activeMode.id + '.variants.' + v)}
+                </button>
+            `).join('');
+
+            dom.imageVariantBar.querySelectorAll('.mc__img-variant-pill').forEach(el => {
+                el.addEventListener('click', () => pickImageVariant(el.dataset.variant));
+            });
+        }
+    }
+}
+
+export function pickImageMode(id) {
+    const modeObj = getImageMode(id);
+    store.opts.imageMode = modeObj.id;
+    store.opts.imageVariant = modeObj.defaultVariant || '';
+    renderImageModes();
+    refresh();
+}
+
+export function pickImageVariant(variant) {
+    const modeObj = getImageMode(store.opts.imageMode);
+    store.opts.imageVariant = resolveVariant(modeObj, variant);
+    renderImageModes();
+    refresh();
 }
 
 export function applyPalette(idx) {
