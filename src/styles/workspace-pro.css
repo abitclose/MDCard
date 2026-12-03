@@ -260,6 +260,10 @@
     overflow: hidden;
     padding: 0;
     gap: 0;
+    background: var(--mc-canvas-bg);
+    border: 1px solid var(--mc-glass-border);
+    border-radius: var(--mc-radius-lg);
+    box-shadow: var(--mc-glass-shadow);
 }
 
 .mc__preview-bar {
@@ -272,7 +276,7 @@
     background: var(--mc-glass-bg);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border-radius: var(--mc-radius-md) var(--mc-radius-md) 0 0;
+    border-radius: calc(var(--mc-radius-lg) - 1px) calc(var(--mc-radius-lg) - 1px) 0 0;
     flex-shrink: 0;
     position: relative;
     z-index: 10;
@@ -366,6 +370,7 @@
     grid-template-columns: repeat(5, 24px);
     gap: 6px;
     padding: 8px;
+    background: var(--mc-toast-bg);
     border-radius: var(--mc-radius-md);
     z-index: 30;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
@@ -432,9 +437,15 @@
     overflow-y: auto;
     display: flex;
     flex-direction: column;
-    padding: 36px 40px 48px;
+    background-color: var(--mc-canvas-bg);
+    background-image: radial-gradient(circle, var(--mc-canvas-dot) 1px, transparent 1px);
+    background-size: 18px 18px;
+    background-position: 9px 9px;
+    background-attachment: local;
+    box-shadow: var(--mc-canvas-inset);
+    padding: 36px clamp(20px, 3vw, 40px) 48px;
     scrollbar-width: thin;
-    scrollbar-color: var(--mc-glass-border) transparent;
+    scrollbar-color: var(--mc-canvas-scrollbar) transparent;
 }
 
 .mc__preview-stage::-webkit-scrollbar {
@@ -442,12 +453,23 @@
 }
 
 .mc__preview-stage::-webkit-scrollbar-thumb {
-    background: var(--mc-glass-border);
+    background: var(--mc-canvas-scrollbar);
     border-radius: var(--mc-radius-xs);
 }
 
 .mc__preview-stage .mc__preview-cards {
     gap: 28px;
+}
+
+.mc__preview-cards .mc__card {
+    box-shadow: var(--mc-card-stage-shadow);
+    transition: box-shadow var(--mc-transition);
+}
+
+@media (hover: hover) {
+    .mc__preview-cards .mc__card-wrapper:hover .mc__card {
+        box-shadow: var(--mc-card-stage-shadow-hover);
+    }
 }
 
 @media (max-width: 768px) {
@@ -467,6 +489,9 @@
         overflow: hidden;
         padding: 0;
         min-height: 0;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
     }
 
     .mc__preview-bar {
@@ -475,7 +500,7 @@
     }
 
     .mc__preview-stage {
-        padding: 16px;
+        padding: 20px 16px 28px;
     }
 
     .mc__preview-stage .mc__preview-cards {
