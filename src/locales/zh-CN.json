@@ -134,6 +134,20 @@
   "demo": {
     "content": "# MDCard\u000a\u000a将 Markdown 转为精美分享卡片\u000a\u000a## 特色功能\u000a\u000a- **16 款主题配色** 一键切换\u000a- **毛玻璃界面** 现代设计语言\u000a- **水印 & 配置分享** 原创保护\u000a\u000a===\u000a\u000a## 快速上手\u000a\u000a1. 左侧编写 Markdown\u000a2. 点击 \uD83C\uDCCF 按钮打开样式面板\u000a3. 选择主题或自定义颜色\u000a4. 导出 PNG / JPG\u000a\u000a> 用 === 强制分页，用 --- 渲染分割线"
   },
+  "demoCards": {
+    "label": "示例",
+    "tooltip": "加载图片模式示例卡片",
+    "confirmLoad": "加载示例将替换当前编辑区内容，是否继续？",
+    "loaded": "已加载图片模式示例卡片",
+    "card1Title": "落日余晖",
+    "card1Body": "全屏底图配合底部暗色渐变，让标题与正文在画面下方自然浮现。",
+    "card2Title": "通栏封面的呼吸感",
+    "card2Body": "上图下文通栏出血模式，适合图文快报、书摘封面与视觉导读。",
+    "card3Caption": "橘子海与黄昏",
+    "card3Body": "微微倾斜的拍立得相框，为随笔和旅行片段保留一份胶片温度。",
+    "card4Title": "用图片标签自由切换版式",
+    "card4Body": "在图片的 alt 文本前加上模式标签，即可为单张卡片指定版式：\n\n- `#bg-gradient` 全屏底图底部渐变\n- `#top-bleed` 上图下文通栏出血\n- `#polaroid-tilt` 拍立得微倾相框\n- `#sticker-br` 右下角悬浮贴图"
+  },
   "draft": {
     "restored": "已恢复草稿「{title}」",
     "autoSave": "自动保存草稿",

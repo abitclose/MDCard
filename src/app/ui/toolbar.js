@@ -4,7 +4,8 @@ import { levelToValue } from '../config.js';
 import { createDefaults, availableHeight, applyCardVars } from '../settings.js';
 import { renderToImage, triggerDownload, dataUrlToBlob } from '../renderer.js';
 import { showToast } from '../toast.js';
-import { setupImageUpload } from '../image-upload.js';
+import { setupImageUpload, exportImages, importImages } from '../image-upload.js';
+import { loadImageModeDemo } from '../image-demo.js';
 import { setLocale, getLocale, t } from '../i18n.js';
 import { dom } from '../dom.js';
 import { store, readDomSettings, writeDomSettings } from '../store.js';
@@ -12,7 +13,6 @@ import { renderPalettes, renderLayouts, renderImageModes, openDrawer, closeDrawe
 import { refresh } from './preview.js';
 import { persist } from '../storage.js';
 import { saveDraft, getCurrentId, setCurrentId, clearCurrentId, getAutoSave } from '../draft.js';
-import { exportImages } from '../image-upload.js';
 import { openDraftsPanel } from './drafts-panel.js';
 import JSZip from 'jszip';
 
@@ -275,11 +275,22 @@ export function bindEvents() {
         }
     });
 
+    const handleLoadDemo = () => loadImageModeDemo({
+        textarea: dom.markdown,
+        t,
+        importImages,
+        clearCurrentId,
+        refresh,
+        showToast,
+    });
+
+    if (dom.demoBtn) dom.demoBtn.addEventListener('click', handleLoadDemo);
     dom.draftsBtn.addEventListener('click', openDraftsPanel);
 
     // ── Mobile overflow menu ──────────────────────────────────────────────
     const overflowArea = document.getElementById('mc-overflow-area');
     const overflowBtn = document.getElementById('mc-overflow-btn');
+    const mobileDemo = document.getElementById('mc-demo-m');
     const mobileDrafts = document.getElementById('mc-drafts-m');
 
     if (overflowBtn && overflowArea) {
@@ -291,6 +302,13 @@ export function bindEvents() {
             if (!overflowArea.contains(e.target)) {
                 overflowArea.classList.remove('mc__overflow--open');
             }
+        });
+    }
+
+    if (mobileDemo) {
+        mobileDemo.addEventListener('click', () => {
+            overflowArea?.classList.remove('mc__overflow--open');
+            handleLoadDemo();
         });
     }
 

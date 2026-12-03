@@ -288,3 +288,9 @@
     bottom: 24px;
     right: 12px;
 }
+
+@media (max-width: 768px) {
+    .mc__demo:not(.mc__overflow-item) {
+        display: none;
+    }
+}
