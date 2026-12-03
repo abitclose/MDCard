@@ -1,3 +1,4 @@
+import { normalizeFormat } from './config.js';
 import { applyCardVars, availableHeight } from './settings.js';
 import { splitSectionByCardImage, getSlotHeight } from './image-modes.js';
 
@@ -7,7 +8,7 @@ const UNSPLITTABLE_TAGS = new Set(['H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'HR']);
  * Parse and paginate raw Markdown text into an array of card descriptors
  * containing HTML and optional extracted card-level image metadata.
  * @param {string} raw - Raw Markdown input
- * @param {string} fmt - Format key from FORMATS (portrait|story|square|wide)
+ * @param {string} fmt - Format key from FORMATS (portrait|story)
  * @param {import('./config.js').DEFAULTS} s - Current style settings
  * @param {Function} [onWarn] - Callback when an image exceeds page height
  * @param {string} [tplClass] - Template CSS class for accurate measurement
@@ -16,11 +17,12 @@ const UNSPLITTABLE_TAGS = new Set(['H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'HR']);
 export function paginateCards(raw, fmt, s, onWarn, tplClass) {
     if (!raw.trim()) return [];
 
+    const safeFmt = normalizeFormat(fmt);
     const sections = raw.split(/^===$/m).map(t => t.trim()).filter(Boolean);
     const cards = [];
 
     const probe = document.createElement('div');
-    probe.className = `mc__card mc__card--${fmt}${tplClass ? ' ' + tplClass : ''}`;
+    probe.className = `mc__card mc__card--${safeFmt}${tplClass ? ' ' + tplClass : ''}`;
     probe.style.cssText = 'position:absolute;left:-9999px;top:0;';
     applyCardVars(probe, s);
     document.body.appendChild(probe);
@@ -29,12 +31,9 @@ export function paginateCards(raw, fmt, s, onWarn, tplClass) {
     contentBox.className = 'mc__card-body';
     probe.appendChild(contentBox);
 
-    const globalMode = s?.imageMode;
-    const globalVariant = s?.imageVariant;
-
     for (const sec of sections) {
         const secHtml = marked.parse(sec);
-        const chunks = splitSectionByCardImage(secHtml, globalMode, globalVariant);
+        const chunks = splitSectionByCardImage(secHtml);
 
         for (const chunk of chunks) {
             const isCover = Boolean(chunk.cover);
@@ -45,8 +44,8 @@ export function paginateCards(raw, fmt, s, onWarn, tplClass) {
                 continue;
             }
 
-            const slotOffset = chunk.image ? getSlotHeight(fmt, chunk.image.mode) : 0;
-            const maxH = availableHeight(fmt, s, slotOffset);
+            const slotOffset = chunk.image ? getSlotHeight(safeFmt, chunk.image.mode) : 0;
+            const maxH = availableHeight(safeFmt, s, slotOffset);
             const secPages = paginateSection(contentBox, chunk.html, maxH, onWarn);
 
             for (let i = 0; i < secPages.length; i++) {
@@ -68,7 +67,7 @@ export function paginateCards(raw, fmt, s, onWarn, tplClass) {
  * Supports `===` as section separator and `---` as manual page break.
  * Auto-paginates at line boundaries using streaming measurement.
  * @param {string} raw - Raw Markdown input
- * @param {string} fmt - Format key from FORMATS (portrait|story|square|wide)
+ * @param {string} fmt - Format key from FORMATS (portrait|story)
  * @param {import('./config.js').DEFAULTS} s - Current style settings
  * @param {Function} [onWarn] - Callback when an image exceeds page height
  * @param {string} [tplClass] - Template CSS class for accurate measurement

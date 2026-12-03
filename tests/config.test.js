@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import {
   FORMATS,
+  DEFAULT_FORMAT,
+  normalizeFormat,
   LEVELS,
   levelToValue,
   valueToLevel,
@@ -9,29 +11,44 @@ import {
 
 describe('config', () => {
   describe('FORMATS', () => {
-    it('should have four aspect ratios', () => {
-      expect(Object.keys(FORMATS)).toHaveLength(4);
+    it('should have two aspect ratios (portrait and story)', () => {
+      expect(Object.keys(FORMATS)).toEqual(['portrait', 'story']);
       expect(FORMATS).toHaveProperty('portrait');
       expect(FORMATS).toHaveProperty('story');
-      expect(FORMATS).toHaveProperty('square');
-      expect(FORMATS).toHaveProperty('wide');
+      expect(FORMATS).not.toHaveProperty('square');
+      expect(FORMATS).not.toHaveProperty('wide');
     });
 
     it('should have valid dimensions for portrait', () => {
       expect(FORMATS.portrait.w).toBe(1080);
       expect(FORMATS.portrait.h).toBe(1440);
-      expect(FORMATS.portrait.w / FORMATS.portrait.h).toBeCloseTo(0.75, 1);
+      expect(FORMATS.portrait.w / FORMATS.portrait.h).toBeCloseTo(0.75, 2);
     });
 
-    it('should have valid dimensions for square', () => {
-      expect(FORMATS.square.w).toBe(1080);
-      expect(FORMATS.square.h).toBe(1080);
+    it('should have valid dimensions for story', () => {
+      expect(FORMATS.story.w).toBe(1080);
+      expect(FORMATS.story.h).toBe(1920);
+      expect(FORMATS.story.w / FORMATS.story.h).toBeCloseTo(0.5625, 3);
+    });
+  });
+
+  describe('DEFAULT_FORMAT & normalizeFormat', () => {
+    it('should default to portrait', () => {
+      expect(DEFAULT_FORMAT).toBe('portrait');
     });
 
-    it('should have valid dimensions for wide', () => {
-      expect(FORMATS.wide.w).toBe(1920);
-      expect(FORMATS.wide.h).toBe(1080);
-      expect(FORMATS.wide.w / FORMATS.wide.h).toBeCloseTo(1.778, 1);
+    it('should keep valid formats unchanged', () => {
+      expect(normalizeFormat('portrait')).toBe('portrait');
+      expect(normalizeFormat('story')).toBe('story');
+    });
+
+    it('should fall back to portrait for removed or invalid formats', () => {
+      expect(normalizeFormat('square')).toBe('portrait');
+      expect(normalizeFormat('wide')).toBe('portrait');
+      expect(normalizeFormat('')).toBe('portrait');
+      expect(normalizeFormat(null)).toBe('portrait');
+      expect(normalizeFormat(undefined)).toBe('portrait');
+      expect(normalizeFormat('toString')).toBe('portrait');
     });
   });
 
@@ -121,6 +138,8 @@ describe('config', () => {
       expect(DEFAULTS).toHaveProperty('bc');
       expect(DEFAULTS).toHaveProperty('br');
       expect(DEFAULTS).toHaveProperty('watermark');
+      expect(DEFAULTS).not.toHaveProperty('imageMode');
+      expect(DEFAULTS).not.toHaveProperty('imageVariant');
     });
 
     it('should have valid default values', () => {

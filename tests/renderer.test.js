@@ -17,7 +17,7 @@ describe('renderer', () => {
       domtoimage.toPng.mockResolvedValue('data:image/png;base64,MOCK');
     });
 
-    it.each(['portrait', 'story', 'square', 'wide'])(
+    it.each(['portrait', 'story'])(
       'should pass explicit preview dimensions and scale for %s format',
       async (fmt) => {
         const cfg = FORMATS[fmt];

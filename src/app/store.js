@@ -1,4 +1,4 @@
-import { levelToValue, valueToLevel } from './config.js';
+import { DEFAULT_FORMAT, normalizeFormat, levelToValue, valueToLevel } from './config.js';
 import { createDefaults } from './settings.js';
 import { DEFAULT_LAYOUT } from './templates.js';
 import { dom } from './dom.js';
@@ -6,6 +6,7 @@ import { dom } from './dom.js';
 let opts = createDefaults();
 let paletteIdx = 5;
 let layoutId = DEFAULT_LAYOUT;
+let format = DEFAULT_FORMAT;
 let pages = [];
 
 export const store = {
@@ -15,11 +16,32 @@ export const store = {
     set paletteIdx(v)    { paletteIdx = v; },
     get layoutId()       { return layoutId; },
     set layoutId(v)      { layoutId = v; },
+    get format()         { return format; },
+    set format(v)        { format = normalizeFormat(v); },
     get pages()          { return pages; },
     set pages(v)         { pages = v; },
 };
 
+export function syncFormatDom() {
+    if (dom.format) {
+        dom.format.value = format;
+    }
+    if (dom.formatDropdown) {
+        dom.formatDropdown.querySelectorAll('.mc__format-option').forEach(o => {
+            const active = o.dataset.format === format;
+            o.classList.toggle('active', active);
+            if (active && dom.formatLabel) {
+                dom.formatLabel.textContent = o.textContent;
+            }
+        });
+    }
+}
+
 export function readDomSettings() {
+    if (dom.format) {
+        format = normalizeFormat(dom.format.value);
+    }
+    if (!dom.h1) return;
     opts.h1 = levelToValue('h1', +dom.h1.value);
     opts.h2 = levelToValue('h2', +dom.h2.value);
     opts.h3 = levelToValue('h3', +dom.h3.value);
@@ -63,4 +85,5 @@ export function writeDomSettings() {
     dom.bc.style.opacity = opts.bw === 0 ? '0.4' : '';
     dom.br.value = lbr;   dom.brV.textContent = opts.br + 'px';
     dom.watermark.value = opts.watermark;
+    syncFormatDom();
 }

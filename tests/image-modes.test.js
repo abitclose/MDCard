@@ -137,14 +137,14 @@ describe('image-modes', () => {
     it('should calculate rounded slot height for slot-layer modes', () => {
       expect(getSlotHeight('portrait', 'top')).toBe(Math.round(FORMATS.portrait.ph * 0.44));
       expect(getSlotHeight('story', 'polaroid')).toBe(Math.round(FORMATS.story.ph * 0.48));
-      expect(getSlotHeight('square', 'top')).toBe(Math.round(FORMATS.square.ph * 0.44));
-      expect(getSlotHeight('wide', 'polaroid')).toBe(Math.round(FORMATS.wide.ph * 0.48));
     });
 
-    it('should return 0 for inline, overlay modes, and unknown formats', () => {
+    it('should return 0 for inline, overlay modes, and unsupported formats', () => {
       expect(getSlotHeight('portrait', 'inline')).toBe(0);
       expect(getSlotHeight('portrait', 'bg')).toBe(0);
       expect(getSlotHeight('portrait', 'sticker')).toBe(0);
+      expect(getSlotHeight('square', 'top')).toBe(0);
+      expect(getSlotHeight('wide', 'polaroid')).toBe(0);
       expect(getSlotHeight('unknown-fmt', 'top')).toBe(0);
     });
   });

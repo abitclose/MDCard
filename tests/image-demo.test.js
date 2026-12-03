@@ -70,7 +70,7 @@ describe('image-demo', () => {
             expect(generateTitle(rawMd)).toBe('Dusk Horizon');
 
             const resolvedMd = resolveMarkdown(rawMd);
-            const settings = { ...DEFAULTS, imageMode: 'inline' };
+            const settings = { ...DEFAULTS };
 
             const cards = paginateCards(resolvedMd, 'portrait', settings);
             expect(cards).toHaveLength(4);
@@ -118,7 +118,7 @@ describe('image-demo', () => {
                 importImages(getDemoImages());
                 const rawMd = getDemoMarkdown(mockT);
                 const resolvedMd = resolveMarkdown(rawMd);
-                const settings = { ...DEFAULTS, imageMode: 'inline' };
+                const settings = { ...DEFAULTS };
 
                 const cards = paginateCards(resolvedMd, 'portrait', settings);
                 expect(cards).toHaveLength(4);

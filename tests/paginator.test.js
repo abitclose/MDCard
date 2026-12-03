@@ -131,7 +131,7 @@ describe('paginator', () => {
   });
 
   describe('paginateMarkdown - all formats', () => {
-    const formats = ['portrait', 'story', 'square', 'wide'];
+    const formats = ['portrait', 'story'];
 
     for (const fmt of formats) {
       it(`should produce valid output for ${fmt} format`, async () => {
@@ -142,13 +142,20 @@ describe('paginator', () => {
         expect(result[0].length).toBeGreaterThan(0);
       });
     }
+
+    it('should safely fall back to portrait for removed or invalid formats', async () => {
+      const { paginateCards } = await import('../src/app/paginator.js');
+      const cards = paginateCards('# Test\n\nFallback check', 'wide', createMockSettings());
+      expect(cards).toHaveLength(1);
+      expect(cards[0].html).toContain('Fallback check');
+    });
   });
 
   describe('paginateCards - card image modes', () => {
     it('should keep default inline mode compatible with image: null', async () => {
       const { paginateCards, paginateMarkdown } = await import('../src/app/paginator.js');
       const md = '![Photo](img:1)\n\nHello inline';
-      const settings = createMockSettings({ imageMode: 'inline' });
+      const settings = createMockSettings();
       const cards = paginateCards(md, 'portrait', settings);
       expect(cards).toHaveLength(1);
       expect(cards[0].image).toBeNull();
@@ -156,26 +163,26 @@ describe('paginator', () => {
       expect(paginateMarkdown(md, 'portrait', settings)).toEqual(cards.map(c => c.html));
     });
 
-    it('should auto-split cards on multiple images in non-inline mode', async () => {
+    it('should auto-split cards on multiple images driven by per-card #tag syntax', async () => {
       const { paginateCards } = await import('../src/app/paginator.js');
-      const md = '![First](img:1)\n\nText one\n\n![Second](img:2)\n\nText two';
-      const settings = createMockSettings({ imageMode: 'top', imageVariant: 'inset' });
+      const md = '![#top-inset First](img:1)\n\nText one\n\n![#top-inset Second](img:2)\n\nText two';
+      const settings = createMockSettings();
       const cards = paginateCards(md, 'portrait', settings);
       expect(cards).toHaveLength(2);
-      expect(cards[0].image).toMatchObject({ src: 'img:1', mode: 'top', variant: 'inset' });
+      expect(cards[0].image).toMatchObject({ src: 'img:1', mode: 'top', variant: 'inset', caption: 'First' });
       expect(cards[0].html).toContain('Text one');
-      expect(cards[1].image).toMatchObject({ src: 'img:2', mode: 'top', variant: 'inset' });
+      expect(cards[1].image).toMatchObject({ src: 'img:2', mode: 'top', variant: 'inset', caption: 'Second' });
       expect(cards[1].html).toContain('Text two');
     });
 
-    it('should support pure image card without body text', async () => {
+    it('should support pure image card without body text via #tag syntax', async () => {
       const { paginateCards } = await import('../src/app/paginator.js');
-      const md = '![Cover](img:solo)';
-      const settings = createMockSettings({ imageMode: 'bg', imageVariant: 'blur' });
+      const md = '![#bg-blur Cover](img:solo)';
+      const settings = createMockSettings();
       const cards = paginateCards(md, 'portrait', settings);
       expect(cards).toHaveLength(1);
       expect(cards[0].html).toBe('');
-      expect(cards[0].image).toMatchObject({ src: 'img:solo', mode: 'bg', variant: 'blur' });
+      expect(cards[0].image).toMatchObject({ src: 'img:solo', mode: 'bg', variant: 'blur', caption: 'Cover' });
     });
 
     it('should deduct slot height and enforce MIN_CONTENT_HEIGHT floor', async () => {
@@ -187,7 +194,7 @@ describe('paginator', () => {
       expect(withSlotH).toBe(baseH - topSlot);
 
       const extreme = createMockSettings({ pad: 96, my: 60, bw: 16 });
-      expect(availableHeight('wide', extreme, getSlotHeight('wide', 'polaroid'))).toBe(60);
+      expect(availableHeight('portrait', extreme, getSlotHeight('portrait', 'polaroid'))).toBe(60);
     });
 
     it('should attach image only to the first page when a chunk overflows to multiple pages', async () => {
@@ -204,7 +211,7 @@ describe('paginator', () => {
 
       try {
         const md = '![#top-bleed Hero](img:hero)\n\nParagraph 1\n\nParagraph 2\n\nParagraph 3\n\nParagraph 4';
-        const cards = paginateCards(md, 'portrait', createMockSettings({ imageMode: 'inline' }));
+        const cards = paginateCards(md, 'portrait', createMockSettings());
         expect(cards.length).toBeGreaterThan(1);
         expect(cards[0].image).toMatchObject({
           src: 'img:hero',
@@ -228,7 +235,7 @@ describe('paginator', () => {
       const { paginateCards } = await import('../src/app/paginator.js');
 
       const singleMd = '> # Cover Heading\n>\n> Short subtitle\n\n===\n\n# Normal Page\n\nBody text';
-      const singleCards = paginateCards(singleMd, 'portrait', createMockSettings({ imageMode: 'inline' }));
+      const singleCards = paginateCards(singleMd, 'portrait', createMockSettings());
       expect(singleCards).toHaveLength(2);
       expect(singleCards[0].cover).toBe(true);
       expect(singleCards[0].html).not.toContain('<blockquote>');
@@ -250,7 +257,7 @@ describe('paginator', () => {
         const overflowCards = paginateCards(
           overflowCoverMd,
           'portrait',
-          createMockSettings({ imageMode: 'inline' }),
+          createMockSettings(),
         );
         expect(overflowCards.length).toBeGreaterThan(1);
         expect(overflowCards[0].cover).toBe(true);

@@ -6,9 +6,18 @@
 export const FORMATS = {
     portrait: { w: 1080, h: 1440, pw: 300, ph: 400 },
     story:    { w: 1080, h: 1920, pw: 270, ph: 480 },
-    square:   { w: 1080, h: 1080, pw: 300, ph: 300 },
-    wide:     { w: 1920, h: 1080, pw: 360, ph: 203 },
 };
+
+export const DEFAULT_FORMAT = 'portrait';
+
+/**
+ * Normalize a format key, falling back to DEFAULT_FORMAT when unsupported.
+ * @param {string} fmt - Candidate format key
+ * @returns {string} Valid format key from FORMATS
+ */
+export function normalizeFormat(fmt) {
+    return Object.prototype.hasOwnProperty.call(FORMATS, fmt) ? fmt : DEFAULT_FORMAT;
+}
 
 /**
  * Discrete level lookup tables for each style property.
@@ -60,7 +69,7 @@ export function valueToLevel(key, value) {
 
 /**
  * Default style settings for new cards.
- * @type {{ h1: number, h2: number, h3: number, bodyFs: number, lh: number, bg: string, headC: string, bodyC: string, pad: number, my: number, bw: number, bc: string, br: number, watermark: string, imageMode: string, imageVariant: string }}
+ * @type {{ h1: number, h2: number, h3: number, bodyFs: number, lh: number, bg: string, headC: string, bodyC: string, pad: number, my: number, bw: number, bc: string, br: number, watermark: string }}
  */
 export const DEFAULTS = {
     h1: 20, h2: 18, h3: 16,
@@ -70,6 +79,4 @@ export const DEFAULTS = {
     bw: 0, bc: '#E0E0E0',
     br: 0,
     watermark: 'MDCard',
-    imageMode: 'inline',
-    imageVariant: '',
 };
