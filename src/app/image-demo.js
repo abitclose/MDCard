@@ -156,6 +156,8 @@ const DEMO_IMAGE_URLS = [
     svgToDataUrl(DEMO_SVG_STICKER),
 ];
 
+const knownDemoMarkdowns = new Set();
+
 /**
  * Return the 4 built-in demo images as [id, dataUrl] entries for importImages().
  * @returns {Array<[number, string]>}
@@ -170,17 +172,26 @@ export function getDemoImages() {
  * @returns {string}
  */
 export function getDemoMarkdown(t) {
-    const card1Lines = String(t('demoCards.card1Body') || '')
-        .split('\n')
-        .map(line => (line.trim() ? `> ${line}` : '>'))
-        .join('\n');
     const cards = [
-        `![](img:1)\n\n> # ${t('demoCards.card1Title')}\n>\n${card1Lines}`,
+        `![#bg-gradient](img:1)\n\n# ${t('demoCards.card1Title')}\n\n${t('demoCards.card1Body')}`,
         `![#top-bleed](img:2)\n\n## ${t('demoCards.card2Title')}\n\n${t('demoCards.card2Body')}`,
         `![#polaroid-tilt ${t('demoCards.card3Caption')}](img:3)\n\n${t('demoCards.card3Body')}`,
         `![#sticker-br](img:4)\n\n## ${t('demoCards.card4Title')}\n\n${t('demoCards.card4Body')}`,
     ];
-    return cards.join('\n\n===\n\n');
+    const md = cards.join('\n\n===\n\n');
+    knownDemoMarkdowns.add(md.trim());
+    return md;
+}
+
+/**
+ * Check whether the given editor content matches a built-in demo Markdown string
+ * generated in the current or a previously active locale.
+ * @param {string} value
+ * @returns {boolean}
+ */
+export function isKnownDemoMarkdown(value) {
+    const trimmed = (value || '').trim();
+    return Boolean(trimmed) && knownDemoMarkdowns.has(trimmed);
 }
 
 /**
@@ -206,9 +217,8 @@ export function loadImageModeDemo({
 }) {
     const demoMd = getDemoMarkdown(t);
     const current = (textarea.value || '').trim();
-    const defaultDemo = (t('demo.content') || '').trim();
 
-    if (current && current !== defaultDemo && current !== demoMd.trim()) {
+    if (current && !isKnownDemoMarkdown(current)) {
         if (!confirmFn(t('demoCards.confirmLoad'))) {
             return false;
         }

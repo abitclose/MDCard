@@ -2,11 +2,15 @@ import { describe, it, expect, vi, afterEach } from 'vitest';
 import { DEFAULTS } from '../src/app/config.js';
 import { importImages, resolveMarkdown } from '../src/app/image-upload.js';
 import { paginateCards } from '../src/app/paginator.js';
-import { getDemoImages, getDemoMarkdown, loadImageModeDemo } from '../src/app/image-demo.js';
+import {
+    getDemoImages,
+    getDemoMarkdown,
+    isKnownDemoMarkdown,
+    loadImageModeDemo,
+} from '../src/app/image-demo.js';
 import { generateTitle } from '../src/app/draft.js';
 
 const MOCK_DICT = {
-    'demo.content': '# Default Welcome\n\nDefault onboarding text.',
     'demoCards.card1Title': 'Dusk Horizon',
     'demoCards.card1Body': 'Background gradient overlay keeps text legible.',
     'demoCards.card2Title': 'Editorial Top Cover',
@@ -62,8 +66,7 @@ describe('image-demo', () => {
         it('produces 4 cards with expected image modes, variants, captions and resolved data URLs', () => {
             importImages(getDemoImages());
             const rawMd = getDemoMarkdown(mockT);
-            expect(rawMd).toContain('![](img:1)\n\n> # Dusk Horizon');
-            expect(rawMd).not.toContain('![#bg-gradient](img:1)');
+            expect(rawMd).toContain('![#bg-gradient](img:1)\n\n# Dusk Horizon');
             expect(generateTitle(rawMd)).toBe('Dusk Horizon');
 
             const resolvedMd = resolveMarkdown(rawMd);
@@ -73,7 +76,7 @@ describe('image-demo', () => {
             expect(cards).toHaveLength(4);
 
             const expected = [
-                { mode: 'bg', variant: 'gradient', cover: true },
+                { mode: 'bg', variant: 'gradient', cover: false },
                 { mode: 'top', variant: 'bleed', cover: false },
                 { mode: 'polaroid', variant: 'tilt', cover: false },
                 { mode: 'sticker', variant: 'br', cover: false },
@@ -121,7 +124,7 @@ describe('image-demo', () => {
                 expect(cards).toHaveLength(4);
 
                 const expected = [
-                    { mode: 'bg', variant: 'gradient', cover: true },
+                    { mode: 'bg', variant: 'gradient', cover: false },
                     { mode: 'top', variant: 'bleed', cover: false },
                     { mode: 'polaroid', variant: 'tilt', cover: false },
                     { mode: 'sticker', variant: 'br', cover: false },
@@ -176,8 +179,14 @@ describe('image-demo', () => {
             expect(deps.showToast).toHaveBeenCalledWith(MOCK_DICT['demoCards.loaded']);
         });
 
-        it('loads directly without confirmation when editor has default onboarding content', () => {
-            const deps = createDeps(MOCK_DICT['demo.content']);
+        it('loads directly without confirmation when editor holds a demo from another locale', () => {
+            const zhMockMd = getDemoMarkdown(key =>
+                key === 'demoCards.card1Title' ? '落日余晖' : MOCK_DICT[key] || key
+            );
+            expect(isKnownDemoMarkdown(zhMockMd)).toBe(true);
+            expect(isKnownDemoMarkdown('# Custom content')).toBe(false);
+
+            const deps = createDeps(zhMockMd);
             const result = loadImageModeDemo(deps);
 
             expect(result).toBe(true);

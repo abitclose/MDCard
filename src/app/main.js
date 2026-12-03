@@ -11,6 +11,7 @@ import { initPreviewBar, syncPreviewBar } from './ui/preview-bar.js';
 import { t, init as initI18n, onLocaleChange, getLocale } from './i18n.js';
 import { loadDraft, getCurrentId, setCurrentId } from './draft.js';
 import { importImages } from './image-upload.js';
+import { getDemoImages, getDemoMarkdown, isKnownDemoMarkdown } from './image-demo.js';
 import { showToast } from './toast.js';
 
 marked.setOptions({ breaks: true, gfm: true });
@@ -41,6 +42,12 @@ function init() {
     renderImageModes();
     initCollapsibleGroups();
 
+    const applyDefaultDemo = () => {
+        importImages(getDemoImages());
+        dom.markdown.value = getDemoMarkdown(t);
+        refresh();
+    };
+
     if (!fromHash && !fromLocal) {
         // Check for emergency draft from beforeunload crash recovery
         const emergencyMd = localStorage.getItem('mdcard-emergency-draft');
@@ -63,12 +70,10 @@ function init() {
                         refresh();
                         return;
                     }
-                    dom.markdown.value = t('demo.content');
-                    refresh();
+                    applyDefaultDemo();
                 });
             } else {
-                dom.markdown.value = t('demo.content');
-                refresh();
+                applyDefaultDemo();
             }
         }
     } else {
@@ -79,8 +84,9 @@ function init() {
         renderPalettes();
         renderLayouts();
         renderImageModes();
-        if (dom.markdown.value === t('demo.content')) {
-            dom.markdown.value = t('demo.content');
+        if (isKnownDemoMarkdown(dom.markdown.value)) {
+            importImages(getDemoImages());
+            dom.markdown.value = getDemoMarkdown(t);
         }
         // Update format dropdown button label
         const fmt = dom.format.value;

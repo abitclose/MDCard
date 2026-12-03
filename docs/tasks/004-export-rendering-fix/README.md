@@ -12,3 +12,4 @@
 | 编号 | 任务方案文件 | 状态 | 职责摘要 |
 | :--- | :--- | :--- | :--- |
 | Task 004-01 | [01-export-layout-and-cover-parsing.md](./01-export-layout-and-cover-parsing.md) | 已交付 (Completed) | 修复 `renderer.js` 导出盒模型尺寸/窄屏缩放/边框保留与背景模式标题下划线，修复 `image-modes.js` 空 `<p>` 污染并补齐单测与真机验证 |
+| Task 004-02 | [02-unify-demo-cards.md](./02-unify-demo-cards.md) | 已交付 (Completed) | 移除过时的旧版 `demo.content`，统一首次打开与「示例」按钮为单一 4 卡图文示例，并将第 1 张恢复为显式 `![#bg-gradient](img:1)` |

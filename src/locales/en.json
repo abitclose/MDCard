@@ -131,9 +131,6 @@
     "8": "Clear Sky",
     "9": "Cherry Pink"
   },
-  "demo": {
-    "content": "# MDCard\u000a\u000aTransform Markdown into beautiful share cards\u000a\u000a## Features\u000a\u000a- **16 theme palettes** one-click switch\u000a- **Glassmorphism UI** modern design language\u000a- **Watermark & config sharing** for authorship protection\u000a\u000a===\u000a\u000a## Quick Start\u000a\u000a1. Write Markdown on the left\u000a2. Click the \uD83C\uDCCF button to open style panel\u000a3. Pick a theme or customize colors\u000a4. Export as PNG / JPG\u000a\u000a> Use === to force page break, --- to render a divider"
-  },
   "demoCards": {
     "label": "Demo",
     "tooltip": "Load image mode showcase cards",
