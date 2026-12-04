@@ -1034,6 +1034,21 @@
     overflow: hidden;
     text-overflow: ellipsis;
     pointer-events: none;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+@media (hover: hover) {
+    .mc__img-dialog-opt:hover .mc__img-dialog-opt-label {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.mc__img-dialog-opt:focus-visible .mc__img-dialog-opt-label {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 .mc__img-dialog-opt-check {
