@@ -133,6 +133,15 @@ async function handleDelete(draftId, title) {
     const currentId = getCurrentId();
     if (currentId === draftId) {
         clearCurrentId();
+        importImages([]);
+        dom.markdown.value = '';
+        refresh();
+        try {
+            localStorage.removeItem('mdcard-emergency-draft');
+            localStorage.removeItem('mdcard-emergency-draft-id');
+        } catch {
+            // localStorage unavailable — ignore
+        }
     }
     if (isPanelVisible()) {
         await renderDraftList();
