@@ -165,6 +165,7 @@
     "title": "画像スタイルを選択",
     "switchStyle": "画像スタイルを切替",
     "previewLabel": "ライブプレビュー",
+    "all": "すべて",
     "cancel": "キャンセル",
     "apply": "スタイルを適用",
     "groups": {

@@ -165,6 +165,7 @@
     "title": "选择图片样式",
     "switchStyle": "切换图片样式",
     "previewLabel": "实时预览",
+    "all": "全部",
     "cancel": "取消",
     "apply": "应用样式",
     "groups": {

@@ -165,6 +165,7 @@
     "title": "이미지 스타일 선택",
     "switchStyle": "이미지 스타일 전환",
     "previewLabel": "실시간 미리보기",
+    "all": "전체",
     "cancel": "취소",
     "apply": "스타일 적용",
     "groups": {

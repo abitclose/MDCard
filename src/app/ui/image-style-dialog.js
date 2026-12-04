@@ -36,41 +36,53 @@ let state = {
     onClose: null,
 };
 
+function renderTabsHtml(activeTab) {
+    const groups = getAllImageStyleGroups();
+    const tabs = [
+        { id: 'all', label: t('imageStylePicker.all') },
+        ...groups.map((g) => ({
+            id: g.modeId,
+            label: t(`imageStylePicker.groups.${g.modeId}`),
+        })),
+    ];
+
+    return tabs
+        .map((tab) => {
+            const isActive = tab.id === activeTab;
+            const activeCls = isActive ? ' mc__img-dialog-tab--active' : '';
+            return `<button type="button" class="mc__img-dialog-tab${activeCls}" role="tab" data-tab="${escHtml(tab.id)}" aria-selected="${isActive ? 'true' : 'false'}">${escHtml(tab.label)}</button>`;
+        })
+        .join('');
+}
+
 function renderOptionsHtml(activeKey) {
     const fmt = normalizeFormat(store.format);
     const { pw, ph } = FORMATS[fmt];
     const layout = LAYOUTS.find((l) => l.id === store.layoutId);
     const familyClass = layout ? 'mc--' + layout.family : '';
     const layoutClass = layout ? layout.cssClass : '';
-    const thumbScale = Math.min(120 / pw, 160 / ph);
+    const thumbScale = Math.min(180 / pw, 240 / ph);
     const thumbW = Math.round(pw * thumbScale);
     const thumbH = Math.round(ph * thumbScale);
     const thumbMap = getDemoThumbnailMap(t);
 
-    const groups = getAllImageStyleGroups();
-    return groups
-        .map((group) => {
-            const groupLabel = escHtml(t(`imageStylePicker.groups.${group.modeId}`));
-            const itemsHtml = group.options
-                .map((opt) => {
-                    const isActive = opt.key === activeKey;
-                    const activeCls = isActive ? ' mc__img-dialog-opt--active' : '';
-                    const name = escHtml(t(`imageStylePicker.options.${opt.key}`));
-                    const desc = escHtml(t(`imageStylePicker.descriptions.${opt.key}`));
-                    const thumbPage = thumbMap.get(opt.key);
-                    const thumbCardHtml = thumbPage
-                        ? renderCardMarkup(thumbPage, {
-                              fmt,
-                              familyClass,
-                              layoutClass,
-                              watermark: '',
-                          })
-                        : '';
-                    return `<button type="button" class="mc__img-dialog-opt${activeCls}" style="width:${thumbW}px;height:${thumbH}px" data-scale="${thumbScale}" data-mode="${escHtml(opt.mode)}" data-variant="${escHtml(opt.variant)}" data-key="${escHtml(opt.key)}" title="${name} - ${desc}" aria-pressed="${isActive ? 'true' : 'false'}">${thumbCardHtml}<span class="mc__img-dialog-opt-label">${name}</span><span class="mc__img-dialog-opt-check" aria-hidden="true">${CHECK_SVG}</span></button>`;
-                })
-                .join('');
-
-            return `<div class="mc__img-dialog-group"><div class="mc__img-dialog-group-label">${groupLabel}</div><div class="mc__img-dialog-group-list">${itemsHtml}</div></div>`;
+    const allOptions = getAllImageStyleGroups().flatMap((g) => g.options);
+    return allOptions
+        .map((opt) => {
+            const isActive = opt.key === activeKey;
+            const activeCls = isActive ? ' mc__img-dialog-opt--active' : '';
+            const name = escHtml(t(`imageStylePicker.options.${opt.key}`));
+            const desc = escHtml(t(`imageStylePicker.descriptions.${opt.key}`));
+            const thumbPage = thumbMap.get(opt.key);
+            const thumbCardHtml = thumbPage
+                ? renderCardMarkup(thumbPage, {
+                      fmt,
+                      familyClass,
+                      layoutClass,
+                      watermark: '',
+                  })
+                : '';
+            return `<button type="button" class="mc__img-dialog-opt${activeCls}" style="width:${thumbW}px;height:${thumbH}px" data-scale="${thumbScale}" data-mode="${escHtml(opt.mode)}" data-variant="${escHtml(opt.variant)}" data-key="${escHtml(opt.key)}" title="${name} - ${desc}" aria-pressed="${isActive ? 'true' : 'false'}">${thumbCardHtml}<span class="mc__img-dialog-opt-label">${name}</span><span class="mc__img-dialog-opt-check" aria-hidden="true">${CHECK_SVG}</span></button>`;
         })
         .join('');
 }
@@ -91,8 +103,13 @@ function renderDialogMarkup(activeKey) {
                         <div class="mc__img-dialog-stage-box"></div>
                     </div>
                 </div>
-                <div class="mc__img-dialog-options">
-                    ${renderOptionsHtml(activeKey)}
+                <div class="mc__img-dialog-right">
+                    <div class="mc__img-dialog-tabs" role="tablist">
+                        ${renderTabsHtml('all')}
+                    </div>
+                    <div class="mc__img-dialog-options">
+                        ${renderOptionsHtml(activeKey)}
+                    </div>
                 </div>
             </div>
             <footer class="mc__img-dialog-footer">
@@ -234,6 +251,22 @@ function handleOverlayClick(e) {
             handleApply();
             return;
         }
+    }
+
+    const tabBtn = e.target.closest('.mc__img-dialog-tab');
+    if (tabBtn) {
+        const tabId = tabBtn.dataset.tab || 'all';
+        overlayEl.querySelectorAll('.mc__img-dialog-tab').forEach((btn) => {
+            const active = btn.dataset.tab === tabId;
+            btn.classList.toggle('mc__img-dialog-tab--active', active);
+            btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        overlayEl.querySelectorAll('.mc__img-dialog-opt').forEach((optEl) => {
+            optEl.hidden = tabId !== 'all' && optEl.dataset.mode !== tabId;
+        });
+        const listEl = overlayEl.querySelector('.mc__img-dialog-options');
+        if (listEl) listEl.scrollTop = 0;
+        return;
     }
 
     const optBtn = e.target.closest('.mc__img-dialog-opt');

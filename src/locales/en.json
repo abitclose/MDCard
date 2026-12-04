@@ -165,6 +165,7 @@
     "title": "Choose Image Style",
     "switchStyle": "Switch image style",
     "previewLabel": "Live Preview",
+    "all": "All",
     "cancel": "Cancel",
     "apply": "Apply Style",
     "groups": {

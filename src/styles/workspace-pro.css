@@ -951,37 +951,76 @@
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
 }
 
+.mc__img-dialog-right {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.mc__img-dialog-tabs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 18px;
+    border-bottom: 1px solid var(--mc-glass-border);
+    background: var(--mc-toolbar-bg);
+    flex-shrink: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.mc__img-dialog-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.mc__img-dialog-tab {
+    height: 28px;
+    padding: 0 12px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--mc-text-muted);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+@media (hover: hover) {
+    .mc__img-dialog-tab:hover {
+        background: var(--mc-glass-hover);
+        color: var(--mc-text-primary);
+    }
+}
+
+.mc__img-dialog-tab--active {
+    background: var(--mc-accent-soft);
+    color: var(--mc-text-secondary);
+    border-color: var(--mc-accent-border);
+    font-weight: 600;
+}
+
 .mc__img-dialog-options {
     flex: 1;
     min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding: 16px 20px;
+    padding: 18px 20px;
     display: flex;
-    flex-direction: column;
-    gap: 14px;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 16px;
     scrollbar-width: thin;
     scrollbar-color: var(--mc-glass-border) transparent;
 }
 
-.mc__img-dialog-group {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-.mc__img-dialog-group-label {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.03em;
-    color: var(--mc-text-muted);
-    padding: 0 2px;
-}
-
-.mc__img-dialog-group-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+.mc__img-dialog-opt[hidden] {
+    display: none;
 }
 
 .mc__img-dialog-opt {
