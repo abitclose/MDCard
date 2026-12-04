@@ -12,7 +12,7 @@
     "story": "9:16 스토리"
   },
   "editor": {
-    "placeholder": "# 여기에 제목 입력\u000a\u000aMarkdown으로 내용 작성...\u000a\u000a- **굵게** 와 *기울임*\u000a- 목록과 > 인용\u000a\u000a=== 를 단독 줄에 넣으면 강제 페이지 나누기\u000a--- 로 구분선 그리기",
+    "placeholder": "# 여기에 제목 입력\n\nMarkdown으로 내용 작성...\n\n- **굵게** 와 *기울임*\n- 목록과 > 인용\n\n=== 를 단독 줄에 넣으면 강제 페이지 나누기\n--- 로 구분선 그리기",
     "emptyPreview": "Markdown을 입력하면 카드가 미리보기됩니다"
   },
   "drawer": {
@@ -57,7 +57,7 @@
   },
   "status": {
     "cards": "{count}장의 카드",
-    "generating": "생성 중\u2026"
+    "generating": "생성 중…"
   },
   "toast": {
     "exportSuccess": "{count}장의 {format} 이미지를 내보냈습니다",
@@ -78,12 +78,30 @@
       "editorial": "Editorial · 매거진",
       "swiss": "Swiss · 인터내셔널"
     },
-    "editorial-default": { "name": "기본", "desc": "세리프체 매거진 레이아웃, 일반 공유에 적합" },
-    "editorial-magazine": { "name": "매거진", "desc": "매거진 스타일 강화: 세리프 제목, 이미지 전체 폭, 장식선" },
-    "editorial-prose": { "name": "산문", "desc": "장문 레이아웃: 넉넉한 여백, 세리프 본문, 깊은 독서에 적합" },
-    "swiss-minimal": { "name": "미니멀", "desc": "스위스 국제주의: 가는 산세리프, 미니멀 여백, 인용에 적합" },
-    "swiss-card": { "name": "카드", "desc": "카드 레이아웃: 둥근 모서리와 그림자, 공식 공유에 적합" },
-    "swiss-poster": { "name": "포스터", "desc": "포스터 스타일: 초대형 가는 제목, 단일 강조색, 의견 표출에 적합" }
+    "editorial-default": {
+      "name": "기본",
+      "desc": "세리프체 매거진 레이아웃, 일반 공유에 적합"
+    },
+    "editorial-magazine": {
+      "name": "매거진",
+      "desc": "매거진 스타일 강화: 세리프 제목, 이미지 전체 폭, 장식선"
+    },
+    "editorial-prose": {
+      "name": "산문",
+      "desc": "장문 레이아웃: 넉넉한 여백, 세리프 본문, 깊은 독서에 적합"
+    },
+    "swiss-minimal": {
+      "name": "미니멀",
+      "desc": "스위스 국제주의: 가는 산세리프, 미니멀 여백, 인용에 적합"
+    },
+    "swiss-card": {
+      "name": "카드",
+      "desc": "카드 레이아웃: 둥근 모서리와 그림자, 공식 공유에 적합"
+    },
+    "swiss-poster": {
+      "name": "포스터",
+      "desc": "포스터 스타일: 초대형 가는 제목, 단일 강조색, 의견 표출에 적합"
+    }
   },
   "palettes": {
     "0": "모노크롬",
@@ -119,7 +137,15 @@
     "card8Title": "본문 인라인 (inline)",
     "card8Body": "모드 태그 없이 본문 흐름에 자연스럽게 배치되며 원본 비율을 자르지 않고 그대로 보여줍니다.",
     "card9Caption": "해질녘 바닷바람",
-    "card9Body": "기울기 없는 단정한 폴라로이드 프레임(#polaroid-straight)으로 사진과 캡션을 정돈해 보여줍니다."
+    "card9Body": "기울기 없는 단정한 폴라로이드 프레임(#polaroid-straight)으로 사진과 캡션을 정돈해 보여줍니다.",
+    "card10Title": "하단 풀 블리드 (#bottom-bleed)",
+    "card10Body": "상단 제목과 핵심 내용으로 시선을 끌고 하단 전면 이미지로 마무리합니다.",
+    "card11Title": "하단 여백 배너 (#bottom-inset)",
+    "card11Body": "상단 텍스트 아래 여백과 둥근 모서리 이미지를 배치해 튜토리얼 카드에 잘 어울립니다.",
+    "card12Title": "에디토리얼 아치 (#frame-arch)",
+    "card12Body": "넉넉한 여백 속에 중앙 아치형 프레임을 배치해 매거진 감성을 살립니다.",
+    "card13Title": "원형 프레임 (#frame-circle)",
+    "card13Body": "중앙 원형 프레임과 가운데 정렬 텍스트로 인물 소개와 명언 카드에 적합합니다."
   },
   "draft": {
     "restored": "임시 저장된 초안「{title}」을 복원했습니다",
@@ -173,7 +199,9 @@
       "top": "상단 배너",
       "bg": "전체 배경",
       "polaroid": "폴라로이드",
-      "sticker": "스티커"
+      "sticker": "스티커",
+      "bottom": "하단 배너",
+      "frame": "프레임"
     },
     "options": {
       "inline": "기본 인라인",
@@ -184,7 +212,11 @@
       "bg-blur": "소프트 블러",
       "polaroid-tilt": "기울어진 프레임",
       "polaroid-straight": "수평 프레임",
-      "sticker-br": "우측 하단 스티커"
+      "sticker-br": "우측 하단 스티커",
+      "bottom-bleed": "하단 풀 블리드",
+      "bottom-inset": "하단 여백 라운드",
+      "frame-arch": "아치 프레임",
+      "frame-circle": "원형 프레임"
     },
     "descriptions": {
       "inline": "본문 흐름에 맞춰 자연스럽게 배치",
@@ -195,7 +227,11 @@
       "bg-blur": "전체 배경 이미지와 부드러운 블러 레이어",
       "polaroid-tilt": "흰 테두리 폴라로이드 프레임에 자연스러운 기울기",
       "polaroid-straight": "흰 테두리 폴라로이드 프레임을 반듯하게 배치",
-      "sticker-br": "본문을 방해하지 않는 우측 하단 장식 스티커"
+      "sticker-br": "본문을 방해하지 않는 우측 하단 장식 스티커",
+      "bottom-bleed": "상단 본문 + 하단 여백 없는 전면 이미지",
+      "bottom-inset": "상단 본문 + 하단 여백 라운드 이미지",
+      "frame-arch": "중앙 아치형 매거진 프레임",
+      "frame-circle": "중앙 원형 인물/포인트 프레임"
     }
   },
   "workbench": {

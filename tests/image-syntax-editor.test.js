@@ -18,22 +18,26 @@ describe('image-syntax-editor', () => {
       expect(getStyleOptionKey('top', '')).toBe('top');
     });
 
-    it('should return 5 groups and 9 style options derived from IMAGE_MODES SSOT', () => {
+    it('should return 7 groups and 13 style options derived from IMAGE_MODES SSOT', () => {
       const groups = getAllImageStyleGroups();
-      expect(groups).toHaveLength(5);
-      expect(groups.map((g) => g.modeId)).toEqual(['inline', 'top', 'bg', 'polaroid', 'sticker']);
+      expect(groups).toHaveLength(7);
+      expect(groups.map((g) => g.modeId)).toEqual(['inline', 'top', 'bottom', 'bg', 'polaroid', 'frame', 'sticker']);
 
       const allOptions = groups.flatMap((g) => g.options);
-      expect(allOptions).toHaveLength(9);
+      expect(allOptions).toHaveLength(13);
       expect(allOptions.map((o) => o.key)).toEqual([
         'inline',
         'top-bleed',
         'top-inset',
+        'bottom-bleed',
+        'bottom-inset',
         'bg-dark',
         'bg-blur',
         'bg-gradient',
         'polaroid-tilt',
         'polaroid-straight',
+        'frame-arch',
+        'frame-circle',
         'sticker-br',
       ]);
     });

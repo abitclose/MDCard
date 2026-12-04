@@ -24,6 +24,14 @@ export const IMAGE_MODES = [
         showCaption: false,
     },
     {
+        id: 'bottom',
+        layer: 'slot',
+        heightRatio: 0.44,
+        variants: ['bleed', 'inset'],
+        defaultVariant: 'bleed',
+        showCaption: false,
+    },
+    {
         id: 'bg',
         layer: 'overlay',
         heightRatio: 0,
@@ -38,6 +46,14 @@ export const IMAGE_MODES = [
         variants: ['tilt', 'straight'],
         defaultVariant: 'tilt',
         showCaption: true,
+    },
+    {
+        id: 'frame',
+        layer: 'slot',
+        heightRatio: 0.48,
+        variants: ['arch', 'circle'],
+        defaultVariant: 'arch',
+        showCaption: false,
     },
     {
         id: 'sticker',
@@ -499,7 +515,10 @@ export function renderCardImageSlot(image, escHtml) {
         case 'bg':
             return `<div class="mc__card-img-bg"><img src="${safeSrc}" alt="${safeAlt}" /><div class="mc__card-img-scrim"></div></div>`;
         case 'top':
+        case 'bottom':
             return `<div class="mc__card-img-slot"><img src="${safeSrc}" alt="${safeAlt}" /></div>`;
+        case 'frame':
+            return `<div class="mc__card-img-frame-wrap"><div class="mc__card-img-frame-shape"><img src="${safeSrc}" alt="${safeAlt}" /></div></div>`;
         case 'polaroid': {
             const captionHtml = image.caption
                 ? `<div class="mc__card-img-caption">${esc(image.caption)}</div>`

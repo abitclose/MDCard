@@ -14,9 +14,9 @@ import { FORMATS } from '../src/app/config.js';
 
 describe('image-modes', () => {
   describe('IMAGE_MODES registry & getImageMode', () => {
-    it('should define 5 initial modes with inline as default', () => {
+    it('should define 7 registered modes with inline as default', () => {
       expect(DEFAULT_IMAGE_MODE).toBe('inline');
-      expect(IMAGE_MODES.map(m => m.id)).toEqual(['inline', 'top', 'bg', 'polaroid', 'sticker']);
+      expect(IMAGE_MODES.map(m => m.id)).toEqual(['inline', 'top', 'bottom', 'bg', 'polaroid', 'frame', 'sticker']);
     });
 
     it('should return mode definition for registered IDs', () => {

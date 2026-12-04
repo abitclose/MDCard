@@ -12,7 +12,7 @@
     "story": "9:16 Story"
   },
   "editor": {
-    "placeholder": "# Enter heading here\u000a\u000aWrite Markdown content…\u000a\u000a- **Bold** and *italic*\u000a- Lists and > blockquotes\u000a\u000aUse === on a separate line to force page break\u000aUse --- to render a divider",
+    "placeholder": "# Enter heading here\n\nWrite Markdown content…\n\n- **Bold** and *italic*\n- Lists and > blockquotes\n\nUse === on a separate line to force page break\nUse --- to render a divider",
     "emptyPreview": "Write Markdown to preview cards"
   },
   "drawer": {
@@ -57,7 +57,7 @@
   },
   "status": {
     "cards": "{count} card(s)",
-    "generating": "Generating\u2026"
+    "generating": "Generating…"
   },
   "toast": {
     "exportSuccess": "Exported {count} {format} image(s)",
@@ -78,12 +78,30 @@
       "editorial": "Editorial · Magazine",
       "swiss": "Swiss · International"
     },
-    "editorial-default": { "name": "Default", "desc": "Serif magazine layout, balanced for general sharing" },
-    "editorial-magazine": { "name": "Magazine", "desc": "Enhanced magazine style: serif titles, full-width images, decorative rules" },
-    "editorial-prose": { "name": "Prose", "desc": "Long-form layout: generous whitespace, serif body, for deep reading" },
-    "swiss-minimal": { "name": "Minimal", "desc": "Swiss International: light sans-serif, minimal whitespace, for quotes" },
-    "swiss-card": { "name": "Card", "desc": "Card layout: rounded corners and shadow, for formal sharing" },
-    "swiss-poster": { "name": "Poster", "desc": "Poster style: oversized light titles, single accent color, for opinions" }
+    "editorial-default": {
+      "name": "Default",
+      "desc": "Serif magazine layout, balanced for general sharing"
+    },
+    "editorial-magazine": {
+      "name": "Magazine",
+      "desc": "Enhanced magazine style: serif titles, full-width images, decorative rules"
+    },
+    "editorial-prose": {
+      "name": "Prose",
+      "desc": "Long-form layout: generous whitespace, serif body, for deep reading"
+    },
+    "swiss-minimal": {
+      "name": "Minimal",
+      "desc": "Swiss International: light sans-serif, minimal whitespace, for quotes"
+    },
+    "swiss-card": {
+      "name": "Card",
+      "desc": "Card layout: rounded corners and shadow, for formal sharing"
+    },
+    "swiss-poster": {
+      "name": "Poster",
+      "desc": "Poster style: oversized light titles, single accent color, for opinions"
+    }
   },
   "palettes": {
     "0": "Monochrome",
@@ -119,7 +137,15 @@
     "card8Title": "Inline Flow (inline)",
     "card8Body": "Without a mode tag, images flow naturally with the text and preserve their original aspect ratio uncropped.",
     "card9Caption": "Evening tide",
-    "card9Body": "A level Polaroid frame (#polaroid-straight) presents photos and captions cleanly without tilt."
+    "card9Body": "A level Polaroid frame (#polaroid-straight) presents photos and captions cleanly without tilt.",
+    "card10Title": "Bottom Full-Bleed (#bottom-bleed)",
+    "card10Body": "Lead with a bold headline and takeaway on top, anchored by a full-bleed visual at the bottom.",
+    "card11Title": "Bottom Inset (#bottom-inset)",
+    "card11Body": "Headline first with a rounded, padded image below — ideal for tutorials and visual proof cards.",
+    "card12Title": "Editorial Arch Frame (#frame-arch)",
+    "card12Body": "Centered arch silhouette surrounded by generous paper margin for lifestyle and book note cards.",
+    "card13Title": "Circle Portrait Frame (#frame-circle)",
+    "card13Body": "Centered circular frame with balanced typography for profiles, quotes, and spotlight cards."
   },
   "draft": {
     "restored": "Draft \"{title}\" restored",
@@ -173,7 +199,9 @@
       "top": "Top Banner",
       "bg": "Full Background",
       "polaroid": "Polaroid",
-      "sticker": "Floating Sticker"
+      "sticker": "Floating Sticker",
+      "bottom": "Bottom Banner",
+      "frame": "Editorial Frame"
     },
     "options": {
       "inline": "Default Inline",
@@ -184,7 +212,11 @@
       "bg-blur": "Soft Blur",
       "polaroid-tilt": "Tilted Frame",
       "polaroid-straight": "Straight Frame",
-      "sticker-br": "Bottom-Right Sticker"
+      "sticker-br": "Bottom-Right Sticker",
+      "bottom-bleed": "Bottom Full-Bleed",
+      "bottom-inset": "Bottom Inset",
+      "frame-arch": "Arch Frame",
+      "frame-circle": "Circle Frame"
     },
     "descriptions": {
       "inline": "Flows naturally with body text in reading order",
@@ -195,7 +227,11 @@
       "bg-blur": "Full background image with a soft frosted blur",
       "polaroid-tilt": "White-bordered photo frame with a subtle playful tilt",
       "polaroid-straight": "White-bordered photo frame aligned cleanly upright",
-      "sticker-br": "Floating corner sticker that keeps text uninterrupted"
+      "sticker-br": "Floating corner sticker that keeps text uninterrupted",
+      "bottom-bleed": "Text on top with edge-to-edge bottom banner",
+      "bottom-inset": "Text on top with rounded bottom image",
+      "frame-arch": "Centered editorial arch silhouette frame",
+      "frame-circle": "Centered circular portrait frame"
     }
   },
   "workbench": {

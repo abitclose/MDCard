@@ -32,6 +32,14 @@ const MOCK_DICT = {
     'demoCards.card8Body': 'Uncropped inline image flowing with text.',
     'demoCards.card9Caption': 'Evening tide',
     'demoCards.card9Body': 'Level Polaroid frame without tilt.',
+    'demoCards.card10Title': 'Bottom Full-Bleed',
+    'demoCards.card10Body': 'Headline on top, full-bleed banner below.',
+    'demoCards.card11Title': 'Bottom Inset',
+    'demoCards.card11Body': 'Headline on top, rounded banner below.',
+    'demoCards.card12Title': 'Arch Frame',
+    'demoCards.card12Body': 'Centered editorial arch silhouette.',
+    'demoCards.card13Title': 'Circle Frame',
+    'demoCards.card13Body': 'Centered circular portrait frame.',
     'demoCards.confirmLoad': 'Replace current content with image mode demo?',
     'demoCards.loaded': 'Image mode demo loaded.',
 };
@@ -86,7 +94,7 @@ describe('image-demo', () => {
             const settings = { ...DEFAULTS };
 
             const cards = paginateCards(resolvedMd, 'portrait', settings);
-            expect(cards).toHaveLength(9);
+            expect(cards).toHaveLength(13);
 
             const expected = [
                 { mode: 'bg', variant: 'gradient', cover: false },
@@ -94,9 +102,13 @@ describe('image-demo', () => {
                 { mode: 'bg', variant: 'blur', cover: false },
                 { mode: 'top', variant: 'bleed', cover: false },
                 { mode: 'top', variant: 'inset', cover: false },
+                { mode: 'bottom', variant: 'bleed', cover: false },
+                { mode: 'bottom', variant: 'inset', cover: false },
                 { mode: 'inline', variant: '', cover: false },
                 { mode: 'polaroid', variant: 'tilt', cover: false },
                 { mode: 'polaroid', variant: 'straight', cover: false },
+                { mode: 'frame', variant: 'arch', cover: false },
+                { mode: 'frame', variant: 'circle', cover: false },
                 { mode: 'sticker', variant: 'br', cover: false },
             ];
 
@@ -116,8 +128,8 @@ describe('image-demo', () => {
             });
 
             expect(cards[0].html).not.toContain('<blockquote>');
-            expect(cards[6].image.caption).toBe(MOCK_DICT['demoCards.card3Caption']);
-            expect(cards[7].image.caption).toBe(MOCK_DICT['demoCards.card9Caption']);
+            expect(cards[8].image.caption).toBe(MOCK_DICT['demoCards.card3Caption']);
+            expect(cards[9].image.caption).toBe(MOCK_DICT['demoCards.card9Caption']);
 
             expect(generateTitle('![](img:1)\n\n> ## Subtitle Cover\n>\n> Notes')).toBe(
                 'Subtitle Cover'
@@ -145,7 +157,7 @@ describe('image-demo', () => {
                 const settings = { ...DEFAULTS };
 
                 const cards = paginateCards(resolvedMd, 'portrait', settings);
-                expect(cards).toHaveLength(9);
+                expect(cards).toHaveLength(13);
 
                 const expected = [
                     { mode: 'bg', variant: 'gradient', cover: false },
@@ -153,9 +165,13 @@ describe('image-demo', () => {
                     { mode: 'bg', variant: 'blur', cover: false },
                     { mode: 'top', variant: 'bleed', cover: false },
                     { mode: 'top', variant: 'inset', cover: false },
+                    { mode: 'bottom', variant: 'bleed', cover: false },
+                    { mode: 'bottom', variant: 'inset', cover: false },
                     { mode: 'inline', variant: '', cover: false },
                     { mode: 'polaroid', variant: 'tilt', cover: false },
                     { mode: 'polaroid', variant: 'straight', cover: false },
+                    { mode: 'frame', variant: 'arch', cover: false },
+                    { mode: 'frame', variant: 'circle', cover: false },
                     { mode: 'sticker', variant: 'br', cover: false },
                 ];
 
@@ -175,8 +191,8 @@ describe('image-demo', () => {
 
                 expect(cards[0].html).not.toContain('<blockquote>');
                 expect(cards[0].html).toContain(MOCK_DICT['demoCards.card1Title']);
-                expect(cards[6].image.caption).toBe(MOCK_DICT['demoCards.card3Caption']);
-                expect(cards[7].image.caption).toBe(MOCK_DICT['demoCards.card9Caption']);
+                expect(cards[8].image.caption).toBe(MOCK_DICT['demoCards.card3Caption']);
+                expect(cards[9].image.caption).toBe(MOCK_DICT['demoCards.card9Caption']);
             } finally {
                 marked.setOptions({
                     renderer: prevRenderer,
@@ -277,9 +293,9 @@ describe('image-demo', () => {
     });
 
     describe('SSOT demo specs and thumbnail map', () => {
-        it('returns 9 specs covering all 9 style option keys', () => {
+        it('returns 13 specs covering all 13 style option keys', () => {
             const specs = getDemoCardSpecs(mockT);
-            expect(specs).toHaveLength(9);
+            expect(specs).toHaveLength(13);
 
             const expectedKeys = getAllImageStyleGroups()
                 .flatMap((group) => group.options)
@@ -299,11 +315,11 @@ describe('image-demo', () => {
             expect(getDemoMarkdown(mockT)).toBe(expectedMd);
         });
 
-        it('builds getDemoThumbnailMap with valid page objects for all 9 styles', () => {
+        it('builds getDemoThumbnailMap with valid page objects for all 13 styles', () => {
             const specs = getDemoCardSpecs(mockT);
             const thumbMap = getDemoThumbnailMap(mockT);
 
-            expect(thumbMap.size).toBe(9);
+            expect(thumbMap.size).toBe(13);
 
             specs.forEach((spec) => {
                 const page = thumbMap.get(spec.key);

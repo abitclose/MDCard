@@ -12,7 +12,7 @@
     "story": "9:16 长图"
   },
   "editor": {
-    "placeholder": "# 在此输入标题\u000a\u000a用 Markdown 编写内容...\u000a\u000a- **粗体** 和 *斜体*\u000a- 列表和 > 引用\u000a\u000a用 === 单独一行强制分页\u000a用 --- 渲染分割线",
+    "placeholder": "# 在此输入标题\n\n用 Markdown 编写内容...\n\n- **粗体** 和 *斜体*\n- 列表和 > 引用\n\n用 === 单独一行强制分页\n用 --- 渲染分割线",
     "emptyPreview": "输入 Markdown 即可预览卡片"
   },
   "drawer": {
@@ -57,7 +57,7 @@
   },
   "status": {
     "cards": "{count} 张卡片",
-    "generating": "生成中\u2026"
+    "generating": "生成中…"
   },
   "toast": {
     "exportSuccess": "已导出 {count} 张{format}图片",
@@ -78,12 +78,30 @@
       "editorial": "Editorial · 杂志",
       "swiss": "Swiss · 国际主义"
     },
-    "editorial-default": { "name": "默认", "desc": "衬线体杂志排版，均衡适配通用分享" },
-    "editorial-magazine": { "name": "杂志", "desc": "强化杂志风格：衬线标题，通栏图片，上下装饰线" },
-    "editorial-prose": { "name": "散文", "desc": "长文布局：宽裕留白，衬线正文，适合深度阅读" },
-    "swiss-minimal": { "name": "极简", "desc": "瑞士国际主义：轻字重无衬线，极简留白，适合文艺摘录" },
-    "swiss-card": { "name": "名片", "desc": "名片卡片：圆角投影，适合正式场合分享" },
-    "swiss-poster": { "name": "海报", "desc": "海报风格：超大轻字重标题，单一强调色，适合观点输出" }
+    "editorial-default": {
+      "name": "默认",
+      "desc": "衬线体杂志排版，均衡适配通用分享"
+    },
+    "editorial-magazine": {
+      "name": "杂志",
+      "desc": "强化杂志风格：衬线标题，通栏图片，上下装饰线"
+    },
+    "editorial-prose": {
+      "name": "散文",
+      "desc": "长文布局：宽裕留白，衬线正文，适合深度阅读"
+    },
+    "swiss-minimal": {
+      "name": "极简",
+      "desc": "瑞士国际主义：轻字重无衬线，极简留白，适合文艺摘录"
+    },
+    "swiss-card": {
+      "name": "名片",
+      "desc": "名片卡片：圆角投影，适合正式场合分享"
+    },
+    "swiss-poster": {
+      "name": "海报",
+      "desc": "海报风格：超大轻字重标题，单一强调色，适合观点输出"
+    }
   },
   "palettes": {
     "0": "墨白",
@@ -119,7 +137,15 @@
     "card8Title": "正文自然嵌入 (inline)",
     "card8Body": "不加模式标签即跟随正文自然排布，完整保留原图比例不裁切，适合图文教程。",
     "card9Caption": "海风与余晖",
-    "card9Body": "端正不倾斜的拍立得相纸框（#polaroid-straight），适合整洁陈列摄影作品与图注。"
+    "card9Body": "端正不倾斜的拍立得相纸框（#polaroid-straight），适合整洁陈列摄影作品与图注。",
+    "card10Title": "上文下图通栏 (#bottom-bleed)",
+    "card10Body": "先用顶部大标题与核心结论抓住注意力，底部满幅大图自然承接视线。",
+    "card11Title": "上文下图留白 (#bottom-inset)",
+    "card11Body": "标题观点置顶，底部配图保留四边呼吸留白与圆角，适合教程与产品干货卡。",
+    "card12Title": "杂志拱门画框 (#frame-arch)",
+    "card12Body": "大面积纸面留白搭配顶部拱门裁切画框，自带生活方式杂志与书摘质感。",
+    "card13Title": "圆形画框 (#frame-circle)",
+    "card13Body": "居中正圆画框与居中排版，适合人物介绍、播客嘉宾与金句推荐卡。"
   },
   "draft": {
     "restored": "已恢复草稿「{title}」",
@@ -173,7 +199,9 @@
       "top": "上图下文",
       "bg": "全屏底图",
       "polaroid": "拍立得",
-      "sticker": "悬浮贴图"
+      "sticker": "悬浮贴图",
+      "bottom": "上文下图",
+      "frame": "精致画框"
     },
     "options": {
       "inline": "默认行内",
@@ -184,7 +212,11 @@
       "bg-blur": "柔焦磨砂",
       "polaroid-tilt": "微倾相框",
       "polaroid-straight": "端正相框",
-      "sticker-br": "右下贴图"
+      "sticker-br": "右下贴图",
+      "bottom-bleed": "底部通栏大图",
+      "bottom-inset": "底部留白圆角",
+      "frame-arch": "杂志拱门",
+      "frame-circle": "圆形画框"
     },
     "descriptions": {
       "inline": "跟随正文自然排布，保留原始阅读流",
@@ -195,7 +227,11 @@
       "bg-blur": "图片铺满背景 + 柔焦高斯模糊层",
       "polaroid-tilt": "底部白边相纸框 + 轻微俏皮倾角",
       "polaroid-straight": "底部白边相纸框，端正陈列",
-      "sticker-br": "右下角悬浮装饰贴纸，不打断正文"
+      "sticker-br": "右下角悬浮装饰贴纸，不打断正文",
+      "bottom-bleed": "上文下图，底部无边距通栏大图",
+      "bottom-inset": "上文下图，底部留白圆角配图",
+      "frame-arch": "顶部居中拱门画框，杂志留白美学",
+      "frame-circle": "顶部居中圆形画框，人物金句感"
     }
   },
   "workbench": {
