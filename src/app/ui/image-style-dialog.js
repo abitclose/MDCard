@@ -92,12 +92,14 @@ function renderDialogMarkup(activeKey) {
         <div class="mc__img-dialog">
             <header class="mc__img-dialog-header">
                 <h3 class="mc__img-dialog-title" id="mc-img-dialog-title">${escHtml(t('imageStylePicker.title'))}</h3>
-                <div class="mc__img-dialog-tabs" role="tablist">
-                    ${renderTabsHtml('all')}
+                <div class="mc__img-dialog-header-right">
+                    <div class="mc__img-dialog-tabs" role="tablist">
+                        ${renderTabsHtml('all')}
+                    </div>
+                    <button type="button" class="mc__btn mc__btn--icon mc__img-dialog-close" data-action="cancel" aria-label="${escHtml(t('imageStylePicker.cancel'))}">
+                        ${CLOSE_SVG}
+                    </button>
                 </div>
-                <button type="button" class="mc__btn mc__btn--icon mc__img-dialog-close" data-action="cancel" aria-label="${escHtml(t('imageStylePicker.cancel'))}">
-                    ${CLOSE_SVG}
-                </button>
             </header>
             <div class="mc__img-dialog-body">
                 <div class="mc__img-dialog-preview">
