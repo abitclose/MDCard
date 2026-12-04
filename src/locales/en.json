@@ -186,5 +186,10 @@
       "polaroid-straight": "White-bordered photo frame aligned cleanly upright",
       "sticker-br": "Floating corner sticker that keeps text uninterrupted"
     }
+  },
+  "workbench": {
+    "toggle": "Switch workbench style (Minimal / Icon Rail)",
+    "styleA": "Minimal",
+    "styleB": "Icon Rail"
   }
 }

@@ -186,5 +186,10 @@
       "polaroid-straight": "底部白边相纸框，端正陈列",
       "sticker-br": "右下角悬浮装饰贴纸，不打断正文"
     }
+  },
+  "workbench": {
+    "toggle": "切换工作台风格（极简 / 侧边窄栏）",
+    "styleA": "极简三栏",
+    "styleB": "侧边窄栏"
   }
 }
