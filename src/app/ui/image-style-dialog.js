@@ -93,8 +93,8 @@ function fitPreviewScale() {
 
     const fmt = normalizeFormat(store.format);
     const { pw, ph } = FORMATS[fmt];
-    const availW = stage.clientWidth - 24;
-    const availH = stage.clientHeight - 24;
+    const availW = stage.clientWidth - 16;
+    const availH = stage.clientHeight - 16;
 
     let scale = 1;
     if (availW > 0 && availH > 0) {
