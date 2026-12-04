@@ -42,7 +42,7 @@ function renderOptionsHtml(activeKey) {
     const layout = LAYOUTS.find((l) => l.id === store.layoutId);
     const familyClass = layout ? 'mc--' + layout.family : '';
     const layoutClass = layout ? layout.cssClass : '';
-    const thumbScale = Math.min(104 / pw, 128 / ph);
+    const thumbScale = Math.min(120 / pw, 160 / ph);
     const thumbW = Math.round(pw * thumbScale);
     const thumbH = Math.round(ph * thumbScale);
     const thumbMap = getDemoThumbnailMap(t);
