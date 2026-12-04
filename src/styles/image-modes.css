@@ -411,14 +411,14 @@
 }
 
 .mc__card--img-sticker-tr .mc__card-img-sticker {
-    top: 14px;
-    right: 14px;
+    top: calc(var(--c-pad) + var(--c-my));
+    right: var(--c-pad);
     width: 68px;
     height: 68px;
 }
 
 .mc__card--img-sticker-tr .mc__card-body > :first-child {
-    padding-right: 68px;
+    padding-right: 76px;
 }
 
 .mc__card--img-sticker-tape .mc__card-img-sticker {
