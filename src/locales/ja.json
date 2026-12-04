@@ -142,7 +142,10 @@
     "style": "スタイル"
   },
   "previewBar": {
-    "moreSettings": "詳細設定"
+    "moreSettings": "詳細設定",
+    "cols1": "1列表示",
+    "cols2": "2列表示",
+    "cols3": "3列表示"
   },
   "editorToolbar": {
     "imageStyle": "画像スタイル",

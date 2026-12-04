@@ -412,6 +412,44 @@
     display: none;
 }
 
+.mc__pb-cols {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px;
+    height: 28px;
+    border-radius: var(--mc-radius-sm);
+    border: 1px solid var(--mc-glass-border);
+    background: var(--mc-editor-bg);
+}
+
+.mc__pb-col-btn {
+    width: 24px;
+    height: 22px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: calc(var(--mc-radius-sm) - 2px);
+    background: transparent;
+    color: var(--mc-text-muted);
+    cursor: pointer;
+    transition: background var(--mc-transition), color var(--mc-transition);
+}
+
+@media (hover: hover) {
+    .mc__pb-col-btn:hover {
+        background: var(--mc-glass-hover);
+        color: var(--mc-text-primary);
+    }
+}
+
+.mc__pb-col-btn--active {
+    background: var(--mc-accent-soft);
+    color: var(--mc-accent);
+}
+
 .mc__pb-more {
     width: 28px;
     height: 28px;
@@ -458,7 +496,32 @@
 }
 
 .mc__preview-stage .mc__preview-cards {
+    display: grid;
+    grid-template-columns: auto;
+    justify-content: center;
+    justify-items: center;
+    align-items: start;
     gap: 28px;
+}
+
+.mc__preview-stage .mc__preview-cards[data-cols="2"] {
+    grid-template-columns: repeat(2, auto);
+    gap: 22px;
+}
+
+.mc__preview-stage .mc__preview-cards[data-cols="3"] {
+    grid-template-columns: repeat(3, auto);
+    gap: 16px;
+}
+
+.mc__preview-stage .mc__card-wrapper {
+    width: fit-content;
+}
+
+.mc__card-scale {
+    position: relative;
+    overflow: visible;
+    flex-shrink: 0;
 }
 
 .mc__preview-cards .mc__card {
@@ -516,7 +579,12 @@
         padding: 20px 16px 28px;
     }
 
+    .mc__pb-cols {
+        display: none;
+    }
+
     .mc__preview-stage .mc__preview-cards {
+        grid-template-columns: auto;
         gap: 16px;
     }
 }
@@ -769,6 +837,14 @@
 .mc__card-wrapper--menu-open .mc__card-action-btn {
     background: rgba(27, 167, 132, 0.92);
     border-color: rgba(255, 255, 255, 0.4);
+}
+
+.mc__preview-cards[data-cols="3"] .mc__card-action-label {
+    display: none;
+}
+
+.mc__preview-cards[data-cols="3"] .mc__card-action-btn {
+    padding: 0 7px;
 }
 
 /* ===========================================================================

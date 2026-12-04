@@ -142,7 +142,10 @@
     "style": "样式"
   },
   "previewBar": {
-    "moreSettings": "更多设置"
+    "moreSettings": "更多设置",
+    "cols1": "单列视图",
+    "cols2": "双列视图",
+    "cols3": "三列视图"
   },
   "editorToolbar": {
     "imageStyle": "图片样式",

@@ -142,7 +142,10 @@
     "style": "스타일"
   },
   "previewBar": {
-    "moreSettings": "추가 설정"
+    "moreSettings": "추가 설정",
+    "cols1": "1열 보기",
+    "cols2": "2열 보기",
+    "cols3": "3열 보기"
   },
   "editorToolbar": {
     "imageStyle": "이미지 스타일",

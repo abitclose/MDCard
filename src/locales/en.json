@@ -142,7 +142,10 @@
     "style": "Style"
   },
   "previewBar": {
-    "moreSettings": "More settings"
+    "moreSettings": "More settings",
+    "cols1": "Single column",
+    "cols2": "Two columns",
+    "cols3": "Three columns"
   },
   "editorToolbar": {
     "imageStyle": "Image Style",
