@@ -16,10 +16,13 @@ import { escHtml, countCardImages, renderCardMarkup } from './card-render.js';
 import { openImageStyleDialog } from './image-style-dialog.js';
 import { notifyMarkdownChanged } from './toolbar.js';
 import { syncEditorToolbar } from './editor-toolbar.js';
+import { resolveActiveCardIndex } from '../cursor-card-map.js';
 
 export { escHtml };
 
 let previewActionsBound = false;
+let cursorSyncBound = false;
+let lastActiveCardIndex = -1;
 
 function ensurePreviewActionsBound() {
     if (previewActionsBound || !dom.cards) return;
@@ -59,8 +62,74 @@ function ensurePreviewActionsBound() {
     });
 }
 
+function scrollCardIntoStageView(wrapper) {
+    const stage = dom.cards ? dom.cards.closest('.mc__preview-stage') : null;
+    if (!stage || !wrapper) return;
+
+    const stageRect = stage.getBoundingClientRect();
+    const cardRect = wrapper.getBoundingClientRect();
+    const margin = 24;
+
+    const isAbove = cardRect.top < stageRect.top + margin;
+    const isBelow = cardRect.bottom > stageRect.bottom - margin;
+    if (!isAbove && !isBelow) return;
+
+    let targetTop;
+    if (cardRect.height >= stageRect.height - margin * 2 || isAbove) {
+        targetTop = stage.scrollTop + (cardRect.top - stageRect.top) - margin;
+    } else {
+        targetTop = stage.scrollTop + (cardRect.bottom - stageRect.bottom) + margin;
+    }
+
+    stage.scrollTo({
+        top: Math.max(0, Math.round(targetTop)),
+        behavior: 'smooth',
+    });
+}
+
+export function syncActiveCardHighlight({ scroll = true } = {}) {
+    if (!dom.cards || !dom.markdown || !Array.isArray(store.pages) || store.pages.length === 0) {
+        lastActiveCardIndex = -1;
+        return;
+    }
+
+    const activeIdx = resolveActiveCardIndex(
+        dom.markdown.value,
+        dom.markdown.selectionStart,
+        store.pages
+    );
+    const wrappers = dom.cards.querySelectorAll('.mc__card-wrapper');
+    wrappers.forEach((w, i) => {
+        w.classList.toggle('mc__card-wrapper--active', i === activeIdx);
+    });
+
+    const changed = activeIdx !== lastActiveCardIndex;
+    lastActiveCardIndex = activeIdx;
+
+    if (scroll && changed && activeIdx >= 0 && wrappers[activeIdx]) {
+        scrollCardIntoStageView(wrappers[activeIdx]);
+    }
+}
+
+function ensureCursorSyncBound() {
+    if (cursorSyncBound || !dom.markdown) return;
+    cursorSyncBound = true;
+
+    const onCursorMove = () => syncActiveCardHighlight({ scroll: true });
+    dom.markdown.addEventListener('keyup', onCursorMove);
+    dom.markdown.addEventListener('mouseup', onCursorMove);
+    dom.markdown.addEventListener('click', onCursorMove);
+    dom.markdown.addEventListener('focus', onCursorMove);
+    document.addEventListener('selectionchange', () => {
+        if (document.activeElement === dom.markdown) {
+            syncActiveCardHighlight({ scroll: true });
+        }
+    });
+}
+
 export function refresh() {
     ensurePreviewActionsBound();
+    ensureCursorSyncBound();
     readDomSettings();
     const md = resolveMarkdown(dom.markdown.value);
     const fmt = dom.format.value;
@@ -73,6 +142,7 @@ export function refresh() {
     }, layoutClass);
 
     if (store.pages.length === 0) {
+        lastActiveCardIndex = -1;
         dom.cards.innerHTML = '';
         dom.empty.style.display = '';
         dom.exportPng.disabled = true;
@@ -126,4 +196,5 @@ export function refresh() {
     dom.exportPng.disabled = false;
     dom.status.textContent = '';
     updatePreviewCardCount(total);
+    syncActiveCardHighlight({ scroll: document.activeElement === dom.markdown });
 }

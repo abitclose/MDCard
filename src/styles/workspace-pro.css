@@ -472,6 +472,19 @@
     }
 }
 
+.mc__preview-cards .mc__card-wrapper--active .mc__card {
+    box-shadow:
+        0 0 0 2px var(--mc-accent),
+        0 0 0 6px var(--mc-accent-soft),
+        0 0 28px rgba(27, 167, 132, 0.24),
+        var(--mc-card-stage-shadow-hover);
+}
+
+.mc__preview-cards .mc__card-wrapper--active .mc__card-badge {
+    background: var(--mc-accent);
+    color: #ffffff;
+}
+
 @media (max-width: 768px) {
     .mc__toolbar {
         padding: 7px 14px;
