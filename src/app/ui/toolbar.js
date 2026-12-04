@@ -300,6 +300,7 @@ export function bindEvents() {
             refresh,
             showToast,
         });
+        syncFrontmatterFromUi({ triggerSave: false });
         refreshDraftSidebar();
     };
 

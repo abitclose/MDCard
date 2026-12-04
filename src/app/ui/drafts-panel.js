@@ -5,7 +5,7 @@ import { store } from '../store.js';
 import { showToast } from '../toast.js';
 import { refresh } from './preview.js';
 import { syncPreviewBar } from './preview-bar.js';
-import { syncUiFromFrontmatter } from './frontmatter-sync.js';
+import { syncUiFromFrontmatter, syncFrontmatterFromUi } from './frontmatter-sync.js';
 import { t } from '../i18n.js';
 
 const SIDEBAR_COLLAPSED_KEY = 'mdcard-sidebar-collapsed';
@@ -120,6 +120,7 @@ async function handleLoad(draftId) {
             });
         }
     }
+    syncFrontmatterFromUi({ triggerSave: false });
     refresh();
     closeDraftsPanel();
     await refreshDraftSidebar();

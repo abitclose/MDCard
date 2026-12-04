@@ -109,7 +109,7 @@ export function syncUiFromFrontmatter({ resetIfMissing = false } = {}) {
  * Skips empty documents, preserves cursor selection across delta, and triggers registered auto-save.
  * @returns {boolean} True if textarea content changed
  */
-export function syncFrontmatterFromUi() {
+export function syncFrontmatterFromUi({ triggerSave = true } = {}) {
     if (isSyncing || !dom.markdown) return false;
 
     const raw = dom.markdown.value;
@@ -140,7 +140,7 @@ export function syncFrontmatterFromUi() {
         isSyncing = false;
     }
 
-    if (autoSaveCallback) {
+    if (triggerSave && autoSaveCallback) {
         autoSaveCallback();
     }
 

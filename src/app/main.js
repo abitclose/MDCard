@@ -9,6 +9,7 @@ import { initSheet } from './ui/sheet.js';
 import { initDraftSidebar, refreshDraftSidebar } from './ui/drafts-panel.js';
 import { initPreviewBar, syncPreviewBar } from './ui/preview-bar.js';
 import { initEditorToolbar, refreshEditorToolbarLabels, syncEditorToolbar } from './ui/editor-toolbar.js';
+import { syncUiFromFrontmatter, syncFrontmatterFromUi } from './ui/frontmatter-sync.js';
 import { t, init as initI18n, onLocaleChange, getLocale } from './i18n.js';
 import { loadDraft, getCurrentId, setCurrentId, clearCurrentId } from './draft.js';
 import { importImages } from './image-upload.js';
@@ -42,9 +43,15 @@ function init() {
     renderLayouts();
     initCollapsibleGroups();
 
+    const ensureVisibleFrontmatter = () => {
+        syncUiFromFrontmatter({ resetIfMissing: false });
+        syncFrontmatterFromUi({ triggerSave: false });
+    };
+
     const applyDefaultDemo = () => {
         importImages(getDemoImages());
         dom.markdown.value = getDemoMarkdown(t);
+        ensureVisibleFrontmatter();
         refresh();
         syncEditorToolbar();
     };
@@ -59,6 +66,7 @@ function init() {
 
     if (emergencyMd) {
         dom.markdown.value = emergencyMd;
+        ensureVisibleFrontmatter();
         if (draftId != null) {
             setCurrentId(draftId);
             loadDraft(draftId).then(draft => {
@@ -86,6 +94,7 @@ function init() {
             if (draft) {
                 importImages(draft.images);
                 dom.markdown.value = draft.md;
+                ensureVisibleFrontmatter();
                 showToast(t('draft.restored', { title: draft.title }));
                 refresh();
                 syncEditorToolbar();
@@ -107,6 +116,7 @@ function init() {
         if (isKnownDemoMarkdown(dom.markdown.value)) {
             importImages(getDemoImages());
             dom.markdown.value = getDemoMarkdown(t);
+            ensureVisibleFrontmatter();
         }
         // Update format dropdown button label
         syncFormatDom();
