@@ -6,6 +6,7 @@ import { showToast } from '../toast.js';
 import { refresh } from './preview.js';
 import { syncPreviewBar } from './preview-bar.js';
 import { syncUiFromFrontmatter, syncFrontmatterFromUi } from './frontmatter-sync.js';
+import { confirmDialog } from './confirm-dialog.js';
 import { t } from '../i18n.js';
 
 const SIDEBAR_COLLAPSED_KEY = 'mdcard-sidebar-collapsed';
@@ -128,7 +129,14 @@ async function handleLoad(draftId) {
 }
 
 async function handleDelete(draftId, title) {
-    if (!confirm(t('draft.confirmDelete', { title }))) return;
+    const ok = await confirmDialog({
+        title: t('confirmDialog.deleteDraftTitle'),
+        message: t('draft.confirmDelete', { title }),
+        confirmText: t('draft.delete'),
+        cancelText: t('confirmDialog.cancel'),
+        danger: true,
+    });
+    if (!ok) return;
     await deleteDraft(draftId);
     const currentId = getCurrentId();
     if (currentId === draftId) {

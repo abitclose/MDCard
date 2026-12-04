@@ -275,5 +275,11 @@
     "toggle": "切换工作台风格（极简 / 侧边窄栏）",
     "styleA": "极简三栏",
     "styleB": "侧边窄栏"
+  },
+  "confirmDialog": {
+    "confirm": "确定",
+    "cancel": "取消",
+    "deleteDraftTitle": "删除草稿",
+    "loadDemoTitle": "加载示例"
   }
 }

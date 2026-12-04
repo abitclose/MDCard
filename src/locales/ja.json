@@ -275,5 +275,11 @@
     "toggle": "ワークベンチ切替（ミニマル / サイドレール）",
     "styleA": "ミニマル",
     "styleB": "サイドレール"
+  },
+  "confirmDialog": {
+    "confirm": "確認",
+    "cancel": "キャンセル",
+    "deleteDraftTitle": "下書きを削除",
+    "loadDemoTitle": "デモを読み込む"
   }
 }

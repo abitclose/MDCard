@@ -275,5 +275,11 @@
     "toggle": "워크벤치 스타일 전환 (미니멀 / 아이콘 레일)",
     "styleA": "미니멀",
     "styleB": "아이콘 레일"
+  },
+  "confirmDialog": {
+    "confirm": "확인",
+    "cancel": "취소",
+    "deleteDraftTitle": "초안 삭제",
+    "loadDemoTitle": "데모 불러오기"
   }
 }

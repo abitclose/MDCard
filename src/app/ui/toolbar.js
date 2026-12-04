@@ -5,7 +5,8 @@ import { createDefaults, availableHeight, applyCardVars } from '../settings.js';
 import { renderToImage, triggerDownload, dataUrlToBlob } from '../renderer.js';
 import { showToast } from '../toast.js';
 import { setupImageUpload, exportImages, importImages } from '../image-upload.js';
-import { loadImageModeDemo } from '../image-demo.js';
+import { loadImageModeDemo, isKnownDemoMarkdown } from '../image-demo.js';
+import { confirmDialog } from './confirm-dialog.js';
 import { setLocale, getLocale, t } from '../i18n.js';
 import { dom } from '../dom.js';
 import { store, readDomSettings, writeDomSettings, syncFormatDom } from '../store.js';
@@ -291,7 +292,17 @@ export function bindEvents() {
         }
     });
 
-    const handleLoadDemo = () => {
+    const handleLoadDemo = async () => {
+        const current = (dom.markdown.value || '').trim();
+        if (current && !isKnownDemoMarkdown(current)) {
+            const ok = await confirmDialog({
+                title: t('confirmDialog.loadDemoTitle'),
+                message: t('demoCards.confirmLoad'),
+                confirmText: t('confirmDialog.confirm'),
+                cancelText: t('confirmDialog.cancel'),
+            });
+            if (!ok) return;
+        }
         loadImageModeDemo({
             textarea: dom.markdown,
             t,
@@ -299,6 +310,7 @@ export function bindEvents() {
             clearCurrentId,
             refresh,
             showToast,
+            confirmFn: () => true,
         });
         syncFrontmatterFromUi({ triggerSave: false });
         refreshDraftSidebar();

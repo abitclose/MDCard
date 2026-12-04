@@ -1324,3 +1324,110 @@
         grid-template-columns: 52px minmax(340px, 1fr) minmax(420px, 1.3fr);
     }
 }
+
+/* ===========================================================================
+   Custom Confirm Dialog (Replaces native window.confirm)
+   =========================================================================== */
+
+.mc__confirm-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 400;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+.mc__confirm-dialog {
+    width: 100%;
+    max-width: 380px;
+    background: var(--mc-toast-bg, #ffffff);
+    color: var(--mc-text-primary, #191919);
+    border: 1px solid var(--mc-glass-border, #e5e5e5);
+    border-radius: 12px;
+    padding: 20px 22px 18px;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.22);
+    font-family: var(--mc-font-sans, inherit);
+}
+
+.mc__confirm-title {
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--mc-text-primary, #191919);
+}
+
+.mc__confirm-message {
+    margin: 0 0 20px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--mc-text-muted, #666666);
+    word-break: break-word;
+}
+
+.mc__confirm-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.mc__confirm-btn {
+    min-width: 72px;
+    height: 34px;
+    padding: 0 14px;
+    border-radius: var(--mc-radius-sm, 6px);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background var(--mc-transition, 0.2s ease),
+        border-color var(--mc-transition, 0.2s ease),
+        color var(--mc-transition, 0.2s ease);
+}
+
+.mc__confirm-btn:focus-visible {
+    outline: none;
+    box-shadow: var(--mc-focus-ring, 0 0 0 3px rgba(7, 193, 96, 0.22));
+}
+
+.mc__confirm-btn--cancel {
+    background: transparent;
+    color: var(--mc-text-primary, #191919);
+    border-color: var(--mc-glass-border, #e5e5e5);
+}
+
+@media (hover: hover) {
+    .mc__confirm-btn--cancel:hover {
+        background: var(--mc-glass-hover, rgba(0, 0, 0, 0.04));
+    }
+}
+
+.mc__confirm-btn--confirm {
+    background: var(--mc-accent, #07c160);
+    color: var(--mc-text-on-brand, #ffffff);
+}
+
+@media (hover: hover) {
+    .mc__confirm-btn--confirm:hover {
+        background: var(--mc-accent-hover, #06ad56);
+    }
+}
+
+.mc__confirm-btn--danger {
+    background: #fa5151;
+    color: #ffffff;
+}
+
+@media (hover: hover) {
+    .mc__confirm-btn--danger:hover {
+        background: #e04343;
+    }
+}

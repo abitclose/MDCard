@@ -275,5 +275,11 @@
     "toggle": "Switch workbench style (Minimal / Icon Rail)",
     "styleA": "Minimal",
     "styleB": "Icon Rail"
+  },
+  "confirmDialog": {
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "deleteDraftTitle": "Delete Draft",
+    "loadDemoTitle": "Load Demo"
   }
 }
