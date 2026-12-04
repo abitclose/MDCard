@@ -3,11 +3,14 @@ import { DEFAULTS } from '../src/app/config.js';
 import { importImages, resolveMarkdown } from '../src/app/image-upload.js';
 import { paginateCards } from '../src/app/paginator.js';
 import {
+    getDemoCardSpecs,
     getDemoImages,
     getDemoMarkdown,
+    getDemoThumbnailMap,
     isKnownDemoMarkdown,
     loadImageModeDemo,
 } from '../src/app/image-demo.js';
+import { getAllImageStyleGroups, getStyleOptionKey } from '../src/app/image-syntax-editor.js';
 import { generateTitle } from '../src/app/draft.js';
 
 const MOCK_DICT = {
@@ -270,6 +273,55 @@ describe('image-demo', () => {
             expect(deps.textarea.value).toBe(getDemoMarkdown(mockT));
             expect(deps.refresh).toHaveBeenCalledTimes(1);
             expect(deps.showToast).toHaveBeenCalledWith(MOCK_DICT['demoCards.loaded']);
+        });
+    });
+
+    describe('SSOT demo specs and thumbnail map', () => {
+        it('returns 9 specs covering all 9 style option keys', () => {
+            const specs = getDemoCardSpecs(mockT);
+            expect(specs).toHaveLength(9);
+
+            const expectedKeys = getAllImageStyleGroups()
+                .flatMap((group) => group.options)
+                .map((opt) => getStyleOptionKey(opt.mode, opt.variant));
+            const specKeys = specs.map((s) => s.key);
+
+            expect(new Set(specKeys)).toEqual(new Set(expectedKeys));
+            specs.forEach((spec) => {
+                expect(spec.key).toBe(getStyleOptionKey(spec.mode, spec.variant));
+                expect(spec.imageSrc.startsWith('data:image/svg+xml;base64,')).toBe(true);
+            });
+        });
+
+        it('keeps getDemoMarkdown in 1:1 SSOT parity with getDemoCardSpecs', () => {
+            const specs = getDemoCardSpecs(mockT);
+            const expectedMd = specs.map((s) => s.markdown).join('\n\n===\n\n');
+            expect(getDemoMarkdown(mockT)).toBe(expectedMd);
+        });
+
+        it('builds getDemoThumbnailMap with valid page objects for all 9 styles', () => {
+            const specs = getDemoCardSpecs(mockT);
+            const thumbMap = getDemoThumbnailMap(mockT);
+
+            expect(thumbMap.size).toBe(9);
+
+            specs.forEach((spec) => {
+                const page = thumbMap.get(spec.key);
+                expect(page).toBeDefined();
+                expect(page.cover).toBe(false);
+                expect(typeof page.html).toBe('string');
+
+                if (spec.key === 'inline') {
+                    expect(page.image).toBeNull();
+                    expect(page.html).toContain('md-img-wrap');
+                    expect(page.html).toContain('data:image/svg+xml;base64,');
+                } else {
+                    expect(page.image).not.toBeNull();
+                    expect(page.image.mode).toBe(spec.mode);
+                    expect(page.image.variant).toBe(spec.variant);
+                    expect(page.image.src.startsWith('data:image/svg+xml;base64,')).toBe(true);
+                }
+            });
         });
     });
 });

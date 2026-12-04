@@ -988,12 +988,10 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-start;
-    gap: 4px;
+    align-items: stretch;
+    gap: 6px;
     width: 100%;
-    min-height: 68px;
-    padding: 10px 28px 10px 12px;
+    padding: 8px;
     border: 1px solid var(--mc-glass-border);
     border-radius: var(--mc-radius-sm);
     background: var(--mc-editor-bg);
@@ -1017,30 +1015,50 @@
     box-shadow: 0 0 0 1px var(--mc-accent);
 }
 
-.mc__img-dialog-opt-text {
+.mc__img-dialog-thumb-stage {
     display: flex;
-    flex-direction: column;
-    gap: 3px;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 140px;
+    border-radius: calc(var(--mc-radius-sm) - 2px);
+    background: var(--mc-canvas-bg);
+    pointer-events: none;
+    user-select: none;
+    overflow: hidden;
+}
+
+.mc__img-dialog-thumb-box {
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+    pointer-events: none;
+    user-select: none;
+    flex-shrink: 0;
+}
+
+.mc__img-dialog-opt-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 0 2px;
     min-width: 0;
 }
 
 .mc__img-dialog-opt-name {
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
     color: var(--mc-text-primary);
     line-height: 1.3;
-}
-
-.mc__img-dialog-opt-desc {
-    font-size: 11.5px;
-    color: var(--mc-text-muted);
-    line-height: 1.35;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .mc__img-dialog-opt-check {
-    position: absolute;
-    top: 10px;
-    right: 10px;
+    position: static;
     flex-shrink: 0;
     color: var(--mc-accent);
     opacity: 0;

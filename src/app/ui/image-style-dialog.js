@@ -10,6 +10,7 @@ import {
     getStyleOptionKey,
     replaceImageStyleInMarkdown,
 } from '../image-syntax-editor.js';
+import { getDemoThumbnailMap } from '../image-demo.js';
 import { escHtml, findPageByImageIndex, renderCardMarkup } from './card-render.js';
 
 const CLOSE_SVG =
@@ -36,6 +37,16 @@ let state = {
 };
 
 function renderOptionsHtml(activeKey) {
+    const fmt = normalizeFormat(store.format);
+    const { pw, ph } = FORMATS[fmt];
+    const layout = LAYOUTS.find((l) => l.id === store.layoutId);
+    const familyClass = layout ? 'mc--' + layout.family : '';
+    const layoutClass = layout ? layout.cssClass : '';
+    const thumbScale = Math.min(104 / pw, 128 / ph);
+    const thumbW = Math.round(pw * thumbScale);
+    const thumbH = Math.round(ph * thumbScale);
+    const thumbMap = getDemoThumbnailMap(t);
+
     const groups = getAllImageStyleGroups();
     return groups
         .map((group) => {
@@ -46,7 +57,16 @@ function renderOptionsHtml(activeKey) {
                     const activeCls = isActive ? ' mc__img-dialog-opt--active' : '';
                     const name = escHtml(t(`imageStylePicker.options.${opt.key}`));
                     const desc = escHtml(t(`imageStylePicker.descriptions.${opt.key}`));
-                    return `<button type="button" class="mc__img-dialog-opt${activeCls}" data-mode="${escHtml(opt.mode)}" data-variant="${escHtml(opt.variant)}" data-key="${escHtml(opt.key)}" aria-pressed="${isActive ? 'true' : 'false'}"><span class="mc__img-dialog-opt-text"><span class="mc__img-dialog-opt-name">${name}</span><span class="mc__img-dialog-opt-desc">${desc}</span></span><span class="mc__img-dialog-opt-check" aria-hidden="true">${CHECK_SVG}</span></button>`;
+                    const thumbPage = thumbMap.get(opt.key);
+                    const thumbCardHtml = thumbPage
+                        ? renderCardMarkup(thumbPage, {
+                              fmt,
+                              familyClass,
+                              layoutClass,
+                              watermark: '',
+                          })
+                        : '';
+                    return `<button type="button" class="mc__img-dialog-opt${activeCls}" data-mode="${escHtml(opt.mode)}" data-variant="${escHtml(opt.variant)}" data-key="${escHtml(opt.key)}" title="${desc}" aria-pressed="${isActive ? 'true' : 'false'}"><span class="mc__img-dialog-thumb-stage" aria-hidden="true"><span class="mc__img-dialog-thumb-box" style="width:${thumbW}px;height:${thumbH}px" data-scale="${thumbScale}">${thumbCardHtml}</span></span><span class="mc__img-dialog-opt-footer"><span class="mc__img-dialog-opt-name">${name}</span><span class="mc__img-dialog-opt-check" aria-hidden="true">${CHECK_SVG}</span></span></button>`;
                 })
                 .join('');
 
@@ -319,6 +339,15 @@ export function openImageStyleDialog({
 
     const el = ensureOverlayEl();
     el.innerHTML = renderDialogMarkup(initialKey);
+    el.querySelectorAll('.mc__img-dialog-thumb-box').forEach((box) => {
+        const scale = Number(box.dataset.scale) || 0.32;
+        const cardEl = box.querySelector('.mc__card');
+        if (cardEl) {
+            applyCardVars(cardEl, store.opts);
+            cardEl.style.transform = `scale(${scale})`;
+            cardEl.style.transformOrigin = 'top left';
+        }
+    });
     el.hidden = false;
     isOpen = true;
 

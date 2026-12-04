@@ -159,6 +159,14 @@ const DEMO_IMAGE_URLS = [
 
 const knownDemoMarkdowns = new Set();
 
+function escapeDemoHtml(str) {
+    return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+}
+
 /**
  * Return the 4 built-in demo images as [id, dataUrl] entries for importImages().
  * @returns {Array<[number, string]>}
@@ -168,23 +176,174 @@ export function getDemoImages() {
 }
 
 /**
+ * Build the ordered 9-item SSOT demo card specifications covering all 9 image styles.
+ * Each spec provides both the canonical Markdown snippet and a pre-built card page
+ * object for live miniature thumbnail rendering.
+ * @param {(key: string) => string} t
+ * @returns {Array<object>}
+ */
+export function getDemoCardSpecs(t) {
+    const rawSpecs = [
+        {
+            key: 'bg-gradient',
+            mode: 'bg',
+            variant: 'gradient',
+            imageId: 1,
+            headingTag: 'h1',
+            title: t('demoCards.card1Title'),
+            caption: '',
+            body: t('demoCards.card1Body'),
+        },
+        {
+            key: 'bg-dark',
+            mode: 'bg',
+            variant: 'dark',
+            imageId: 1,
+            headingTag: 'h2',
+            title: t('demoCards.card5Title'),
+            caption: '',
+            body: t('demoCards.card5Body'),
+        },
+        {
+            key: 'bg-blur',
+            mode: 'bg',
+            variant: 'blur',
+            imageId: 1,
+            headingTag: 'h2',
+            title: t('demoCards.card6Title'),
+            caption: '',
+            body: t('demoCards.card6Body'),
+        },
+        {
+            key: 'top-bleed',
+            mode: 'top',
+            variant: 'bleed',
+            imageId: 2,
+            headingTag: 'h2',
+            title: t('demoCards.card2Title'),
+            caption: '',
+            body: t('demoCards.card2Body'),
+        },
+        {
+            key: 'top-inset',
+            mode: 'top',
+            variant: 'inset',
+            imageId: 2,
+            headingTag: 'h2',
+            title: t('demoCards.card7Title'),
+            caption: '',
+            body: t('demoCards.card7Body'),
+        },
+        {
+            key: 'inline',
+            mode: 'inline',
+            variant: '',
+            imageId: 2,
+            headingTag: 'h2',
+            title: t('demoCards.card8Title'),
+            caption: '',
+            body: t('demoCards.card8Body'),
+        },
+        {
+            key: 'polaroid-tilt',
+            mode: 'polaroid',
+            variant: 'tilt',
+            imageId: 3,
+            headingTag: '',
+            title: '',
+            caption: t('demoCards.card3Caption'),
+            body: t('demoCards.card3Body'),
+        },
+        {
+            key: 'polaroid-straight',
+            mode: 'polaroid',
+            variant: 'straight',
+            imageId: 3,
+            headingTag: '',
+            title: '',
+            caption: t('demoCards.card9Caption'),
+            body: t('demoCards.card9Body'),
+        },
+        {
+            key: 'sticker-br',
+            mode: 'sticker',
+            variant: 'br',
+            imageId: 4,
+            headingTag: 'h2',
+            title: t('demoCards.card4Title'),
+            caption: '',
+            body: t('demoCards.card4Body'),
+        },
+    ];
+
+    return rawSpecs.map((item) => {
+        const imageSrc = DEMO_IMAGE_URLS[item.imageId - 1];
+        const headingMdPrefix = item.headingTag === 'h1' ? '# ' : item.headingTag === 'h2' ? '## ' : '';
+        let markdown;
+        if (item.mode === 'inline') {
+            markdown = `${headingMdPrefix}${item.title}\n\n![](img:${item.imageId})\n\n${item.body}`;
+        } else if (item.caption) {
+            markdown = `![#${item.key} ${item.caption}](img:${item.imageId})\n\n${item.body}`;
+        } else {
+            markdown = `![#${item.key}](img:${item.imageId})\n\n${headingMdPrefix}${item.title}\n\n${item.body}`;
+        }
+
+        const headingHtml =
+            item.headingTag && item.title
+                ? `<${item.headingTag}>${escapeDemoHtml(item.title)}</${item.headingTag}>`
+                : '';
+        const bodyHtml = String(item.body || '')
+            .split(/\n\n+/)
+            .filter(Boolean)
+            .map((p) => `<p>${escapeDemoHtml(p)}</p>`)
+            .join('');
+
+        const page =
+            item.mode === 'inline'
+                ? {
+                      html: `${headingHtml}<div class="md-img-wrap"><img src="${imageSrc}" alt="" /></div>${bodyHtml}`,
+                      image: null,
+                      cover: false,
+                  }
+                : {
+                      html: `${headingHtml}${bodyHtml}`,
+                      image: {
+                          src: imageSrc,
+                          alt: '',
+                          caption: item.caption,
+                          mode: item.mode,
+                          variant: item.variant,
+                      },
+                      cover: false,
+                  };
+
+        return {
+            ...item,
+            imageSrc,
+            markdown,
+            page,
+        };
+    });
+}
+
+/**
+ * Build a Map from style option key to its pre-built demo card page object.
+ * @param {(key: string) => string} t
+ * @returns {Map<string, object>}
+ */
+export function getDemoThumbnailMap(t) {
+    return new Map(getDemoCardSpecs(t).map((spec) => [spec.key, spec.page]));
+}
+
+/**
  * Build the 9-card image mode showcase Markdown covering all 9 image styles.
  * @param {(key: string) => string} t
  * @returns {string}
  */
 export function getDemoMarkdown(t) {
-    const cards = [
-        `![#bg-gradient](img:1)\n\n# ${t('demoCards.card1Title')}\n\n${t('demoCards.card1Body')}`,
-        `![#bg-dark](img:1)\n\n## ${t('demoCards.card5Title')}\n\n${t('demoCards.card5Body')}`,
-        `![#bg-blur](img:1)\n\n## ${t('demoCards.card6Title')}\n\n${t('demoCards.card6Body')}`,
-        `![#top-bleed](img:2)\n\n## ${t('demoCards.card2Title')}\n\n${t('demoCards.card2Body')}`,
-        `![#top-inset](img:2)\n\n## ${t('demoCards.card7Title')}\n\n${t('demoCards.card7Body')}`,
-        `## ${t('demoCards.card8Title')}\n\n![](img:2)\n\n${t('demoCards.card8Body')}`,
-        `![#polaroid-tilt ${t('demoCards.card3Caption')}](img:3)\n\n${t('demoCards.card3Body')}`,
-        `![#polaroid-straight ${t('demoCards.card9Caption')}](img:3)\n\n${t('demoCards.card9Body')}`,
-        `![#sticker-br](img:4)\n\n## ${t('demoCards.card4Title')}\n\n${t('demoCards.card4Body')}`,
-    ];
-    const md = cards.join('\n\n===\n\n');
+    const md = getDemoCardSpecs(t)
+        .map((spec) => spec.markdown)
+        .join('\n\n===\n\n');
     knownDemoMarkdowns.add(md.trim());
     return md;
 }
