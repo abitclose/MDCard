@@ -19,13 +19,13 @@ describe('image-syntax-editor', () => {
       expect(getStyleOptionKey('top', '')).toBe('top');
     });
 
-    it('should return 7 groups and 13 style options derived from IMAGE_MODES SSOT', () => {
+    it('should return 7 groups and 18 style options derived from IMAGE_MODES SSOT', () => {
       const groups = getAllImageStyleGroups();
       expect(groups).toHaveLength(7);
       expect(groups.map((g) => g.modeId)).toEqual(['inline', 'top', 'bottom', 'bg', 'polaroid', 'frame', 'sticker']);
 
       const allOptions = groups.flatMap((g) => g.options);
-      expect(allOptions).toHaveLength(13);
+      expect(allOptions).toHaveLength(18);
       expect(allOptions.map((o) => o.key)).toEqual([
         'inline',
         'top-bleed',
@@ -35,18 +35,23 @@ describe('image-syntax-editor', () => {
         'bg-dark',
         'bg-blur',
         'bg-gradient',
+        'bg-card',
+        'bg-light',
         'polaroid-tilt',
         'polaroid-straight',
         'frame-arch',
         'frame-circle',
+        'frame-window',
         'sticker-br',
+        'sticker-tr',
+        'sticker-tape',
       ]);
     });
 
     it('should group style options into 4 ordered categories via getImageStyleCategories()', () => {
       const categories = getImageStyleCategories();
       expect(categories.map((c) => c.categoryId)).toEqual(['layout', 'bg', 'frame', 'decor']);
-      expect(categories.map((c) => c.options.length)).toEqual([5, 3, 4, 1]);
+      expect(categories.map((c) => c.options.length)).toEqual([5, 5, 5, 3]);
 
       for (const cat of categories) {
         expect(cat.options.length).toBeGreaterThan(0);

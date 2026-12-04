@@ -145,7 +145,17 @@
     "card12Title": "雜誌拱門畫框 (#frame-arch)",
     "card12Body": "大面積紙面留白搭配頂部拱門裁切畫框，自帶生活風格雜誌與書摘質感。",
     "card13Title": "圓形畫框 (#frame-circle)",
-    "card13Body": "居中正圓畫框與置中排版，適合人物介紹、播客嘉賓與金句推薦卡。"
+    "card13Body": "居中正圓畫框與置中排版，適合人物介紹、播客嘉賓與金句推薦卡。",
+    "card14Title": "全圖浮卡 (#bg-card)",
+    "card14Body": "全圖背景之上置中懸浮一塊跟隨主題配色的內容卡片，層次分明且閱讀清晰。",
+    "card15Title": "全圖淺霧 (#bg-light)",
+    "card15Body": "以柔白霧面覆蓋全圖背景並搭配深色印刷排版，保留畫面氛圍的同時確保高對比度。",
+    "card16Title": "視窗畫框 (#frame-window)",
+    "card16Body": "極簡桌面視窗頂欄畫框搭配靠左正文，適合軟體截圖、工具評測與效率分享。",
+    "card17Title": "右上貼紙 (#sticker-tr)",
+    "card17Body": "將透明印章或插畫貼紙錨定在卡片右上角，為標題區域點綴視覺焦點。",
+    "card18Title": "膠帶貼紙 (#sticker-tape)",
+    "card18Body": "自帶白邊與半透明和紙膠帶的微傾照片貼紙，輕鬆營造手帳剪貼與生活記錄感。"
   },
   "draft": {
     "restored": "已復原草稿「{title}」",
@@ -213,7 +223,12 @@
       "bottom-bleed": "底部滿版大圖",
       "bottom-inset": "底部留白圓角",
       "frame-arch": "雜誌拱門",
-      "frame-circle": "圓形畫框"
+      "frame-circle": "圓形畫框",
+      "bg-card": "全圖浮卡",
+      "bg-light": "全圖淺霧",
+      "frame-window": "視窗畫框",
+      "sticker-tr": "右上貼紙",
+      "sticker-tape": "膠帶貼紙"
     },
     "descriptions": {
       "inline": "跟隨正文自然排布，保留原始閱讀流",
@@ -228,7 +243,12 @@
       "bottom-bleed": "上文下圖，底部無邊距滿版大圖",
       "bottom-inset": "上文下圖，底部留白圓角配圖",
       "frame-arch": "頂部置中拱門畫框，雜誌留白美學",
-      "frame-circle": "頂部置中圓形畫框，人物金句感"
+      "frame-circle": "頂部置中圓形畫框，人物金句感",
+      "bg-card": "全圖背景搭配置中自適應懸浮正文卡片",
+      "bg-light": "柔白霧面全圖背景與深色印刷文字",
+      "frame-window": "極簡桌面視窗頂欄畫框，適合截圖與評測",
+      "sticker-tr": "右上角懸浮透明裝飾貼紙",
+      "sticker-tape": "和紙膠帶微傾白邊照片貼紙"
     }
   },
   "workbench": {

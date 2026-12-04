@@ -37,7 +37,7 @@ function escapeAttr(str) {
  *   variants: string[],
  *   defaultVariant: string,
  *   showCaption: boolean,
- *   renderSlot: ((image: { src: string, alt?: string, caption?: string }, helpers: { esc: (s: string) => string, escAttr: (s: string) => string }) => string) | null,
+ *   renderSlot: ((image: { src: string, alt?: string, caption?: string, variant?: string }, helpers: { esc: (s: string) => string, escAttr: (s: string) => string }) => string) | null,
  * }>}
  */
 export const IMAGE_MODES = [
@@ -78,7 +78,7 @@ export const IMAGE_MODES = [
         category: 'bg',
         layer: 'overlay',
         heightRatio: 0,
-        variants: ['dark', 'blur', 'gradient'],
+        variants: ['dark', 'blur', 'gradient', 'card', 'light'],
         defaultVariant: 'dark',
         showCaption: false,
         renderSlot: ({ src, alt, caption }, { escAttr }) =>
@@ -104,22 +104,30 @@ export const IMAGE_MODES = [
         category: 'frame',
         layer: 'slot',
         heightRatio: 0.48,
-        variants: ['arch', 'circle'],
+        variants: ['arch', 'circle', 'window'],
         defaultVariant: 'arch',
         showCaption: false,
-        renderSlot: ({ src, alt, caption }, { escAttr }) =>
-            `<div class="mc__card-img-frame-wrap"><div class="mc__card-img-frame-shape"><img src="${escAttr(src)}" alt="${escAttr(caption || alt)}" /></div></div>`,
+        renderSlot: ({ src, alt, caption, variant }, { escAttr }) => {
+            const windowBar =
+                variant === 'window'
+                    ? '<div class="mc__card-img-window-bar" aria-hidden="true"><span></span><span></span><span></span></div>'
+                    : '';
+            return `<div class="mc__card-img-frame-wrap"><div class="mc__card-img-frame-shape">${windowBar}<img src="${escAttr(src)}" alt="${escAttr(caption || alt)}" /></div></div>`;
+        },
     },
     {
         id: 'sticker',
         category: 'decor',
         layer: 'overlay',
         heightRatio: 0,
-        variants: ['br'],
+        variants: ['br', 'tr', 'tape'],
         defaultVariant: 'br',
         showCaption: false,
-        renderSlot: ({ src, alt, caption }, { escAttr }) =>
-            `<div class="mc__card-img-sticker"><img src="${escAttr(src)}" alt="${escAttr(caption || alt)}" /></div>`,
+        renderSlot: ({ src, alt, caption, variant }, { escAttr }) => {
+            const tapeHtml =
+                variant === 'tape' ? '<span class="mc__card-img-tape" aria-hidden="true"></span>' : '';
+            return `<div class="mc__card-img-sticker">${tapeHtml}<img src="${escAttr(src)}" alt="${escAttr(caption || alt)}" /></div>`;
+        },
     },
 ];
 

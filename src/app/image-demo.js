@@ -176,7 +176,7 @@ export function getDemoImages() {
 }
 
 /**
- * Build the ordered 9-item SSOT demo card specifications covering all 9 image styles.
+ * Build the ordered 18-item SSOT demo card specifications covering all 18 image styles.
  * Each spec provides both the canonical Markdown snippet and a pre-built card page
  * object for live miniature thumbnail rendering.
  * @param {(key: string) => string} t
@@ -213,6 +213,26 @@ export function getDemoCardSpecs(t) {
             title: t('demoCards.card6Title'),
             caption: '',
             body: t('demoCards.card6Body'),
+        },
+        {
+            key: 'bg-card',
+            mode: 'bg',
+            variant: 'card',
+            imageId: 1,
+            headingTag: 'h2',
+            title: t('demoCards.card14Title'),
+            caption: '',
+            body: t('demoCards.card14Body'),
+        },
+        {
+            key: 'bg-light',
+            mode: 'bg',
+            variant: 'light',
+            imageId: 1,
+            headingTag: 'h2',
+            title: t('demoCards.card15Title'),
+            caption: '',
+            body: t('demoCards.card15Body'),
         },
         {
             key: 'top-bleed',
@@ -305,6 +325,16 @@ export function getDemoCardSpecs(t) {
             body: t('demoCards.card13Body'),
         },
         {
+            key: 'frame-window',
+            mode: 'frame',
+            variant: 'window',
+            imageId: 2,
+            headingTag: 'h2',
+            title: t('demoCards.card16Title'),
+            caption: '',
+            body: t('demoCards.card16Body'),
+        },
+        {
             key: 'sticker-br',
             mode: 'sticker',
             variant: 'br',
@@ -313,6 +343,26 @@ export function getDemoCardSpecs(t) {
             title: t('demoCards.card4Title'),
             caption: '',
             body: t('demoCards.card4Body'),
+        },
+        {
+            key: 'sticker-tr',
+            mode: 'sticker',
+            variant: 'tr',
+            imageId: 4,
+            headingTag: 'h2',
+            title: t('demoCards.card17Title'),
+            caption: '',
+            body: t('demoCards.card17Body'),
+        },
+        {
+            key: 'sticker-tape',
+            mode: 'sticker',
+            variant: 'tape',
+            imageId: 3,
+            headingTag: 'h2',
+            title: t('demoCards.card18Title'),
+            caption: '',
+            body: t('demoCards.card18Body'),
         },
     ];
 
@@ -376,7 +426,7 @@ export function getDemoThumbnailMap(t) {
 }
 
 /**
- * Build the 9-card image mode showcase Markdown covering all 9 image styles.
+ * Build the 18-card image mode showcase Markdown covering all 18 image styles.
  * @param {(key: string) => string} t
  * @returns {string}
  */

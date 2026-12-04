@@ -108,6 +108,34 @@ describe('image-modes', () => {
       });
     });
 
+    it('should parse and resolve new social image style variants (#bg-card, #bg-light, #frame-window, #sticker-tr, #sticker-tape)', () => {
+      expect(resolveImageSpec('#bg-card Floating Note', 'inline', '')).toEqual({
+        mode: 'bg',
+        variant: 'card',
+        caption: 'Floating Note',
+      });
+      expect(resolveImageSpec('#bg-light Frosted', 'inline', '')).toEqual({
+        mode: 'bg',
+        variant: 'light',
+        caption: 'Frosted',
+      });
+      expect(resolveImageSpec('#frame-window App Review', 'inline', '')).toEqual({
+        mode: 'frame',
+        variant: 'window',
+        caption: 'App Review',
+      });
+      expect(resolveImageSpec('#sticker-tr Stamp', 'inline', '')).toEqual({
+        mode: 'sticker',
+        variant: 'tr',
+        caption: 'Stamp',
+      });
+      expect(resolveImageSpec('#sticker-tape Memory', 'inline', '')).toEqual({
+        mode: 'sticker',
+        variant: 'tape',
+        caption: 'Memory',
+      });
+    });
+
     it('should ignore non-whitelisted tags and preserve them in caption', () => {
       expect(resolveImageSpec('#travel #photography Sunset', 'top', 'inset')).toEqual({
         mode: 'top',
@@ -488,6 +516,21 @@ describe('image-modes', () => {
       expect(getCardImageClasses({ mode: 'bg', variant: 'gradient' }, true)).toBe(
         'mc__card--cover mc__card--has-image mc__card--img-bg mc__card--img-bg-gradient'
       );
+      expect(getCardImageClasses({ mode: 'bg', variant: 'card' })).toBe(
+        'mc__card--has-image mc__card--img-bg mc__card--img-bg-card'
+      );
+      expect(getCardImageClasses({ mode: 'bg', variant: 'light' })).toBe(
+        'mc__card--has-image mc__card--img-bg mc__card--img-bg-light'
+      );
+      expect(getCardImageClasses({ mode: 'frame', variant: 'window' })).toBe(
+        'mc__card--has-image mc__card--img-frame mc__card--img-frame-window'
+      );
+      expect(getCardImageClasses({ mode: 'sticker', variant: 'tr' })).toBe(
+        'mc__card--has-image mc__card--img-sticker mc__card--img-sticker-tr'
+      );
+      expect(getCardImageClasses({ mode: 'sticker', variant: 'tape' })).toBe(
+        'mc__card--has-image mc__card--img-sticker mc__card--img-sticker-tape'
+      );
     });
   });
 
@@ -521,6 +564,40 @@ describe('image-modes', () => {
       expect(
         renderCardImageSlot({ src: 'img:4', caption: 'Tag', mode: 'sticker' }, escHtml)
       ).toBe('<div class="mc__card-img-sticker"><img src="img:4" alt="Tag" /></div>');
+    });
+
+    it('should render variant-specific markup for frame-window and sticker-tape only', () => {
+      const windowHtml = renderCardImageSlot(
+        { src: 'img:2', caption: 'Screenshot', mode: 'frame', variant: 'window' },
+        escHtml
+      );
+      expect(windowHtml).toBe(
+        '<div class="mc__card-img-frame-wrap"><div class="mc__card-img-frame-shape"><div class="mc__card-img-window-bar" aria-hidden="true"><span></span><span></span><span></span></div><img src="img:2" alt="Screenshot" /></div></div>'
+      );
+
+      const archHtml = renderCardImageSlot(
+        { src: 'img:2', caption: 'Arch', mode: 'frame', variant: 'arch' },
+        escHtml
+      );
+      expect(archHtml).not.toContain('mc__card-img-window-bar');
+      expect(archHtml).toBe(
+        '<div class="mc__card-img-frame-wrap"><div class="mc__card-img-frame-shape"><img src="img:2" alt="Arch" /></div></div>'
+      );
+
+      const tapeHtml = renderCardImageSlot(
+        { src: 'img:3', caption: 'Photo', mode: 'sticker', variant: 'tape' },
+        escHtml
+      );
+      expect(tapeHtml).toBe(
+        '<div class="mc__card-img-sticker"><span class="mc__card-img-tape" aria-hidden="true"></span><img src="img:3" alt="Photo" /></div>'
+      );
+
+      const brHtml = renderCardImageSlot(
+        { src: 'img:4', caption: 'Stamp', mode: 'sticker', variant: 'br' },
+        escHtml
+      );
+      expect(brHtml).not.toContain('mc__card-img-tape');
+      expect(brHtml).toBe('<div class="mc__card-img-sticker"><img src="img:4" alt="Stamp" /></div>');
     });
 
     it('should escape XSS payloads in src, alt, and caption', () => {

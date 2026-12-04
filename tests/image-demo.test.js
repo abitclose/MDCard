@@ -44,6 +44,16 @@ const MOCK_DICT = {
     'demoCards.card12Body': 'Centered editorial arch silhouette.',
     'demoCards.card13Title': 'Circle Frame',
     'demoCards.card13Body': 'Centered circular portrait frame.',
+    'demoCards.card14Title': 'Floating Content Card',
+    'demoCards.card14Body': 'Full-bleed background paired with a centered adaptive floating card.',
+    'demoCards.card15Title': 'Light Frosted Veil',
+    'demoCards.card15Body': 'Soft white veil over full background with dark editorial typography.',
+    'demoCards.card16Title': 'Window Frame',
+    'demoCards.card16Body': 'Minimal desktop window title bar frame for screenshots and reviews.',
+    'demoCards.card17Title': 'Top-Right Sticker',
+    'demoCards.card17Body': 'Transparent seal anchored at the top right corner.',
+    'demoCards.card18Title': 'Washi Tape Photo',
+    'demoCards.card18Body': 'Tilted white-bordered photo sticker pinned with washi tape.',
     'demoCards.confirmLoad': 'Replace current content with image mode demo?',
     'demoCards.loaded': 'Image mode demo loaded.',
 };
@@ -88,7 +98,7 @@ describe('image-demo', () => {
     });
 
     describe('integration with importImages + resolveMarkdown + paginateCards', () => {
-        it('produces 9 cards covering all 9 image modes, variants, captions and resolved data URLs', () => {
+        it('produces 18 cards covering all 18 image modes, variants, captions and resolved data URLs', () => {
             importImages(getDemoImages());
             const rawMd = getDemoMarkdown(mockT);
             expect(rawMd).toContain('![#bg-gradient](img:1)\n\n# Dusk Horizon');
@@ -98,12 +108,14 @@ describe('image-demo', () => {
             const settings = { ...DEFAULTS };
 
             const cards = paginateCards(resolvedMd, 'portrait', settings);
-            expect(cards).toHaveLength(13);
+            expect(cards).toHaveLength(18);
 
             const expected = [
                 { mode: 'bg', variant: 'gradient', cover: false },
                 { mode: 'bg', variant: 'dark', cover: false },
                 { mode: 'bg', variant: 'blur', cover: false },
+                { mode: 'bg', variant: 'card', cover: false },
+                { mode: 'bg', variant: 'light', cover: false },
                 { mode: 'top', variant: 'bleed', cover: false },
                 { mode: 'top', variant: 'inset', cover: false },
                 { mode: 'bottom', variant: 'bleed', cover: false },
@@ -113,7 +125,10 @@ describe('image-demo', () => {
                 { mode: 'polaroid', variant: 'straight', cover: false },
                 { mode: 'frame', variant: 'arch', cover: false },
                 { mode: 'frame', variant: 'circle', cover: false },
+                { mode: 'frame', variant: 'window', cover: false },
                 { mode: 'sticker', variant: 'br', cover: false },
+                { mode: 'sticker', variant: 'tr', cover: false },
+                { mode: 'sticker', variant: 'tape', cover: false },
             ];
 
             cards.forEach((card, idx) => {
@@ -132,15 +147,15 @@ describe('image-demo', () => {
             });
 
             expect(cards[0].html).not.toContain('<blockquote>');
-            expect(cards[8].image.caption).toBe(MOCK_DICT['demoCards.card3Caption']);
-            expect(cards[9].image.caption).toBe(MOCK_DICT['demoCards.card9Caption']);
+            expect(cards[10].image.caption).toBe(MOCK_DICT['demoCards.card3Caption']);
+            expect(cards[11].image.caption).toBe(MOCK_DICT['demoCards.card9Caption']);
 
             expect(generateTitle('![](img:1)\n\n> ## Subtitle Cover\n>\n> Notes')).toBe(
                 'Subtitle Cover'
             );
         });
 
-        it('produces the same 9 cards with production mdRenderer.image wrapper and no phantom <p></p>', () => {
+        it('produces the same 18 cards with production mdRenderer.image wrapper and no phantom <p></p>', () => {
             const prevRenderer = marked.defaults.renderer;
             const prevBreaks = marked.defaults.breaks;
             const prevGfm = marked.defaults.gfm;
@@ -161,12 +176,14 @@ describe('image-demo', () => {
                 const settings = { ...DEFAULTS };
 
                 const cards = paginateCards(resolvedMd, 'portrait', settings);
-                expect(cards).toHaveLength(13);
+                expect(cards).toHaveLength(18);
 
                 const expected = [
                     { mode: 'bg', variant: 'gradient', cover: false },
                     { mode: 'bg', variant: 'dark', cover: false },
                     { mode: 'bg', variant: 'blur', cover: false },
+                    { mode: 'bg', variant: 'card', cover: false },
+                    { mode: 'bg', variant: 'light', cover: false },
                     { mode: 'top', variant: 'bleed', cover: false },
                     { mode: 'top', variant: 'inset', cover: false },
                     { mode: 'bottom', variant: 'bleed', cover: false },
@@ -176,7 +193,10 @@ describe('image-demo', () => {
                     { mode: 'polaroid', variant: 'straight', cover: false },
                     { mode: 'frame', variant: 'arch', cover: false },
                     { mode: 'frame', variant: 'circle', cover: false },
+                    { mode: 'frame', variant: 'window', cover: false },
                     { mode: 'sticker', variant: 'br', cover: false },
+                    { mode: 'sticker', variant: 'tr', cover: false },
+                    { mode: 'sticker', variant: 'tape', cover: false },
                 ];
 
                 cards.forEach((card, idx) => {
@@ -195,8 +215,8 @@ describe('image-demo', () => {
 
                 expect(cards[0].html).not.toContain('<blockquote>');
                 expect(cards[0].html).toContain(MOCK_DICT['demoCards.card1Title']);
-                expect(cards[8].image.caption).toBe(MOCK_DICT['demoCards.card3Caption']);
-                expect(cards[9].image.caption).toBe(MOCK_DICT['demoCards.card9Caption']);
+                expect(cards[10].image.caption).toBe(MOCK_DICT['demoCards.card3Caption']);
+                expect(cards[11].image.caption).toBe(MOCK_DICT['demoCards.card9Caption']);
             } finally {
                 marked.setOptions({
                     renderer: prevRenderer,
@@ -297,9 +317,9 @@ describe('image-demo', () => {
     });
 
     describe('SSOT demo specs and thumbnail map', () => {
-        it('returns 13 specs covering all 13 style option keys', () => {
+        it('returns 18 specs covering all 18 style option keys', () => {
             const specs = getDemoCardSpecs(mockT);
-            expect(specs).toHaveLength(13);
+            expect(specs).toHaveLength(18);
 
             const expectedKeys = getAllImageStyleGroups()
                 .flatMap((group) => group.options)
@@ -319,16 +339,16 @@ describe('image-demo', () => {
             expect(getDemoMarkdown(mockT)).toBe(expectedMd);
         });
 
-        it('builds getDemoThumbnailMap with valid page objects for all 13 styles', () => {
+        it('builds getDemoThumbnailMap with valid page objects for all 18 styles', () => {
             const specs = getDemoCardSpecs(mockT);
             const thumbMap = getDemoThumbnailMap(mockT);
 
-            expect(thumbMap.size).toBe(13);
+            expect(thumbMap.size).toBe(18);
 
             const categoryKeys = getImageStyleCategories().flatMap((c) =>
                 c.options.map((o) => o.key)
             );
-            expect(categoryKeys).toHaveLength(13);
+            expect(categoryKeys).toHaveLength(18);
             for (const key of categoryKeys) {
                 expect(thumbMap.has(key)).toBe(true);
             }

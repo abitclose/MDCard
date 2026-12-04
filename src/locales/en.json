@@ -145,7 +145,17 @@
     "card12Title": "Editorial Arch Frame (#frame-arch)",
     "card12Body": "Centered arch silhouette surrounded by generous paper margin for lifestyle and book note cards.",
     "card13Title": "Circle Portrait Frame (#frame-circle)",
-    "card13Body": "Centered circular frame with balanced typography for profiles, quotes, and spotlight cards."
+    "card13Body": "Centered circular frame with balanced typography for profiles, quotes, and spotlight cards.",
+    "card14Title": "Floating Content Card (#bg-card)",
+    "card14Body": "Full-bleed background paired with a centered theme-adaptive floating card for crisp readability.",
+    "card15Title": "Light Frosted Veil (#bg-light)",
+    "card15Body": "Soft white veil over full background with dark editorial typography for bright, airy contrast.",
+    "card16Title": "Window Frame (#frame-window)",
+    "card16Body": "Minimal desktop window title bar frame with left-aligned body — ideal for screenshots and reviews.",
+    "card17Title": "Top-Right Sticker (#sticker-tr)",
+    "card17Body": "Transparent decorative stamp anchored at the top right corner to accent headings.",
+    "card18Title": "Washi Tape Photo (#sticker-tape)",
+    "card18Body": "Slightly tilted white-bordered photo sticker pinned with translucent washi tape for scrapbook charm."
   },
   "draft": {
     "restored": "Draft \"{title}\" restored",
@@ -213,7 +223,12 @@
       "bottom-bleed": "Bottom Full-Bleed",
       "bottom-inset": "Bottom Inset",
       "frame-arch": "Arch Frame",
-      "frame-circle": "Circle Frame"
+      "frame-circle": "Circle Frame",
+      "bg-card": "Floating Card",
+      "bg-light": "Light Veil",
+      "frame-window": "Window Frame",
+      "sticker-tr": "Top-Right Sticker",
+      "sticker-tape": "Taped Photo"
     },
     "descriptions": {
       "inline": "Flows naturally with body text in reading order",
@@ -228,7 +243,12 @@
       "bottom-bleed": "Text on top with edge-to-edge bottom banner",
       "bottom-inset": "Text on top with rounded bottom image",
       "frame-arch": "Centered editorial arch silhouette frame",
-      "frame-circle": "Centered circular portrait frame"
+      "frame-circle": "Centered circular portrait frame",
+      "bg-card": "Full background with a centered adaptive floating text card",
+      "bg-light": "Soft white frosted background veil with dark editorial text",
+      "frame-window": "Minimal desktop window bar frame for screenshots and reviews",
+      "sticker-tr": "Floating transparent decorative sticker at the top right",
+      "sticker-tape": "Tilted white-bordered photo sticker pinned with washi tape"
     }
   },
   "workbench": {

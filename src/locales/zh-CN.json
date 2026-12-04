@@ -145,7 +145,17 @@
     "card12Title": "杂志拱门画框 (#frame-arch)",
     "card12Body": "大面积纸面留白搭配顶部拱门裁切画框，自带生活方式杂志与书摘质感。",
     "card13Title": "圆形画框 (#frame-circle)",
-    "card13Body": "居中正圆画框与居中排版，适合人物介绍、播客嘉宾与金句推荐卡。"
+    "card13Body": "居中正圆画框与居中排版，适合人物介绍、播客嘉宾与金句推荐卡。",
+    "card14Title": "全图浮卡 (#bg-card)",
+    "card14Body": "全图背景之上居中悬浮一块跟随主题配色的内容卡片，层次分明且阅读清晰。",
+    "card15Title": "全图浅雾 (#bg-light)",
+    "card15Body": "以柔白雾面覆盖全图背景并搭配深色印刷排版，保留画面氛围的同时确保高对比度。",
+    "card16Title": "窗口画框 (#frame-window)",
+    "card16Body": "极简桌面窗口顶栏画框搭配左对齐正文，适合软件截图、工具测评与效率分享。",
+    "card17Title": "右上贴纸 (#sticker-tr)",
+    "card17Body": "将透明印章或插画贴纸锚定在卡片右上角，为标题区域点缀视觉焦点。",
+    "card18Title": "胶带贴纸 (#sticker-tape)",
+    "card18Body": "自带白边与半透明和纸胶带的微倾照片贴纸，轻松营造手账剪贴与生活记录感。"
   },
   "draft": {
     "restored": "已恢复草稿「{title}」",
@@ -213,7 +223,12 @@
       "bottom-bleed": "底部通栏大图",
       "bottom-inset": "底部留白圆角",
       "frame-arch": "杂志拱门",
-      "frame-circle": "圆形画框"
+      "frame-circle": "圆形画框",
+      "bg-card": "全图浮卡",
+      "bg-light": "全图浅雾",
+      "frame-window": "窗口画框",
+      "sticker-tr": "右上贴纸",
+      "sticker-tape": "胶带贴纸"
     },
     "descriptions": {
       "inline": "跟随正文自然排布，保留原始阅读流",
@@ -228,7 +243,12 @@
       "bottom-bleed": "上文下图，底部无边距通栏大图",
       "bottom-inset": "上文下图，底部留白圆角配图",
       "frame-arch": "顶部居中拱门画框，杂志留白美学",
-      "frame-circle": "顶部居中圆形画框，人物金句感"
+      "frame-circle": "顶部居中圆形画框，人物金句感",
+      "bg-card": "全图背景搭配居中自适应悬浮正文卡片",
+      "bg-light": "柔白雾面全图背景与深色印刷文字",
+      "frame-window": "极简桌面窗口顶栏画框，适合截图与测评",
+      "sticker-tr": "右上角悬浮透明装饰贴纸",
+      "sticker-tape": "和纸胶带微倾白边照片贴纸"
     }
   },
   "workbench": {
