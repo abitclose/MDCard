@@ -168,15 +168,20 @@ export function getDemoImages() {
 }
 
 /**
- * Build the 4-card image mode showcase Markdown using the provided translation function.
+ * Build the 9-card image mode showcase Markdown covering all 9 image styles.
  * @param {(key: string) => string} t
  * @returns {string}
  */
 export function getDemoMarkdown(t) {
     const cards = [
         `![#bg-gradient](img:1)\n\n# ${t('demoCards.card1Title')}\n\n${t('demoCards.card1Body')}`,
+        `![#bg-dark](img:1)\n\n## ${t('demoCards.card5Title')}\n\n${t('demoCards.card5Body')}`,
+        `![#bg-blur](img:1)\n\n## ${t('demoCards.card6Title')}\n\n${t('demoCards.card6Body')}`,
         `![#top-bleed](img:2)\n\n## ${t('demoCards.card2Title')}\n\n${t('demoCards.card2Body')}`,
+        `![#top-inset](img:2)\n\n## ${t('demoCards.card7Title')}\n\n${t('demoCards.card7Body')}`,
+        `## ${t('demoCards.card8Title')}\n\n![](img:2)\n\n${t('demoCards.card8Body')}`,
         `![#polaroid-tilt ${t('demoCards.card3Caption')}](img:3)\n\n${t('demoCards.card3Body')}`,
+        `![#polaroid-straight ${t('demoCards.card9Caption')}](img:3)\n\n${t('demoCards.card9Body')}`,
         `![#sticker-br](img:4)\n\n## ${t('demoCards.card4Title')}\n\n${t('demoCards.card4Body')}`,
     ];
     const md = cards.join('\n\n===\n\n');

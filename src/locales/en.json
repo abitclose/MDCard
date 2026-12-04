@@ -108,8 +108,18 @@
     "card2Body": "Full-bleed top banner layout works naturally for digests, reading notes, and visual covers.",
     "card3Caption": "Sunset over the sea",
     "card3Body": "A gently tilted Polaroid frame adds warm analog character to reflections and travel notes.",
-    "card4Title": "Switch Image Modes Inline",
-    "card4Body": "Prefix an image's alt text with a mode tag to style any single card:\n\n- `> ` blockquote-only card auto-styles as cover\n- `#bg-gradient` full background with bottom gradient\n- `#top-bleed` edge-to-edge top banner\n- `#polaroid-tilt` tilted Polaroid frame\n- `#sticker-br` bottom-right floating sticker"
+    "card4Title": "Corner Sticker (#sticker-br)",
+    "card4Body": "A transparent sticker floats in the bottom-right corner without interrupting body text, ideal for seals and badges.",
+    "card5Title": "Dark Scrim (#bg-dark)",
+    "card5Body": "Full-bleed background with an even dark veil delivers high contrast for quotes and bold statements.",
+    "card6Title": "Soft Blur (#bg-blur)",
+    "card6Body": "Gaussian-blurred background keeps the color mood while keeping foreground typography effortlessly legible.",
+    "card7Title": "Inset Top Header (#top-inset)",
+    "card7Body": "Rounded header image with clean inner margins creates an airy, modern editorial feel.",
+    "card8Title": "Inline Flow (inline)",
+    "card8Body": "Without a mode tag, images flow naturally with the text and preserve their original aspect ratio uncropped.",
+    "card9Caption": "Evening tide",
+    "card9Body": "A level Polaroid frame (#polaroid-straight) presents photos and captions cleanly without tilt."
   },
   "draft": {
     "restored": "Draft \"{title}\" restored",

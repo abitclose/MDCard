@@ -108,8 +108,18 @@
     "card2Body": "上圖下文滿版出血模式，適合圖文快報、書摘封面與視覺導讀。",
     "card3Caption": "橘子海與黃昏",
     "card3Body": "微微傾斜的拍立得相框，為隨筆與旅行片段保留一份底片溫度。",
-    "card4Title": "用圖片標籤自由切換版式",
-    "card4Body": "在圖片的 alt 文字前加上模式標籤，即可為單張卡片指定版式：\n\n- `> ` 全篇引用開頭自動產生封面\n- `#bg-gradient` 全螢幕底圖底部漸層\n- `#top-bleed` 上圖下文滿版出血\n- `#polaroid-tilt` 拍立得微傾相框\n- `#sticker-br` 右下角懸浮貼圖"
+    "card4Title": "右下貼紙 (#sticker-br)",
+    "card4Body": "透明底貼紙懸浮在卡片右下角，不打斷正文閱讀流，適合印章、圖示與品牌點綴。",
+    "card5Title": "沉浸暗幕 (#bg-dark)",
+    "card5Body": "全圖背景疊加均勻暗色遮罩，適合高對比度金句、宣言與夜間氛圍卡片。",
+    "card6Title": "柔焦模糊 (#bg-blur)",
+    "card6Body": "將原圖柔焦虛化作為柔和底紋，保留色彩情緒的同時讓正文清晰易讀。",
+    "card7Title": "留白圓角頭圖 (#top-inset)",
+    "card7Body": "頂部頭圖保留四邊呼吸留白與精緻圓角，呈現輕盈乾淨的現代卡片氣質。",
+    "card8Title": "正文自然嵌入 (inline)",
+    "card8Body": "不加模式標籤即跟隨正文自然排布，完整保留原圖比例不裁切，適合圖文教學。",
+    "card9Caption": "海風與餘暉",
+    "card9Body": "端正不傾斜的拍立得相紙框（#polaroid-straight），適合整潔陳列攝影作品與圖註。"
   },
   "draft": {
     "restored": "已復原草稿「{title}」",
