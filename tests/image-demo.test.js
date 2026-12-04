@@ -54,6 +54,16 @@ const MOCK_DICT = {
     'demoCards.card17Body': 'Transparent seal anchored at the top right corner.',
     'demoCards.card18Title': 'Washi Tape Photo',
     'demoCards.card18Body': 'Tilted white-bordered photo sticker pinned with washi tape.',
+    'demoCards.card19Title': 'Split Left',
+    'demoCards.card19Body': 'Full-height left image column paired with editorial text on the right.',
+    'demoCards.card20Title': 'Split Right',
+    'demoCards.card20Body': 'Editorial text on the left paired with a full-height right image column.',
+    'demoCards.card21Title': 'Film Frame',
+    'demoCards.card21Body': 'Retro 35mm black film frame with sprocket perforations.',
+    'demoCards.card22Title': 'Stamp Frame',
+    'demoCards.card22Body': 'Vintage perforated white postage stamp silhouette frame.',
+    'demoCards.card23Title': 'Phone Frame',
+    'demoCards.card23Body': 'Minimal portrait smartphone bezel frame for mobile screenshots.',
     'demoCards.confirmLoad': 'Replace current content with image mode demo?',
     'demoCards.loaded': 'Image mode demo loaded.',
 };
@@ -98,7 +108,7 @@ describe('image-demo', () => {
     });
 
     describe('integration with importImages + resolveMarkdown + paginateCards', () => {
-        it('produces 18 cards covering all 18 image modes, variants, captions and resolved data URLs', () => {
+        it('produces 23 cards covering all 23 image modes, variants, captions and resolved data URLs', () => {
             importImages(getDemoImages());
             const rawMd = getDemoMarkdown(mockT);
             expect(rawMd).toContain('![#bg-gradient](img:1)\n\n# Dusk Horizon');
@@ -108,7 +118,7 @@ describe('image-demo', () => {
             const settings = { ...DEFAULTS };
 
             const cards = paginateCards(resolvedMd, 'portrait', settings);
-            expect(cards).toHaveLength(18);
+            expect(cards).toHaveLength(23);
 
             const expected = [
                 { mode: 'bg', variant: 'gradient', cover: false },
@@ -129,6 +139,11 @@ describe('image-demo', () => {
                 { mode: 'sticker', variant: 'br', cover: false },
                 { mode: 'sticker', variant: 'tr', cover: false },
                 { mode: 'sticker', variant: 'tape', cover: false },
+                { mode: 'split', variant: 'left', cover: false },
+                { mode: 'split', variant: 'right', cover: false },
+                { mode: 'frame', variant: 'film', cover: false },
+                { mode: 'frame', variant: 'stamp', cover: false },
+                { mode: 'frame', variant: 'phone', cover: false },
             ];
 
             cards.forEach((card, idx) => {
@@ -155,7 +170,7 @@ describe('image-demo', () => {
             );
         });
 
-        it('produces the same 18 cards with production mdRenderer.image wrapper and no phantom <p></p>', () => {
+        it('produces the same 23 cards with production mdRenderer.image wrapper and no phantom <p></p>', () => {
             const prevRenderer = marked.defaults.renderer;
             const prevBreaks = marked.defaults.breaks;
             const prevGfm = marked.defaults.gfm;
@@ -176,7 +191,7 @@ describe('image-demo', () => {
                 const settings = { ...DEFAULTS };
 
                 const cards = paginateCards(resolvedMd, 'portrait', settings);
-                expect(cards).toHaveLength(18);
+                expect(cards).toHaveLength(23);
 
                 const expected = [
                     { mode: 'bg', variant: 'gradient', cover: false },
@@ -197,6 +212,11 @@ describe('image-demo', () => {
                     { mode: 'sticker', variant: 'br', cover: false },
                     { mode: 'sticker', variant: 'tr', cover: false },
                     { mode: 'sticker', variant: 'tape', cover: false },
+                    { mode: 'split', variant: 'left', cover: false },
+                    { mode: 'split', variant: 'right', cover: false },
+                    { mode: 'frame', variant: 'film', cover: false },
+                    { mode: 'frame', variant: 'stamp', cover: false },
+                    { mode: 'frame', variant: 'phone', cover: false },
                 ];
 
                 cards.forEach((card, idx) => {
@@ -317,9 +337,9 @@ describe('image-demo', () => {
     });
 
     describe('SSOT demo specs and thumbnail map', () => {
-        it('returns 18 specs covering all 18 style option keys', () => {
+        it('returns 23 specs covering all 23 style option keys', () => {
             const specs = getDemoCardSpecs(mockT);
-            expect(specs).toHaveLength(18);
+            expect(specs).toHaveLength(23);
 
             const expectedKeys = getAllImageStyleGroups()
                 .flatMap((group) => group.options)
@@ -339,16 +359,16 @@ describe('image-demo', () => {
             expect(getDemoMarkdown(mockT)).toBe(expectedMd);
         });
 
-        it('builds getDemoThumbnailMap with valid page objects for all 18 styles', () => {
+        it('builds getDemoThumbnailMap with valid page objects for all 23 styles', () => {
             const specs = getDemoCardSpecs(mockT);
             const thumbMap = getDemoThumbnailMap(mockT);
 
-            expect(thumbMap.size).toBe(18);
+            expect(thumbMap.size).toBe(23);
 
             const categoryKeys = getImageStyleCategories().flatMap((c) =>
                 c.options.map((o) => o.key)
             );
-            expect(categoryKeys).toHaveLength(18);
+            expect(categoryKeys).toHaveLength(23);
             for (const key of categoryKeys) {
                 expect(thumbMap.has(key)).toBe(true);
             }

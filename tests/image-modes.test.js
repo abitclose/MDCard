@@ -7,6 +7,7 @@ import {
   resolveVariant,
   resolveImageSpec,
   getSlotHeight,
+  getSlotWidthRatio,
   splitSectionByCardImage,
   getCardImageClasses,
   renderCardImageSlot,
@@ -15,9 +16,18 @@ import { FORMATS } from '../src/app/config.js';
 
 describe('image-modes', () => {
   describe('IMAGE_MODES registry & getImageMode', () => {
-    it('should define 7 registered modes with inline as default', () => {
+    it('should define 8 registered modes with inline as default', () => {
       expect(DEFAULT_IMAGE_MODE).toBe('inline');
-      expect(IMAGE_MODES.map(m => m.id)).toEqual(['inline', 'top', 'bottom', 'bg', 'polaroid', 'frame', 'sticker']);
+      expect(IMAGE_MODES.map(m => m.id)).toEqual([
+        'inline',
+        'top',
+        'bottom',
+        'split',
+        'bg',
+        'polaroid',
+        'frame',
+        'sticker',
+      ]);
     });
 
     it('should assign a valid IMAGE_CATEGORIES id and renderSlot contract to every mode', () => {
@@ -136,6 +146,39 @@ describe('image-modes', () => {
       });
     });
 
+    it('should parse and resolve split and extended frame variants (#split-left, #split-right, #frame-film, #frame-stamp, #frame-phone)', () => {
+      expect(resolveImageSpec('#split-left Editorial', 'inline', '')).toEqual({
+        mode: 'split',
+        variant: 'left',
+        caption: 'Editorial',
+      });
+      expect(resolveImageSpec('#split-right Feature', 'inline', '')).toEqual({
+        mode: 'split',
+        variant: 'right',
+        caption: 'Feature',
+      });
+      expect(resolveImageSpec('#split Default Left', 'inline', '')).toEqual({
+        mode: 'split',
+        variant: 'left',
+        caption: 'Default Left',
+      });
+      expect(resolveImageSpec('#frame-film 35mm', 'inline', '')).toEqual({
+        mode: 'frame',
+        variant: 'film',
+        caption: '35mm',
+      });
+      expect(resolveImageSpec('#frame-stamp Postcard', 'inline', '')).toEqual({
+        mode: 'frame',
+        variant: 'stamp',
+        caption: 'Postcard',
+      });
+      expect(resolveImageSpec('#frame-phone App Shot', 'inline', '')).toEqual({
+        mode: 'frame',
+        variant: 'phone',
+        caption: 'App Shot',
+      });
+    });
+
     it('should ignore non-whitelisted tags and preserve them in caption', () => {
       expect(resolveImageSpec('#travel #photography Sunset', 'top', 'inset')).toEqual({
         mode: 'top',
@@ -186,9 +229,24 @@ describe('image-modes', () => {
       expect(getSlotHeight('portrait', 'inline')).toBe(0);
       expect(getSlotHeight('portrait', 'bg')).toBe(0);
       expect(getSlotHeight('portrait', 'sticker')).toBe(0);
+      expect(getSlotHeight('portrait', 'split')).toBe(0);
       expect(getSlotHeight('square', 'top')).toBe(0);
       expect(getSlotHeight('wide', 'polaroid')).toBe(0);
       expect(getSlotHeight('unknown-fmt', 'top')).toBe(0);
+    });
+  });
+
+  describe('getSlotWidthRatio', () => {
+    it('should return 0.38 for split mode and 0 for all other modes', () => {
+      expect(getSlotWidthRatio('split')).toBe(0.38);
+      expect(getSlotWidthRatio('top')).toBe(0);
+      expect(getSlotWidthRatio('bottom')).toBe(0);
+      expect(getSlotWidthRatio('inline')).toBe(0);
+      expect(getSlotWidthRatio('bg')).toBe(0);
+      expect(getSlotWidthRatio('polaroid')).toBe(0);
+      expect(getSlotWidthRatio('frame')).toBe(0);
+      expect(getSlotWidthRatio('sticker')).toBe(0);
+      expect(getSlotWidthRatio('unknown')).toBe(0);
     });
   });
 
@@ -531,6 +589,21 @@ describe('image-modes', () => {
       expect(getCardImageClasses({ mode: 'sticker', variant: 'tape' })).toBe(
         'mc__card--has-image mc__card--img-sticker mc__card--img-sticker-tape'
       );
+      expect(getCardImageClasses({ mode: 'split', variant: 'left' })).toBe(
+        'mc__card--has-image mc__card--img-split mc__card--img-split-left'
+      );
+      expect(getCardImageClasses({ mode: 'split', variant: 'right' })).toBe(
+        'mc__card--has-image mc__card--img-split mc__card--img-split-right'
+      );
+      expect(getCardImageClasses({ mode: 'frame', variant: 'film' })).toBe(
+        'mc__card--has-image mc__card--img-frame mc__card--img-frame-film'
+      );
+      expect(getCardImageClasses({ mode: 'frame', variant: 'stamp' })).toBe(
+        'mc__card--has-image mc__card--img-frame mc__card--img-frame-stamp'
+      );
+      expect(getCardImageClasses({ mode: 'frame', variant: 'phone' })).toBe(
+        'mc__card--has-image mc__card--img-frame mc__card--img-frame-phone'
+      );
     });
   });
 
@@ -598,6 +671,38 @@ describe('image-modes', () => {
       );
       expect(brHtml).not.toContain('mc__card-img-tape');
       expect(brHtml).toBe('<div class="mc__card-img-sticker"><img src="img:4" alt="Stamp" /></div>');
+    });
+
+    it('should render expected markup for split-left, frame-film, frame-stamp, and frame-phone', () => {
+      const splitHtml = renderCardImageSlot(
+        { src: 'img:1', caption: 'Split', mode: 'split', variant: 'left' },
+        escHtml
+      );
+      expect(splitHtml).toBe('<div class="mc__card-img-split-slot"><img src="img:1" alt="Split" /></div>');
+
+      const filmHtml = renderCardImageSlot(
+        { src: 'img:3', caption: 'Film', mode: 'frame', variant: 'film' },
+        escHtml
+      );
+      expect(filmHtml).toBe(
+        '<div class="mc__card-img-frame-wrap"><div class="mc__card-img-frame-shape"><div class="mc__card-img-film-track" aria-hidden="true"></div><img src="img:3" alt="Film" /><div class="mc__card-img-film-track" aria-hidden="true"></div></div></div>'
+      );
+
+      const stampHtml = renderCardImageSlot(
+        { src: 'img:2', caption: 'Stamp', mode: 'frame', variant: 'stamp' },
+        escHtml
+      );
+      expect(stampHtml).toBe(
+        '<div class="mc__card-img-frame-wrap"><div class="mc__card-img-frame-shape"><img src="img:2" alt="Stamp" /></div></div>'
+      );
+
+      const phoneHtml = renderCardImageSlot(
+        { src: 'img:1', caption: 'Phone', mode: 'frame', variant: 'phone' },
+        escHtml
+      );
+      expect(phoneHtml).toBe(
+        '<div class="mc__card-img-frame-wrap"><div class="mc__card-img-frame-shape"><div class="mc__card-img-phone-notch" aria-hidden="true"></div><img src="img:1" alt="Phone" /></div></div>'
+      );
     });
 
     it('should escape XSS payloads in src, alt, and caption', () => {

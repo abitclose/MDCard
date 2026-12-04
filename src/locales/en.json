@@ -155,7 +155,17 @@
     "card17Title": "Top-Right Sticker (#sticker-tr)",
     "card17Body": "Transparent decorative stamp anchored at the top right corner to accent headings.",
     "card18Title": "Washi Tape Photo (#sticker-tape)",
-    "card18Body": "Slightly tilted white-bordered photo sticker pinned with translucent washi tape for scrapbook charm."
+    "card18Body": "Slightly tilted white-bordered photo sticker pinned with translucent washi tape for scrapbook charm.",
+    "card19Title": "Split Left (#split-left)",
+    "card19Body": "Full-height left image column paired with editorial body on the right for magazine spreads and profiles.",
+    "card20Title": "Split Right (#split-right)",
+    "card20Body": "Editorial text on the left anchored by a full-height image column on the right for reviews and highlights.",
+    "card21Title": "Film Strip Frame (#frame-film)",
+    "card21Body": "Retro 35mm black film frame with top and bottom sprocket holes for cinematic snapshots and travel stories.",
+    "card22Title": "Postage Stamp Frame (#frame-stamp)",
+    "card22Body": "Vintage perforated white stamp silhouette that turns postcards and city memories into keepsakes.",
+    "card23Title": "Phone Frame (#frame-phone)",
+    "card23Body": "Minimal vertical smartphone bezel frame with left-aligned body — ideal for mobile screenshots and app reviews."
   },
   "draft": {
     "restored": "Draft \"{title}\" restored",
@@ -228,7 +238,12 @@
       "bg-light": "Light Veil",
       "frame-window": "Window Frame",
       "sticker-tr": "Top-Right Sticker",
-      "sticker-tape": "Taped Photo"
+      "sticker-tape": "Taped Photo",
+      "split-left": "Split Left",
+      "split-right": "Split Right",
+      "frame-film": "Film Frame",
+      "frame-stamp": "Stamp Frame",
+      "frame-phone": "Phone Frame"
     },
     "descriptions": {
       "inline": "Flows naturally with body text in reading order",
@@ -248,7 +263,12 @@
       "bg-light": "Soft white frosted background veil with dark editorial text",
       "frame-window": "Minimal desktop window bar frame for screenshots and reviews",
       "sticker-tr": "Floating transparent decorative sticker at the top right",
-      "sticker-tape": "Tilted white-bordered photo sticker pinned with washi tape"
+      "sticker-tape": "Tilted white-bordered photo sticker pinned with washi tape",
+      "split-left": "Full-height left image column paired with editorial text on the right",
+      "split-right": "Editorial text on the left paired with a full-height right image column",
+      "frame-film": "Retro 35mm black film strip frame with sprocket perforations",
+      "frame-stamp": "Vintage perforated white postage stamp silhouette frame",
+      "frame-phone": "Minimal portrait smartphone bezel frame for mobile screenshots"
     }
   },
   "workbench": {

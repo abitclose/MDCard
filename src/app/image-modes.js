@@ -74,6 +74,18 @@ export const IMAGE_MODES = [
             `<div class="mc__card-img-slot"><img src="${escAttr(src)}" alt="${escAttr(caption || alt)}" /></div>`,
     },
     {
+        id: 'split',
+        category: 'layout',
+        layer: 'slot',
+        heightRatio: 0,
+        widthRatio: 0.38,
+        variants: ['left', 'right'],
+        defaultVariant: 'left',
+        showCaption: false,
+        renderSlot: ({ src, alt, caption }, { escAttr }) =>
+            `<div class="mc__card-img-split-slot"><img src="${escAttr(src)}" alt="${escAttr(caption || alt)}" /></div>`,
+    },
+    {
         id: 'bg',
         category: 'bg',
         layer: 'overlay',
@@ -104,15 +116,21 @@ export const IMAGE_MODES = [
         category: 'frame',
         layer: 'slot',
         heightRatio: 0.48,
-        variants: ['arch', 'circle', 'window'],
+        variants: ['arch', 'circle', 'window', 'film', 'stamp', 'phone'],
         defaultVariant: 'arch',
         showCaption: false,
         renderSlot: ({ src, alt, caption, variant }, { escAttr }) => {
-            const windowBar =
-                variant === 'window'
-                    ? '<div class="mc__card-img-window-bar" aria-hidden="true"><span></span><span></span><span></span></div>'
-                    : '';
-            return `<div class="mc__card-img-frame-wrap"><div class="mc__card-img-frame-shape">${windowBar}<img src="${escAttr(src)}" alt="${escAttr(caption || alt)}" /></div></div>`;
+            const imgTag = `<img src="${escAttr(src)}" alt="${escAttr(caption || alt)}" />`;
+            if (variant === 'window') {
+                return `<div class="mc__card-img-frame-wrap"><div class="mc__card-img-frame-shape"><div class="mc__card-img-window-bar" aria-hidden="true"><span></span><span></span><span></span></div>${imgTag}</div></div>`;
+            }
+            if (variant === 'film') {
+                return `<div class="mc__card-img-frame-wrap"><div class="mc__card-img-frame-shape"><div class="mc__card-img-film-track" aria-hidden="true"></div>${imgTag}<div class="mc__card-img-film-track" aria-hidden="true"></div></div></div>`;
+            }
+            if (variant === 'phone') {
+                return `<div class="mc__card-img-frame-wrap"><div class="mc__card-img-frame-shape"><div class="mc__card-img-phone-notch" aria-hidden="true"></div>${imgTag}</div></div>`;
+            }
+            return `<div class="mc__card-img-frame-wrap"><div class="mc__card-img-frame-shape">${imgTag}</div></div>`;
         },
     },
     {
@@ -243,6 +261,18 @@ export function getSlotHeight(fmt, modeId) {
         return Math.round(cfg.ph * mode.heightRatio);
     }
     return 0;
+}
+
+/**
+ * Return the horizontal width ratio reserved by a side-split slot-layer image mode.
+ * @param {string} modeId - Image mode ID
+ * @returns {number}
+ */
+export function getSlotWidthRatio(modeId) {
+    const mode = getImageMode(modeId);
+    return mode.layer === 'slot' && typeof mode.widthRatio === 'number' && mode.widthRatio > 0
+        ? mode.widthRatio
+        : 0;
 }
 
 /**

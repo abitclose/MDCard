@@ -19,19 +19,30 @@ describe('image-syntax-editor', () => {
       expect(getStyleOptionKey('top', '')).toBe('top');
     });
 
-    it('should return 7 groups and 18 style options derived from IMAGE_MODES SSOT', () => {
+    it('should return 8 groups and 23 style options derived from IMAGE_MODES SSOT', () => {
       const groups = getAllImageStyleGroups();
-      expect(groups).toHaveLength(7);
-      expect(groups.map((g) => g.modeId)).toEqual(['inline', 'top', 'bottom', 'bg', 'polaroid', 'frame', 'sticker']);
+      expect(groups).toHaveLength(8);
+      expect(groups.map((g) => g.modeId)).toEqual([
+        'inline',
+        'top',
+        'bottom',
+        'split',
+        'bg',
+        'polaroid',
+        'frame',
+        'sticker',
+      ]);
 
       const allOptions = groups.flatMap((g) => g.options);
-      expect(allOptions).toHaveLength(18);
+      expect(allOptions).toHaveLength(23);
       expect(allOptions.map((o) => o.key)).toEqual([
         'inline',
         'top-bleed',
         'top-inset',
         'bottom-bleed',
         'bottom-inset',
+        'split-left',
+        'split-right',
         'bg-dark',
         'bg-blur',
         'bg-gradient',
@@ -42,6 +53,9 @@ describe('image-syntax-editor', () => {
         'frame-arch',
         'frame-circle',
         'frame-window',
+        'frame-film',
+        'frame-stamp',
+        'frame-phone',
         'sticker-br',
         'sticker-tr',
         'sticker-tape',
@@ -51,7 +65,7 @@ describe('image-syntax-editor', () => {
     it('should group style options into 4 ordered categories via getImageStyleCategories()', () => {
       const categories = getImageStyleCategories();
       expect(categories.map((c) => c.categoryId)).toEqual(['layout', 'bg', 'frame', 'decor']);
-      expect(categories.map((c) => c.options.length)).toEqual([5, 5, 5, 3]);
+      expect(categories.map((c) => c.options.length)).toEqual([7, 5, 8, 3]);
 
       for (const cat of categories) {
         expect(cat.options.length).toBeGreaterThan(0);

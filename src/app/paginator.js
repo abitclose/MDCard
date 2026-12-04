@@ -1,6 +1,6 @@
 import { normalizeFormat } from './config.js';
 import { applyCardVars, availableHeight } from './settings.js';
-import { splitSectionByCardImage, getSlotHeight } from './image-modes.js';
+import { splitSectionByCardImage, getSlotHeight, getSlotWidthRatio } from './image-modes.js';
 import { stripFrontmatter } from './frontmatter.js';
 
 const UNSPLITTABLE_TAGS = new Set(['H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'HR']);
@@ -47,9 +47,17 @@ export function paginateCards(raw, fmt, s, onWarn, tplClass) {
                 continue;
             }
 
+            const widthRatio = chunk.image ? getSlotWidthRatio(chunk.image.mode) : 0;
+            probe.classList.toggle('mc__card--img-split', widthRatio > 0);
+            contentBox.style.width =
+                widthRatio > 0 ? `calc(${Math.round((1 - widthRatio) * 100)}% - 14px)` : '';
+
             const slotOffset = chunk.image ? getSlotHeight(safeFmt, chunk.image.mode) : 0;
             const maxH = availableHeight(safeFmt, s, slotOffset);
             const secPages = paginateSection(contentBox, chunk.html, maxH, onWarn);
+
+            contentBox.style.width = '';
+            probe.classList.remove('mc__card--img-split');
 
             for (let i = 0; i < secPages.length; i++) {
                 cards.push({

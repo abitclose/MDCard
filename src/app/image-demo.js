@@ -176,7 +176,7 @@ export function getDemoImages() {
 }
 
 /**
- * Build the ordered 18-item SSOT demo card specifications covering all 18 image styles.
+ * Build the ordered 23-item SSOT demo card specifications covering all 23 image styles.
  * Each spec provides both the canonical Markdown snippet and a pre-built card page
  * object for live miniature thumbnail rendering.
  * @param {(key: string) => string} t
@@ -364,6 +364,56 @@ export function getDemoCardSpecs(t) {
             caption: '',
             body: t('demoCards.card18Body'),
         },
+        {
+            key: 'split-left',
+            mode: 'split',
+            variant: 'left',
+            imageId: 1,
+            headingTag: 'h2',
+            title: t('demoCards.card19Title'),
+            caption: '',
+            body: t('demoCards.card19Body'),
+        },
+        {
+            key: 'split-right',
+            mode: 'split',
+            variant: 'right',
+            imageId: 3,
+            headingTag: 'h2',
+            title: t('demoCards.card20Title'),
+            caption: '',
+            body: t('demoCards.card20Body'),
+        },
+        {
+            key: 'frame-film',
+            mode: 'frame',
+            variant: 'film',
+            imageId: 3,
+            headingTag: 'h2',
+            title: t('demoCards.card21Title'),
+            caption: '',
+            body: t('demoCards.card21Body'),
+        },
+        {
+            key: 'frame-stamp',
+            mode: 'frame',
+            variant: 'stamp',
+            imageId: 2,
+            headingTag: 'h2',
+            title: t('demoCards.card22Title'),
+            caption: '',
+            body: t('demoCards.card22Body'),
+        },
+        {
+            key: 'frame-phone',
+            mode: 'frame',
+            variant: 'phone',
+            imageId: 1,
+            headingTag: 'h2',
+            title: t('demoCards.card23Title'),
+            caption: '',
+            body: t('demoCards.card23Body'),
+        },
     ];
 
     return rawSpecs.map((item) => {
@@ -426,7 +476,7 @@ export function getDemoThumbnailMap(t) {
 }
 
 /**
- * Build the 18-card image mode showcase Markdown covering all 18 image styles.
+ * Build the 23-card image mode showcase Markdown covering all 23 image styles.
  * @param {(key: string) => string} t
  * @returns {string}
  */

@@ -155,7 +155,17 @@
     "card17Title": "右上貼紙 (#sticker-tr)",
     "card17Body": "將透明印章或插畫貼紙錨定在卡片右上角，為標題區域點綴視覺焦點。",
     "card18Title": "膠帶貼紙 (#sticker-tape)",
-    "card18Body": "自帶白邊與半透明和紙膠帶的微傾照片貼紙，輕鬆營造手帳剪貼與生活記錄感。"
+    "card18Body": "自帶白邊與半透明和紙膠帶的微傾照片貼紙，輕鬆營造手帳剪貼與生活記錄感。",
+    "card19Title": "左圖右文 (#split-left)",
+    "card19Body": "左側滿高分欄圖片搭配右側雜誌正文，呈現經典雙欄雜誌跨頁與人物專訪版式。",
+    "card20Title": "左文右圖 (#split-right)",
+    "card20Body": "左側正文先導閱讀，右側滿高分欄視覺收束，適合書評導讀與產品亮點拆解。",
+    "card21Title": "底片畫框 (#frame-film)",
+    "card21Body": "35mm 復古黑色底片暗框與上下齒孔，為街頭攝影與旅行隨拍注入電影膠捲氛圍。",
+    "card22Title": "郵票畫框 (#frame-stamp)",
+    "card22Body": "復古白色鋸齒郵票輪廓畫框，讓風景明信片、城市記憶與旅行打卡更有儀式感。",
+    "card23Title": "手機畫框 (#frame-phone)",
+    "card23Body": "直式極簡手機機身畫框搭配靠左正文，適合行動端 App 截圖與互動評測分享。"
   },
   "draft": {
     "restored": "已復原草稿「{title}」",
@@ -228,7 +238,12 @@
       "bg-light": "全圖淺霧",
       "frame-window": "視窗畫框",
       "sticker-tr": "右上貼紙",
-      "sticker-tape": "膠帶貼紙"
+      "sticker-tape": "膠帶貼紙",
+      "split-left": "左圖右文",
+      "split-right": "左文右圖",
+      "frame-film": "底片畫框",
+      "frame-stamp": "郵票畫框",
+      "frame-phone": "手機畫框"
     },
     "descriptions": {
       "inline": "跟隨正文自然排布，保留原始閱讀流",
@@ -248,7 +263,12 @@
       "bg-light": "柔白霧面全圖背景與深色印刷文字",
       "frame-window": "極簡桌面視窗頂欄畫框，適合截圖與評測",
       "sticker-tr": "右上角懸浮透明裝飾貼紙",
-      "sticker-tape": "和紙膠帶微傾白邊照片貼紙"
+      "sticker-tape": "和紙膠帶微傾白邊照片貼紙",
+      "split-left": "左側滿高分欄圖片搭配右側雜誌正文",
+      "split-right": "左側正文搭配右側滿高分欄圖片",
+      "frame-film": "35mm 復古黑色底片暗框與上下齒孔",
+      "frame-stamp": "復古白色鋸齒郵票輪廓畫框",
+      "frame-phone": "直式極簡手機機身畫框，適合行動端截圖"
     }
   },
   "workbench": {
