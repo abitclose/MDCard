@@ -194,14 +194,11 @@
     "all": "すべて",
     "cancel": "キャンセル",
     "apply": "スタイルを適用",
-    "groups": {
-      "inline": "インライン",
-      "top": "上部バナー",
+    "categories": {
+      "layout": "レイアウト",
       "bg": "全面背景",
-      "polaroid": "ポラロイド",
-      "sticker": "ステッカー",
-      "bottom": "下部バナー",
-      "frame": "フレーム"
+      "frame": "フレーム",
+      "decor": "ステッカー"
     },
     "options": {
       "inline": "標準インライン",

@@ -6,11 +6,11 @@ import { resolveMarkdown } from '../image-upload.js';
 import { store, readDomSettings } from '../store.js';
 import { t } from '../i18n.js';
 import {
-    getAllImageStyleGroups,
+    getImageStyleCategories,
     getStyleOptionKey,
     replaceImageStyleInMarkdown,
 } from '../image-syntax-editor.js';
-import { getDemoThumbnailMap } from '../image-demo.js';
+import { getDemoImages, getDemoThumbnailMap } from '../image-demo.js';
 import { escHtml, findPageByImageIndex, renderCardMarkup } from './card-render.js';
 
 const CLOSE_SVG =
@@ -37,12 +37,12 @@ let state = {
 };
 
 function renderTabsHtml(activeTab) {
-    const groups = getAllImageStyleGroups();
+    const categories = getImageStyleCategories();
     const tabs = [
         { id: 'all', label: t('imageStylePicker.all') },
-        ...groups.map((g) => ({
-            id: g.modeId,
-            label: t(`imageStylePicker.groups.${g.modeId}`),
+        ...categories.map((c) => ({
+            id: c.categoryId,
+            label: t(`imageStylePicker.categories.${c.categoryId}`),
         })),
     ];
 
@@ -65,24 +65,44 @@ function renderOptionsHtml(activeKey) {
     const thumbW = Math.round(pw * thumbScale);
     const thumbH = Math.round(ph * thumbScale);
     const thumbMap = getDemoThumbnailMap(t);
+    const fallbackSrc = getDemoImages()[0]?.[1] || '';
 
-    const allOptions = getAllImageStyleGroups().flatMap((g) => g.options);
+    const allOptions = getImageStyleCategories().flatMap((c) => c.options);
     return allOptions
         .map((opt) => {
             const isActive = opt.key === activeKey;
             const activeCls = isActive ? ' mc__img-dialog-opt--active' : '';
-            const name = escHtml(t(`imageStylePicker.options.${opt.key}`));
+            const rawName = t(`imageStylePicker.options.${opt.key}`);
+            const name = escHtml(rawName);
             const desc = escHtml(t(`imageStylePicker.descriptions.${opt.key}`));
-            const thumbPage = thumbMap.get(opt.key);
-            const thumbCardHtml = thumbPage
-                ? renderCardMarkup(thumbPage, {
-                      fmt,
-                      familyClass,
-                      layoutClass,
-                      watermark: '',
-                  })
-                : '';
-            return `<button type="button" class="mc__img-dialog-opt${activeCls}" style="width:${thumbW}px;height:${thumbH}px" data-scale="${thumbScale}" data-mode="${escHtml(opt.mode)}" data-variant="${escHtml(opt.variant)}" data-key="${escHtml(opt.key)}" title="${name} - ${desc}" aria-pressed="${isActive ? 'true' : 'false'}">${thumbCardHtml}<span class="mc__img-dialog-opt-label">${name}</span><span class="mc__img-dialog-opt-check" aria-hidden="true">${CHECK_SVG}</span></button>`;
+            let thumbPage = thumbMap.get(opt.key);
+            if (!thumbPage) {
+                thumbPage =
+                    opt.mode === 'inline'
+                        ? {
+                              html: `<h2>${name}</h2><div class="md-img-wrap"><img src="${fallbackSrc}" alt="" /></div>`,
+                              image: null,
+                              cover: false,
+                          }
+                        : {
+                              html: `<h2>${name}</h2>`,
+                              image: {
+                                  src: fallbackSrc,
+                                  alt: '',
+                                  caption: '',
+                                  mode: opt.mode,
+                                  variant: opt.variant,
+                              },
+                              cover: false,
+                          };
+            }
+            const thumbCardHtml = renderCardMarkup(thumbPage, {
+                fmt,
+                familyClass,
+                layoutClass,
+                watermark: '',
+            });
+            return `<button type="button" class="mc__img-dialog-opt${activeCls}" style="width:${thumbW}px;height:${thumbH}px" data-scale="${thumbScale}" data-category="${escHtml(opt.categoryId)}" data-mode="${escHtml(opt.mode)}" data-variant="${escHtml(opt.variant)}" data-key="${escHtml(opt.key)}" title="${name} - ${desc}" aria-pressed="${isActive ? 'true' : 'false'}">${thumbCardHtml}<span class="mc__img-dialog-opt-label">${name}</span><span class="mc__img-dialog-opt-check" aria-hidden="true">${CHECK_SVG}</span></button>`;
         })
         .join('');
 }
@@ -262,7 +282,7 @@ function handleOverlayClick(e) {
             btn.setAttribute('aria-selected', active ? 'true' : 'false');
         });
         overlayEl.querySelectorAll('.mc__img-dialog-opt').forEach((optEl) => {
-            optEl.hidden = tabId !== 'all' && optEl.dataset.mode !== tabId;
+            optEl.hidden = tabId !== 'all' && optEl.dataset.category !== tabId;
         });
         const listEl = overlayEl.querySelector('.mc__img-dialog-options');
         if (listEl) listEl.scrollTop = 0;

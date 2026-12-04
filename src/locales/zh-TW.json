@@ -194,14 +194,11 @@
     "all": "全部",
     "cancel": "取消",
     "apply": "套用樣式",
-    "groups": {
-      "inline": "行內插圖",
-      "top": "上圖下文",
-      "bg": "全螢幕底圖",
-      "polaroid": "拍立得",
-      "sticker": "懸浮貼圖",
-      "bottom": "上文下圖",
-      "frame": "精緻畫框"
+    "categories": {
+      "layout": "圖文排版",
+      "bg": "全圖背景",
+      "frame": "創意畫框",
+      "decor": "裝飾貼紙"
     },
     "options": {
       "inline": "預設行內",

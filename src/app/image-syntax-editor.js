@@ -1,4 +1,10 @@
-import { IMAGE_MODES, getImageMode, resolveVariant, resolveImageSpec } from './image-modes.js';
+import {
+  IMAGE_CATEGORIES,
+  IMAGE_MODES,
+  getImageMode,
+  resolveVariant,
+  resolveImageSpec,
+} from './image-modes.js';
 
 const MODE_MAP = new Map(IMAGE_MODES.map((m) => [m.id, m]));
 
@@ -41,6 +47,33 @@ export function getAllImageStyleGroups() {
       })),
     };
   });
+}
+
+/**
+ * Return image style options grouped by UI category (ordered by IMAGE_CATEGORIES.order),
+ * reusing getAllImageStyleGroups() and omitting empty categories.
+ * @returns {Array<{ categoryId: string, options: Array<{ mode: string, variant: string, key: string, categoryId: string }> }>}
+ */
+export function getImageStyleCategories() {
+  const sortedCategories = [...IMAGE_CATEGORIES].sort((a, b) => a.order - b.order);
+  const buckets = new Map(sortedCategories.map((cat) => [cat.id, []]));
+
+  for (const group of getAllImageStyleGroups()) {
+    const modeObj = MODE_MAP.get(group.modeId);
+    const catId = buckets.has(modeObj?.category) ? modeObj.category : 'layout';
+    const bucket = buckets.get(catId);
+    if (!bucket) continue;
+    for (const opt of group.options) {
+      bucket.push({ ...opt, categoryId: catId });
+    }
+  }
+
+  return sortedCategories
+    .map((cat) => ({
+      categoryId: cat.id,
+      options: buckets.get(cat.id) || [],
+    }))
+    .filter((entry) => entry.options.length > 0);
 }
 
 /**

@@ -10,7 +10,11 @@ import {
     isKnownDemoMarkdown,
     loadImageModeDemo,
 } from '../src/app/image-demo.js';
-import { getAllImageStyleGroups, getStyleOptionKey } from '../src/app/image-syntax-editor.js';
+import {
+    getAllImageStyleGroups,
+    getImageStyleCategories,
+    getStyleOptionKey,
+} from '../src/app/image-syntax-editor.js';
 import { generateTitle } from '../src/app/draft.js';
 
 const MOCK_DICT = {
@@ -320,6 +324,14 @@ describe('image-demo', () => {
             const thumbMap = getDemoThumbnailMap(mockT);
 
             expect(thumbMap.size).toBe(13);
+
+            const categoryKeys = getImageStyleCategories().flatMap((c) =>
+                c.options.map((o) => o.key)
+            );
+            expect(categoryKeys).toHaveLength(13);
+            for (const key of categoryKeys) {
+                expect(thumbMap.has(key)).toBe(true);
+            }
 
             specs.forEach((spec) => {
                 const page = thumbMap.get(spec.key);

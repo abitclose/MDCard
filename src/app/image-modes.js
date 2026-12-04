@@ -3,65 +3,123 @@ import { FORMATS } from './config.js';
 export const DEFAULT_IMAGE_MODE = 'inline';
 
 /**
+ * Registry of image style UI categories (SSOT).
+ * @type {Array<{ id: string, order: number }>}
+ */
+export const IMAGE_CATEGORIES = [
+    { id: 'layout', order: 10 },
+    { id: 'bg', order: 20 },
+    { id: 'frame', order: 30 },
+    { id: 'decor', order: 40 },
+];
+
+/**
+ * Escape a string for safe inclusion inside HTML attribute values.
+ * @param {string} str
+ * @returns {string}
+ */
+function escapeAttr(str) {
+    return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+}
+
+/**
  * Registry of supported card image modes (SSOT).
- * @type {Array<{ id: string, layer: 'inline'|'slot'|'overlay', heightRatio: number, variants: string[], defaultVariant: string, showCaption: boolean }>}
+ * @type {Array<{
+ *   id: string,
+ *   category: string,
+ *   layer: 'inline'|'slot'|'overlay',
+ *   heightRatio: number,
+ *   variants: string[],
+ *   defaultVariant: string,
+ *   showCaption: boolean,
+ *   renderSlot: ((image: { src: string, alt?: string, caption?: string }, helpers: { esc: (s: string) => string, escAttr: (s: string) => string }) => string) | null,
+ * }>}
  */
 export const IMAGE_MODES = [
     {
         id: 'inline',
+        category: 'layout',
         layer: 'inline',
         heightRatio: 0,
         variants: [],
         defaultVariant: '',
         showCaption: false,
+        renderSlot: null,
     },
     {
         id: 'top',
+        category: 'layout',
         layer: 'slot',
         heightRatio: 0.44,
         variants: ['bleed', 'inset'],
         defaultVariant: 'bleed',
         showCaption: false,
+        renderSlot: ({ src, alt, caption }, { escAttr }) =>
+            `<div class="mc__card-img-slot"><img src="${escAttr(src)}" alt="${escAttr(caption || alt)}" /></div>`,
     },
     {
         id: 'bottom',
+        category: 'layout',
         layer: 'slot',
         heightRatio: 0.44,
         variants: ['bleed', 'inset'],
         defaultVariant: 'bleed',
         showCaption: false,
+        renderSlot: ({ src, alt, caption }, { escAttr }) =>
+            `<div class="mc__card-img-slot"><img src="${escAttr(src)}" alt="${escAttr(caption || alt)}" /></div>`,
     },
     {
         id: 'bg',
+        category: 'bg',
         layer: 'overlay',
         heightRatio: 0,
         variants: ['dark', 'blur', 'gradient'],
         defaultVariant: 'dark',
         showCaption: false,
+        renderSlot: ({ src, alt, caption }, { escAttr }) =>
+            `<div class="mc__card-img-bg"><img src="${escAttr(src)}" alt="${escAttr(caption || alt)}" /><div class="mc__card-img-scrim"></div></div>`,
     },
     {
         id: 'polaroid',
+        category: 'frame',
         layer: 'slot',
         heightRatio: 0.48,
         variants: ['tilt', 'straight'],
         defaultVariant: 'tilt',
         showCaption: true,
+        renderSlot: ({ src, alt, caption }, { esc, escAttr }) => {
+            const captionHtml = caption
+                ? `<div class="mc__card-img-caption">${esc(caption)}</div>`
+                : '';
+            return `<div class="mc__card-img-polaroid"><div class="mc__card-img-frame"><img src="${escAttr(src)}" alt="${escAttr(caption || alt)}" /></div>${captionHtml}</div>`;
+        },
     },
     {
         id: 'frame',
+        category: 'frame',
         layer: 'slot',
         heightRatio: 0.48,
         variants: ['arch', 'circle'],
         defaultVariant: 'arch',
         showCaption: false,
+        renderSlot: ({ src, alt, caption }, { escAttr }) =>
+            `<div class="mc__card-img-frame-wrap"><div class="mc__card-img-frame-shape"><img src="${escAttr(src)}" alt="${escAttr(caption || alt)}" /></div></div>`,
     },
     {
         id: 'sticker',
+        category: 'decor',
         layer: 'overlay',
         heightRatio: 0,
         variants: ['br'],
         defaultVariant: 'br',
         showCaption: false,
+        renderSlot: ({ src, alt, caption }, { escAttr }) =>
+            `<div class="mc__card-img-sticker"><img src="${escAttr(src)}" alt="${escAttr(caption || alt)}" /></div>`,
     },
 ];
 
@@ -485,20 +543,6 @@ export function getCardImageClasses(image, isCover = false) {
 }
 
 /**
- * Escape a string for safe inclusion inside HTML attribute values.
- * @param {string} str
- * @returns {string}
- */
-function escapeAttr(str) {
-    return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
-}
-
-/**
  * Render the image slot HTML for a card based on its mode.
  * @param {{ src: string, alt?: string, caption?: string, mode: string, variant?: string } | null | undefined} image
  * @param {(str: string) => string} [escHtml]
@@ -506,28 +550,8 @@ function escapeAttr(str) {
  */
 export function renderCardImageSlot(image, escHtml) {
     if (!image || image.mode === 'inline') return '';
-
+    const modeObj = getImageMode(image.mode);
+    if (modeObj.id === 'inline' || typeof modeObj.renderSlot !== 'function') return '';
     const esc = typeof escHtml === 'function' ? escHtml : escapeAttr;
-    const safeSrc = escapeAttr(image.src || '');
-    const safeAlt = escapeAttr(image.caption || image.alt || '');
-
-    switch (image.mode) {
-        case 'bg':
-            return `<div class="mc__card-img-bg"><img src="${safeSrc}" alt="${safeAlt}" /><div class="mc__card-img-scrim"></div></div>`;
-        case 'top':
-        case 'bottom':
-            return `<div class="mc__card-img-slot"><img src="${safeSrc}" alt="${safeAlt}" /></div>`;
-        case 'frame':
-            return `<div class="mc__card-img-frame-wrap"><div class="mc__card-img-frame-shape"><img src="${safeSrc}" alt="${safeAlt}" /></div></div>`;
-        case 'polaroid': {
-            const captionHtml = image.caption
-                ? `<div class="mc__card-img-caption">${esc(image.caption)}</div>`
-                : '';
-            return `<div class="mc__card-img-polaroid"><div class="mc__card-img-frame"><img src="${safeSrc}" alt="${safeAlt}" /></div>${captionHtml}</div>`;
-        }
-        case 'sticker':
-            return `<div class="mc__card-img-sticker"><img src="${safeSrc}" alt="${safeAlt}" /></div>`;
-        default:
-            return '';
-    }
+    return modeObj.renderSlot(image, { esc, escAttr: escapeAttr });
 }

@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import {
   getStyleOptionKey,
   getAllImageStyleGroups,
+  getImageStyleCategories,
   scanMarkdownImages,
   findImageAtCursor,
   replaceImageStyleInMarkdown,
@@ -40,6 +41,19 @@ describe('image-syntax-editor', () => {
         'frame-circle',
         'sticker-br',
       ]);
+    });
+
+    it('should group style options into 4 ordered categories via getImageStyleCategories()', () => {
+      const categories = getImageStyleCategories();
+      expect(categories.map((c) => c.categoryId)).toEqual(['layout', 'bg', 'frame', 'decor']);
+      expect(categories.map((c) => c.options.length)).toEqual([5, 3, 4, 1]);
+
+      for (const cat of categories) {
+        expect(cat.options.length).toBeGreaterThan(0);
+        for (const opt of cat.options) {
+          expect(opt.categoryId).toBe(cat.categoryId);
+        }
+      }
     });
   });
 

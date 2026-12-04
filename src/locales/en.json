@@ -194,14 +194,11 @@
     "all": "All",
     "cancel": "Cancel",
     "apply": "Apply Style",
-    "groups": {
-      "inline": "Inline",
-      "top": "Top Banner",
+    "categories": {
+      "layout": "Editorial Layout",
       "bg": "Full Background",
-      "polaroid": "Polaroid",
-      "sticker": "Floating Sticker",
-      "bottom": "Bottom Banner",
-      "frame": "Editorial Frame"
+      "frame": "Creative Frame",
+      "decor": "Stickers"
     },
     "options": {
       "inline": "Default Inline",

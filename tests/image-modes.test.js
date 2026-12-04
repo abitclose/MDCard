@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   DEFAULT_IMAGE_MODE,
+  IMAGE_CATEGORIES,
   IMAGE_MODES,
   getImageMode,
   resolveVariant,
@@ -17,6 +18,20 @@ describe('image-modes', () => {
     it('should define 7 registered modes with inline as default', () => {
       expect(DEFAULT_IMAGE_MODE).toBe('inline');
       expect(IMAGE_MODES.map(m => m.id)).toEqual(['inline', 'top', 'bottom', 'bg', 'polaroid', 'frame', 'sticker']);
+    });
+
+    it('should assign a valid IMAGE_CATEGORIES id and renderSlot contract to every mode', () => {
+      const validCategories = new Set(IMAGE_CATEGORIES.map(c => c.id));
+      expect(IMAGE_CATEGORIES.map(c => c.id)).toEqual(['layout', 'bg', 'frame', 'decor']);
+
+      for (const mode of IMAGE_MODES) {
+        expect(validCategories.has(mode.category)).toBe(true);
+        if (mode.id === 'inline') {
+          expect(mode.renderSlot).toBeNull();
+        } else {
+          expect(typeof mode.renderSlot).toBe('function');
+        }
+      }
     });
 
     it('should return mode definition for registered IDs', () => {
