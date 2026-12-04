@@ -1,11 +1,15 @@
 import PALETTES from '../palettes.js';
 import LAYOUTS from '../templates.js';
-import { DEFAULTS } from '../config.js';
 import { dom } from '../dom.js';
 import { store, writeDomSettings } from '../store.js';
 import { t } from '../i18n.js';
 import { refresh } from './preview.js';
 import { syncPreviewBar } from './preview-bar.js';
+import {
+    applyPaletteToStore,
+    applyLayoutToStore,
+    syncFrontmatterFromUi,
+} from './frontmatter-sync.js';
 
 export function renderPalettes() {
     const dark = PALETTES.slice(0, 5);
@@ -48,34 +52,23 @@ export function renderLayouts() {
 }
 
 export function applyPalette(idx) {
-    const p = PALETTES[idx];
-    store.opts.bg = p.bg;
-    store.opts.headC = p.head;
-    store.opts.bodyC = p.body;
+    applyPaletteToStore(idx);
 }
 
 export function pickPalette(idx) {
-    applyPalette(idx);
-    store.paletteIdx = idx;
+    applyPaletteToStore(idx);
     writeDomSettings();
     renderPalettes();
+    syncFrontmatterFromUi();
     refresh();
     syncPreviewBar();
 }
 
 export function pickLayout(id) {
-    store.layoutId = id;
-    const layout = LAYOUTS.find(l => l.id === id);
-    // Reset only layout-specific fields — preserve user color customizations
-    const layoutFields = ['pad', 'my', 'bw', 'br', 'h1', 'h2', 'h3', 'bodyFs', 'lh'];
-    for (const key of layoutFields) {
-        store.opts[key] = DEFAULTS[key];
-    }
-    if (layout && layout.defaults) {
-        Object.assign(store.opts, layout.defaults);
-    }
+    applyLayoutToStore(id);
     writeDomSettings();
     renderLayouts();
+    syncFrontmatterFromUi();
     refresh();
     syncPreviewBar();
 }

@@ -12,6 +12,7 @@ import { store, readDomSettings, writeDomSettings, syncFormatDom } from '../stor
 import { renderPalettes, renderLayouts, openDrawer, closeDrawer } from './drawer.js';
 import { refresh } from './preview.js';
 import { syncPreviewBar } from './preview-bar.js';
+import { syncFrontmatterFromUi, registerFrontmatterAutoSave } from './frontmatter-sync.js';
 import { persist, persistFormat } from '../storage.js';
 import { saveDraft, getCurrentId, setCurrentId, clearCurrentId, getAutoSave } from '../draft.js';
 import { openDraftsPanel, refreshDraftSidebar, toggleDraftSidebar } from './drafts-panel.js';
@@ -113,6 +114,7 @@ export function resetAll() {
     writeDomSettings();
     renderPalettes();
     renderLayouts();
+    syncFrontmatterFromUi();
     refresh();
     syncPreviewBar();
     showToast(t('toast.resetDone'));
@@ -154,6 +156,7 @@ export function bindEvents() {
         if (getAutoSave()) performAutoSave();
     }, 2000);
     triggerAutoSave = debouncedAutoSave;
+    registerFrontmatterAutoSave(debouncedAutoSave);
 
     dom.markdown.addEventListener('input', () => {
         debouncedRefresh();
@@ -183,6 +186,7 @@ export function bindEvents() {
         store.format = dom.format.value;
         syncFormatDom();
         persistFormat(store.format);
+        syncFrontmatterFromUi();
         refresh();
         syncPreviewBar();
         if (getAutoSave()) performAutoSave();

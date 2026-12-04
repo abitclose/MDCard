@@ -1,8 +1,11 @@
 import { listDrafts, loadDraft, saveDraft, deleteDraft, setCurrentId, clearCurrentId, getCurrentId, getAutoSave, setAutoSave } from '../draft.js';
 import { importImages, exportImages } from '../image-upload.js';
 import { dom } from '../dom.js';
+import { store } from '../store.js';
 import { showToast } from '../toast.js';
 import { refresh } from './preview.js';
+import { syncPreviewBar } from './preview-bar.js';
+import { syncUiFromFrontmatter } from './frontmatter-sync.js';
 import { t } from '../i18n.js';
 
 const SIDEBAR_COLLAPSED_KEY = 'mdcard-sidebar-collapsed';
@@ -103,6 +106,20 @@ async function handleLoad(draftId) {
     importImages(draft.images);
     dom.markdown.value = draft.md;
     setCurrentId(draftId);
+    const fmSync = syncUiFromFrontmatter({ resetIfMissing: true });
+    if (fmSync.changed) {
+        syncPreviewBar();
+        if (dom.paletteGrid) {
+            dom.paletteGrid.querySelectorAll('.mc__theme-item').forEach((el) => {
+                el.classList.toggle('mc__theme-item--active', Number(el.dataset.idx) === store.paletteIdx);
+            });
+        }
+        if (dom.templateGrid) {
+            dom.templateGrid.querySelectorAll('.mc__template-item').forEach((el) => {
+                el.classList.toggle('mc__template-item--active', el.dataset.id === store.layoutId);
+            });
+        }
+    }
     refresh();
     closeDraftsPanel();
     await refreshDraftSidebar();

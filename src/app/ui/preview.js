@@ -6,7 +6,8 @@ import { dom } from '../dom.js';
 import { store, readDomSettings } from '../store.js';
 import { showToast } from '../toast.js';
 import { t } from '../i18n.js';
-import { updatePreviewCardCount } from './preview-bar.js';
+import { updatePreviewCardCount, syncPreviewBar } from './preview-bar.js';
+import { syncUiFromFrontmatter } from './frontmatter-sync.js';
 import {
     scanMarkdownImages,
     getStyleOptionKey,
@@ -132,6 +133,20 @@ export function refresh() {
     ensurePreviewActionsBound();
     ensureCursorSyncBound();
     initPreviewGridObserver();
+    const fmSync = syncUiFromFrontmatter({ resetIfMissing: false });
+    if (fmSync.changed) {
+        syncPreviewBar();
+        if (dom.paletteGrid) {
+            dom.paletteGrid.querySelectorAll('.mc__theme-item').forEach((el) => {
+                el.classList.toggle('mc__theme-item--active', Number(el.dataset.idx) === store.paletteIdx);
+            });
+        }
+        if (dom.templateGrid) {
+            dom.templateGrid.querySelectorAll('.mc__template-item').forEach((el) => {
+                el.classList.toggle('mc__template-item--active', el.dataset.id === store.layoutId);
+            });
+        }
+    }
     readDomSettings();
     const md = resolveMarkdown(dom.markdown.value);
     const fmt = dom.format.value;
