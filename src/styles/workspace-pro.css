@@ -869,8 +869,8 @@
 }
 
 .mc__img-dialog {
-    width: min(1080px, calc(100vw - 48px));
-    height: min(680px, calc(100vh - 48px));
+    width: min(860px, calc(100vw - 48px));
+    height: min(660px, calc(100vh - 48px));
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -979,19 +979,19 @@
 }
 
 .mc__img-dialog-group-list {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
 .mc__img-dialog-opt {
     position: relative;
     display: flex;
     flex-direction: column;
-    align-items: stretch;
-    gap: 6px;
-    width: 100%;
-    padding: 8px;
+    align-items: center;
+    gap: 5px;
+    width: fit-content;
+    padding: 6px;
     border: 1px solid var(--mc-glass-border);
     border-radius: var(--mc-radius-sm);
     background: var(--mc-editor-bg);
@@ -1019,20 +1019,15 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 100%;
-    height: 140px;
-    border-radius: calc(var(--mc-radius-sm) - 2px);
-    background: var(--mc-canvas-bg);
     pointer-events: none;
     user-select: none;
-    overflow: hidden;
 }
 
 .mc__img-dialog-thumb-box {
     position: relative;
     overflow: hidden;
     border-radius: 4px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
     pointer-events: none;
     user-select: none;
     flex-shrink: 0;
@@ -1042,7 +1037,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 6px;
+    gap: 4px;
+    width: 100%;
     padding: 0 2px;
     min-width: 0;
 }
