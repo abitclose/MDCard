@@ -39,6 +39,7 @@ export const dom = {
     pbPaletteBtn:    $('mc-pb-palette-btn'),
     pbPaletteSwatch: $('mc-pb-palette-swatch'),
     pbPalettePop:    $('mc-pb-palette-pop'),
+    pbCols:          $('mc-pb-cols'),
     pbCount:         $('mc-pb-count'),
     pbMoreBtn:       $('mc-pb-more'),
     h1: $('mc-h1'),     h1V: $('mc-h1-val'),

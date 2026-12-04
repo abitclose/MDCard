@@ -17,6 +17,7 @@ import { openImageStyleDialog } from './image-style-dialog.js';
 import { notifyMarkdownChanged } from './toolbar.js';
 import { syncEditorToolbar } from './editor-toolbar.js';
 import { resolveActiveCardIndex } from '../cursor-card-map.js';
+import { applyPreviewGridScale, initPreviewGridObserver } from './preview-layout.js';
 
 export { escHtml };
 
@@ -130,6 +131,7 @@ function ensureCursorSyncBound() {
 export function refresh() {
     ensurePreviewActionsBound();
     ensureCursorSyncBound();
+    initPreviewGridObserver();
     readDomSettings();
     const md = resolveMarkdown(dom.markdown.value);
     const fmt = dom.format.value;
@@ -186,7 +188,7 @@ export function refresh() {
         return `
         <div class="mc__card-wrapper">
             <span class="mc__card-badge">${i + 1}/${total}</span>${cardActionsHtml}
-            ${cardHtml}
+            <div class="mc__card-scale">${cardHtml}</div>
         </div>
     `;
     }).join('');
@@ -196,5 +198,6 @@ export function refresh() {
     dom.exportPng.disabled = false;
     dom.status.textContent = '';
     updatePreviewCardCount(total);
+    applyPreviewGridScale();
     syncActiveCardHighlight({ scroll: document.activeElement === dom.markdown });
 }

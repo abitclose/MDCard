@@ -9,6 +9,21 @@ import {
     pickLayout,
     openDrawer,
 } from './drawer.js';
+import {
+    getPreviewCols,
+    setPreviewCols,
+    applyPreviewGridScale,
+} from './preview-layout.js';
+
+function syncPreviewColsButtons() {
+    if (!dom.pbCols) return;
+    const cols = getPreviewCols();
+    dom.pbCols.querySelectorAll('.mc__pb-col-btn').forEach((btn) => {
+        const active = Number(btn.dataset.cols) === cols;
+        btn.classList.toggle('mc__pb-col-btn--active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+}
 
 export function updatePreviewCardCount(count) {
     if (!dom.pbCount) return;
@@ -63,6 +78,8 @@ export function syncPreviewBar() {
     if (Array.isArray(store.pages)) {
         updatePreviewCardCount(store.pages.length);
     }
+
+    syncPreviewColsButtons();
 }
 
 export function initPreviewBar() {
@@ -94,6 +111,16 @@ export function initPreviewBar() {
             if (dom.pbPaletteWrap && !dom.pbPaletteWrap.contains(e.target)) {
                 dom.pbPalettePop.hidden = true;
             }
+        });
+    }
+
+    if (dom.pbCols) {
+        dom.pbCols.addEventListener('click', (e) => {
+            const btn = e.target.closest('.mc__pb-col-btn');
+            if (!btn) return;
+            setPreviewCols(Number(btn.dataset.cols));
+            syncPreviewColsButtons();
+            applyPreviewGridScale();
         });
     }
 
