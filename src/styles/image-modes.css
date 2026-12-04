@@ -411,12 +411,18 @@
 }
 
 .mc__card--img-sticker-tr .mc__card-img-sticker {
-    top: 16px;
+    top: 14px;
     right: 14px;
+    width: 68px;
+    height: 68px;
+}
+
+.mc__card--img-sticker-tr .mc__card-body > :first-child {
+    padding-right: 68px;
 }
 
 .mc__card--img-sticker-tape .mc__card-img-sticker {
-    top: 16px;
+    bottom: 26px;
     right: 16px;
     width: 104px;
     height: 78px;
@@ -424,7 +430,7 @@
     background: #ffffff;
     border-radius: 2px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
-    transform: rotate(3.5deg);
+    transform: rotate(-3deg);
 }
 
 .mc__card--img-sticker-tape .mc__card-img-sticker img {
