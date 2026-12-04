@@ -151,6 +151,9 @@
   "imageStylePicker": {
     "title": "选择图片样式",
     "switchStyle": "切换图片样式",
+    "previewLabel": "实时预览",
+    "cancel": "取消",
+    "apply": "应用样式",
     "groups": {
       "inline": "行内插图",
       "top": "上图下文",
@@ -168,6 +171,17 @@
       "polaroid-tilt": "微倾相框",
       "polaroid-straight": "端正相框",
       "sticker-br": "右下贴图"
+    },
+    "descriptions": {
+      "inline": "跟随正文自然排布，保留原始阅读流",
+      "top-bleed": "顶部无边距通栏头图，杂志封面感",
+      "top-inset": "顶部留白圆角头图，轻盈呼吸感",
+      "bg-dark": "图片铺满背景 + 深色半透明暗幕",
+      "bg-gradient": "图片铺满背景 + 底部渐变遮罩",
+      "bg-blur": "图片铺满背景 + 柔焦高斯模糊层",
+      "polaroid-tilt": "底部白边相纸框 + 轻微俏皮倾角",
+      "polaroid-straight": "底部白边相纸框，端正陈列",
+      "sticker-br": "右下角悬浮装饰贴纸，不打断正文"
     }
   }
 }

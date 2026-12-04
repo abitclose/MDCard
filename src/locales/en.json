@@ -151,6 +151,9 @@
   "imageStylePicker": {
     "title": "Choose Image Style",
     "switchStyle": "Switch image style",
+    "previewLabel": "Live Preview",
+    "cancel": "Cancel",
+    "apply": "Apply Style",
     "groups": {
       "inline": "Inline",
       "top": "Top Banner",
@@ -168,6 +171,17 @@
       "polaroid-tilt": "Tilted Frame",
       "polaroid-straight": "Straight Frame",
       "sticker-br": "Bottom-Right Sticker"
+    },
+    "descriptions": {
+      "inline": "Flows naturally with body text in reading order",
+      "top-bleed": "Edge-to-edge top banner with a magazine cover feel",
+      "top-inset": "Padded rounded top banner with airy breathing room",
+      "bg-dark": "Full background image with an even dark scrim",
+      "bg-gradient": "Full background image with a bottom gradient fade",
+      "bg-blur": "Full background image with a soft frosted blur",
+      "polaroid-tilt": "White-bordered photo frame with a subtle playful tilt",
+      "polaroid-straight": "White-bordered photo frame aligned cleanly upright",
+      "sticker-br": "Floating corner sticker that keeps text uninterrupted"
     }
   }
 }

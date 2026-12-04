@@ -151,6 +151,9 @@
   "imageStylePicker": {
     "title": "画像スタイルを選択",
     "switchStyle": "画像スタイルを切替",
+    "previewLabel": "ライブプレビュー",
+    "cancel": "キャンセル",
+    "apply": "スタイルを適用",
     "groups": {
       "inline": "インライン",
       "top": "上部バナー",
@@ -168,6 +171,17 @@
       "polaroid-tilt": "傾きフレーム",
       "polaroid-straight": "水平フレーム",
       "sticker-br": "右下ステッカー"
+    },
+    "descriptions": {
+      "inline": "本文の流れに沿って自然に配置",
+      "top-bleed": "余白なしの上部フル幅バナーで雑誌表紙風に",
+      "top-inset": "余白と角丸を持たせた軽やかな上部バナー",
+      "bg-dark": "全面背景画像と均一なダークオーバーレイ",
+      "bg-gradient": "全面背景画像と下部の暗色グラデーション",
+      "bg-blur": "全面背景画像と柔らかなぼかしレイヤー",
+      "polaroid-tilt": "白縁のポラロイド枠にさりげない傾きを演出",
+      "polaroid-straight": "白縁のポラロイド枠を端正に配置",
+      "sticker-br": "本文を遮らない右下の装飾ステッカー"
     }
   }
 }
