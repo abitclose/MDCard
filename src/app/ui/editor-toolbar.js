@@ -5,7 +5,7 @@ import {
     getStyleOptionKey,
     replaceImageStyleInMarkdown,
 } from '../image-syntax-editor.js';
-import { openImageStylePopover } from './image-style-popover.js';
+import { openImageStyleDialog } from './image-style-dialog.js';
 import { notifyMarkdownChanged } from './toolbar.js';
 
 const IMAGE_ICON_SVG =
@@ -213,18 +213,16 @@ registerEditorTool({
         }
         return translate('editorToolbar.imageStyleHint');
     },
-    onAction(ctx, anchorEl, api) {
+    onAction(ctx, _anchorEl, api) {
         if (!ctx.activeImage) return;
-        const activeKey = getStyleOptionKey(
-            ctx.activeImage.effectiveMode,
-            ctx.activeImage.effectiveVariant
-        );
         const targetIndex = ctx.activeImage.index;
 
-        openImageStylePopover({
-            anchorEl,
-            activeKey,
-            onSelect(mode, variant) {
+        openImageStyleDialog({
+            rawMarkdown: dom.markdown.value,
+            imgIndex: targetIndex,
+            initialMode: ctx.activeImage.effectiveMode,
+            initialVariant: ctx.activeImage.effectiveVariant,
+            onApply(mode, variant) {
                 const res = replaceImageStyleInMarkdown(
                     dom.markdown.value,
                     targetIndex,

@@ -1,7 +1,6 @@
 import LAYOUTS from '../templates.js';
 import { applyCardVars } from '../settings.js';
 import { paginateCards } from '../paginator.js';
-import { getCardImageClasses, renderCardImageSlot, getSlotHeight } from '../image-modes.js';
 import { resolveMarkdown } from '../image-upload.js';
 import { dom } from '../dom.js';
 import { store, readDomSettings } from '../store.js';
@@ -13,9 +12,12 @@ import {
     getStyleOptionKey,
     replaceImageStyleInMarkdown,
 } from '../image-syntax-editor.js';
-import { openImageStylePopover } from './image-style-popover.js';
+import { escHtml, countCardImages, renderCardMarkup } from './card-render.js';
+import { openImageStyleDialog } from './image-style-dialog.js';
 import { notifyMarkdownChanged } from './toolbar.js';
 import { syncEditorToolbar } from './editor-toolbar.js';
+
+export { escHtml };
 
 let previewActionsBound = false;
 
@@ -38,10 +40,12 @@ function ensurePreviewActionsBound() {
         const wrapper = btn.closest('.mc__card-wrapper');
         wrapper?.classList.add('mc__card-wrapper--menu-open');
 
-        openImageStylePopover({
-            anchorEl: btn,
-            activeKey: getStyleOptionKey(token.effectiveMode, token.effectiveVariant),
-            onSelect(mode, variant) {
+        openImageStyleDialog({
+            rawMarkdown: dom.markdown.value,
+            imgIndex,
+            initialMode: token.effectiveMode,
+            initialVariant: token.effectiveVariant,
+            onApply(mode, variant) {
                 const res = replaceImageStyleInMarkdown(dom.markdown.value, imgIndex, mode, variant);
                 if (!res) return;
                 dom.markdown.value = res.markdown;
@@ -83,16 +87,7 @@ export function refresh() {
     let imgCursor = 0;
 
     dom.cards.innerHTML = store.pages.map((page, i) => {
-        const imgClasses = getCardImageClasses(page.image, page.cover);
-        const imgSlot = renderCardImageSlot(page.image, escHtml);
-        const slotH = page.image ? getSlotHeight(fmt, page.image.mode) : 0;
-        const styleAttr = slotH > 0 ? ` style="--mc-img-slot-h:${slotH}px"` : '';
-        const bodyHtml = page.html ? `<div class="mc__card-body">${page.html}</div>` : '';
-        const cls = `mc__card mc__card--${fmt} ${familyClass} ${layoutClass}${imgClasses ? ' ' + imgClasses : ''}`;
-
-        const hasSlotImg = Boolean(page.image);
-        const inlineImgCount = ((page.html || '').match(/<img\b/gi) || []).length;
-        const cardImgCount = (hasSlotImg ? 1 : 0) + inlineImgCount;
+        const cardImgCount = countCardImages(page);
         let cardActionsHtml = '';
 
         if (cardImgCount > 0 && imgCursor < scannedImages.length) {
@@ -111,14 +106,17 @@ export function refresh() {
             </div>`;
         }
 
+        const cardHtml = renderCardMarkup(page, {
+            fmt,
+            familyClass,
+            layoutClass,
+            watermark: store.opts.watermark,
+        });
+
         return `
         <div class="mc__card-wrapper">
             <span class="mc__card-badge">${i + 1}/${total}</span>${cardActionsHtml}
-            <div class="${cls}"${styleAttr}>
-                ${imgSlot}
-                ${bodyHtml}
-                ${store.opts.watermark ? `<div class="mc__card-watermark">${escHtml(store.opts.watermark)}</div>` : ''}
-            </div>
+            ${cardHtml}
         </div>
     `;
     }).join('');
@@ -128,8 +126,4 @@ export function refresh() {
     dom.exportPng.disabled = false;
     dom.status.textContent = '';
     updatePreviewCardCount(total);
-}
-
-export function escHtml(s) {
-    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
