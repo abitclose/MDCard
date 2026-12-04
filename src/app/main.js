@@ -32,7 +32,7 @@ function init() {
     const fromHash = loadFromHash();
     const fromLocal = !fromHash && restore();
 
-    document.documentElement.setAttribute('data-appearance', localStorage.getItem('mdcard-appearance') || 'system');
+    document.documentElement.setAttribute('data-appearance', localStorage.getItem('mdcard-appearance') || 'light');
 
     if (!fromHash && !fromLocal) {
         applyPalette(store.paletteIdx);

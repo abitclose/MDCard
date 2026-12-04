@@ -149,11 +149,7 @@ body {
 
 .mc__editor-input:focus {
     outline: none;
-    box-shadow:
-        inset 0 0 0 1.5px var(--mc-accent),
-        0 0 0 4px rgba(27, 167, 132, 0.08),
-        0 0 30px rgba(27, 167, 132, 0.06),
-        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    box-shadow: inset 0 0 0 1px var(--mc-accent-border);
 }
 
 .mc__editor-input::placeholder {

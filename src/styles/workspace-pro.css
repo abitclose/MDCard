@@ -150,7 +150,7 @@
 
 .mc__sidebar-item--active {
     background: var(--mc-accent-soft);
-    border-color: rgba(27, 167, 132, 0.35);
+    border-color: var(--mc-accent-border);
 }
 
 .mc__sidebar-item__body {
@@ -539,7 +539,7 @@
     box-shadow:
         0 0 0 2px var(--mc-accent),
         0 0 0 6px var(--mc-accent-soft),
-        0 0 28px rgba(27, 167, 132, 0.24),
+        0 0 28px var(--mc-accent-glow),
         var(--mc-card-stage-shadow-hover);
 }
 
@@ -743,7 +743,7 @@
 .mc__et-btn--active {
     background: var(--mc-accent-soft);
     color: var(--mc-accent);
-    border-color: rgba(27, 167, 132, 0.32);
+    border-color: var(--mc-accent-border);
 }
 
 @media (hover: hover) {
@@ -835,7 +835,7 @@
 }
 
 .mc__card-wrapper--menu-open .mc__card-action-btn {
-    background: rgba(27, 167, 132, 0.92);
+    background: var(--mc-accent-solid);
     border-color: rgba(255, 255, 255, 0.4);
 }
 
@@ -1007,7 +1007,7 @@
 @media (hover: hover) {
     .mc__img-dialog-opt:hover {
         background: var(--mc-glass-hover);
-        border-color: rgba(27, 167, 132, 0.45);
+        border-color: var(--mc-accent-border);
     }
 }
 
@@ -1059,4 +1059,79 @@
     padding: 12px 18px;
     border-top: 1px solid var(--mc-glass-border);
     flex-shrink: 0;
+}
+
+/* ===========================================================================
+   Style A: Seamless 1px WeChat Desktop Workbench (>= 769px only)
+   Mobile (<= 768px) Bottom Sheet remains completely untouched.
+   =========================================================================== */
+
+@media (min-width: 769px) {
+    .mc__toolbar {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        padding: 8px 16px;
+        padding-top: calc(8px + env(safe-area-inset-top, 0px));
+        min-height: 48px;
+    }
+
+    .mc__workspace {
+        gap: 0;
+        padding: 0;
+        background: var(--mc-bg-deep);
+    }
+
+    .mc__sidebar,
+    .mc__editor,
+    .mc__preview {
+        border-radius: 0;
+        box-shadow: none;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        border: none;
+    }
+
+    .mc__sidebar {
+        background: var(--mc-sidebar-bg);
+        border-right: 1px solid var(--mc-glass-border);
+    }
+
+    .mc__editor {
+        background: var(--mc-editor-bg);
+        border-right: 1px solid var(--mc-glass-border);
+        padding: 0;
+    }
+
+    .mc__editor-toolbar {
+        background: var(--mc-sidebar-bg);
+        border-radius: 0;
+    }
+
+    .mc__editor-toolbar + .mc__editor-input {
+        border-radius: 0;
+    }
+
+    .mc__editor-input {
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .mc__editor-input:focus {
+        box-shadow: none;
+    }
+
+    .mc__preview {
+        padding: 0;
+        gap: 0;
+        background: var(--mc-canvas-bg);
+    }
+
+    .mc__preview-bar {
+        border-radius: 0;
+        border: none;
+        border-bottom: 1px solid var(--mc-glass-border);
+        background: var(--mc-toolbar-bg);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
 }

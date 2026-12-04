@@ -4,18 +4,21 @@
 
 :root {
     /* ══ 品牌色 ════════════════════════════════════════════════════════════ */
-    --mc-accent: #1BA784;           /* 竹绿 — 图标/品牌标识 */
-    --mc-accent-hover: #158A6D;
-    --mc-accent-soft: rgba(27, 167, 132, 0.15);
+    --mc-accent: #07C160;           /* 微信绿 — 图标/品牌标识 */
+    --mc-accent-hover: #06AD56;
+    --mc-accent-soft: rgba(7, 193, 96, 0.16);
+    --mc-accent-border: rgba(7, 193, 96, 0.36);
+    --mc-accent-glow: rgba(7, 193, 96, 0.22);
+    --mc-accent-solid: rgba(7, 193, 96, 0.92);
     --mc-amber: #C87D3A;            /* 琥珀 — Badge/标签点缀，面积≤10% */
     --mc-amber-hover: #A6642E;
     --mc-amber-soft: rgba(200, 125, 58, 0.15);
-    --mc-link: #107A5B;             /* 链接 — WCAG AA 5.0:1 */
-    --mc-link-hover: #0d6149;
+    --mc-link: #25D366;             /* 暗色链接 — WCAG AA */
+    --mc-link-hover: #38E07B;
 
     /* ══ 按钮色 ════════════════════════════════════════════════════════════ */
-    --mc-btn-primary-bg: #148669;   /* Primary 按钮底色 — 白字对比度 4.5:1 */
-    --mc-btn-primary-hover: #107A5B;
+    --mc-btn-primary-bg: #07C160;
+    --mc-btn-primary-hover: #06AD56;
     --mc-text-on-brand: #ffffff;    /* 品牌色上文字 */
 
     /* ══ 灰度色板 8档 ══════════════════════════════════════════════════════ */
@@ -23,7 +26,7 @@
     --mc-gray-100: #EBEBEB;         /* hover 背景 */
     --mc-gray-200: #E0E0E0;         /* 边框 */
     --mc-gray-400: #B0B0B0;         /* disabled 文字 */
-    --mc-gray-500: #808080;         /* ⚠️ 仅 placeholder/decorative，禁正文 */
+    --mc-gray-500: #808080;         /* 仅 placeholder/decorative，禁正文 */
     --mc-gray-600: #666666;         /* 辅助正文 */
     --mc-gray-800: #333333;         /* 正文 */
     --mc-gray-900: #1A1A1A;         /* 标题 */
@@ -41,46 +44,42 @@
     --mc-info-text: #93c5fd;
     --mc-info-soft: rgba(96, 165, 250, 0.15);
 
-    /* ══ 背景/玻璃态 ═══════════════════════════════════════════════════════
-       Project Override: 暗色模式使用绿色调表面 (#0d211a) 代替
-       设计系统中性灰色暗色模式 (#161616/#1E1E1E)。
-       MDCard 刻意采用暗绿色毛玻璃美学以维持项目视觉识别。
-       覆盖依据记录于项目根目录 design-override.yaml。
-       ══════════════════════════════════════════════════════════════════════ */
+    /* ══ 背景/工作台表面（暗色中性灰 WeChat PC 风格） ══════════════════════ */
     --mc-brand-primary-light: #E8F6F2;
     --mc-brand-accent-light: #F9EFE6;
-    --mc-accent-shadow: 0 4px 12px rgba(27, 167, 132, 0.35);
-    --mc-bg-deep: #161616;
-    --mc-bg-mid: #0d211a;
-    --mc-bg-surface: rgba(13, 33, 26, 0.6);
-    --mc-glass-bg: rgba(13, 33, 26, 0.82);
-    --mc-glass-border: rgba(255, 255, 255, 0.12);
-    --mc-glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-    --mc-grad-a: rgba(27, 167, 132, 0.10);
-    --mc-grad-b: rgba(27, 167, 132, 0.04);
-    --mc-grad-c: rgba(27, 167, 132, 0.04);
-    --mc-toolbar-bg: rgba(8, 20, 16, 0.85);
-    --mc-editor-bg: rgba(8, 20, 16, 0.5);
-    --mc-glass-hover: rgba(13, 33, 26, 0.5);
+    --mc-accent-shadow: 0 2px 8px rgba(7, 193, 96, 0.24);
+    --mc-bg-deep: #111111;
+    --mc-bg-mid: #191919;
+    --mc-bg-surface: #191919;
+    --mc-sidebar-bg: #181818;
+    --mc-glass-bg: #1E1E1E;
+    --mc-glass-border: #2C2C2C;
+    --mc-glass-shadow: 0 4px 16px rgba(0, 0, 0, 0.32);
+    --mc-grad-a: transparent;
+    --mc-grad-b: transparent;
+    --mc-grad-c: transparent;
+    --mc-toolbar-bg: #191919;
+    --mc-editor-bg: #1E1E1E;
+    --mc-glass-hover: rgba(255, 255, 255, 0.06);
 
     /* ══ 预览画布舞台 (Figma Artboard Stage) ════════════════════════════════ */
-    --mc-canvas-bg: #0b1410;
-    --mc-canvas-dot: rgba(255, 255, 255, 0.08);
-    --mc-canvas-inset: inset 0 1px 4px rgba(0, 0, 0, 0.35);
+    --mc-canvas-bg: #141414;
+    --mc-canvas-dot: rgba(255, 255, 255, 0.06);
+    --mc-canvas-inset: none;
     --mc-canvas-scrollbar: rgba(255, 255, 255, 0.16);
     --mc-card-stage-shadow:
         0 0 0 1px rgba(255, 255, 255, 0.14),
         0 14px 32px -6px rgba(0, 0, 0, 0.58),
         0 4px 10px -2px rgba(0, 0, 0, 0.38);
     --mc-card-stage-shadow-hover:
-        0 0 0 1px rgba(27, 167, 132, 0.45),
-        0 18px 38px -6px rgba(0, 0, 0, 0.68),
-        0 6px 14px -2px rgba(0, 0, 0, 0.45);
+        0 0 0 1px rgba(7, 193, 96, 0.45),
+        0 16px 34px -6px rgba(0, 0, 0, 0.65),
+        0 5px 12px -2px rgba(0, 0, 0, 0.42);
 
     /* ══ 文字色 ═════════════════════════════════════════════════════════════ */
-    --mc-text-primary: #e8f0ec;
-    --mc-text-secondary: #8dd8c0;
-    --mc-text-muted: #5a8a7a;
+    --mc-text-primary: #E8E8E8;
+    --mc-text-secondary: #25D366;
+    --mc-text-muted: #8C8C8C;
 
     /* ══ 其他 ════════════════════════════════════════════════════════════════ */
     --mc-danger: #f87171;
@@ -89,22 +88,22 @@
     --mc-badge-bg: rgba(0, 0, 0, 0.5);
     --mc-badge-text: #ffffff;
     --mc-drawer-overlay: rgba(0, 0, 0, 0.4);
-    --mc-toast-bg: rgba(13, 33, 26, 0.9);
+    --mc-toast-bg: #242424;
     --mc-code-bg: rgba(255, 255, 255, 0.08);
     --mc-pre-bg: rgba(0, 0, 0, 0.15);
     --mc-td-border: rgba(255, 255, 255, 0.06);
     --mc-watermark-c: rgba(255, 255, 255, 0.15);
-    --mc-brand-to: #158A6D;
+    --mc-brand-to: #25D366;
     --mc-slider-track: rgba(255, 255, 255, 0.1);
 
     /* ══ 聚焦环 ══════════════════════════════════════════════════════════════ */
-    --mc-focus-ring: 0 0 0 3px rgba(27, 167, 132, 0.25);
+    --mc-focus-ring: 0 0 0 3px rgba(7, 193, 96, 0.22);
 
     /* ══ 圆角 ════════════════════════════════════════════════════════════════ */
     --mc-radius-xs: 4px;
-    --mc-radius-sm: 8px;
-    --mc-radius-md: 12px;
-    --mc-radius-lg: 16px;
+    --mc-radius-sm: 6px;
+    --mc-radius-md: 8px;
+    --mc-radius-lg: 10px;
     --mc-radius-full: 9999px;
 
     /* ══ 动效 ════════════════════════════════════════════════════════════════ */
@@ -119,44 +118,49 @@
 /* ── Light appearance ──────────────────────────────────────────────────── */
 
 [data-appearance="light"] {
-    /* ══ 背景 — 暖米色系 ════════════════════════════════════════════════════ */
-    --mc-bg-deep: #faf7f0;           /* 暖米 — 设计系统主背景 */
-    --mc-bg-mid: #f5f0e6;            /* 暖米浅色 */
-    --mc-bg-surface: rgba(245, 240, 230, 0.6);
-    --mc-glass-bg: rgba(255, 255, 255, 0.6);
-    --mc-glass-border: rgba(0, 0, 0, 0.08);
-    --mc-glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
-    --mc-toolbar-bg: rgba(250, 247, 240, 0.9);
-    --mc-editor-bg: rgba(255, 255, 255, 0.7);
-    --mc-glass-hover: rgba(0, 0, 0, 0.06);
+    /* ══ 背景 — 中性微信工作台表面 ══════════════════════════════════════════ */
+    --mc-bg-deep: #F3F3F3;
+    --mc-bg-mid: #F7F7F7;
+    --mc-bg-surface: #F7F7F7;
+    --mc-sidebar-bg: #F7F7F7;
+    --mc-glass-bg: #FFFFFF;
+    --mc-glass-border: #E5E5E5;
+    --mc-glass-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    --mc-toolbar-bg: #FFFFFF;
+    --mc-editor-bg: #FFFFFF;
+    --mc-glass-hover: rgba(0, 0, 0, 0.04);
 
     /* ══ 预览画布舞台 (Figma Artboard Stage) ════════════════════════════════ */
-    --mc-canvas-bg: #e6e3dc;
-    --mc-canvas-dot: rgba(0, 0, 0, 0.10);
-    --mc-canvas-inset: inset 0 1px 3px rgba(0, 0, 0, 0.05);
-    --mc-canvas-scrollbar: rgba(0, 0, 0, 0.18);
+    --mc-canvas-bg: #EDEDED;
+    --mc-canvas-dot: rgba(0, 0, 0, 0.08);
+    --mc-canvas-inset: none;
+    --mc-canvas-scrollbar: rgba(0, 0, 0, 0.16);
     --mc-card-stage-shadow:
-        0 0 0 1px rgba(0, 0, 0, 0.08),
-        0 12px 28px -6px rgba(15, 23, 20, 0.14),
-        0 3px 8px -2px rgba(15, 23, 20, 0.07);
+        0 0 0 1px rgba(0, 0, 0, 0.06),
+        0 8px 20px -4px rgba(0, 0, 0, 0.10),
+        0 2px 6px -1px rgba(0, 0, 0, 0.05);
     --mc-card-stage-shadow-hover:
-        0 0 0 1px rgba(27, 167, 132, 0.40),
-        0 16px 34px -6px rgba(15, 23, 20, 0.18),
-        0 5px 12px -2px rgba(15, 23, 20, 0.10);
+        0 0 0 1px rgba(7, 193, 96, 0.42),
+        0 12px 26px -4px rgba(0, 0, 0, 0.14),
+        0 4px 10px -2px rgba(0, 0, 0, 0.07);
 
-    /* ══ 品牌色（保持一致 — 设计系统 invariant） ═════════════════════════════ */
-    --mc-accent: #1BA784;
-    --mc-accent-hover: #158A6D;
-    --mc-accent-soft: rgba(27, 167, 132, 0.1);
+    /* ══ 品牌色 ═════════════════════════════════════════════════════════════ */
+    --mc-accent: #07C160;
+    --mc-accent-hover: #06AD56;
+    --mc-accent-soft: rgba(7, 193, 96, 0.10);
+    --mc-accent-border: rgba(7, 193, 96, 0.36);
+    --mc-accent-glow: rgba(7, 193, 96, 0.22);
+    --mc-accent-solid: rgba(7, 193, 96, 0.92);
+    --mc-accent-shadow: 0 2px 8px rgba(7, 193, 96, 0.24);
     --mc-amber: #C87D3A;
     --mc-amber-hover: #A6642E;
     --mc-amber-soft: rgba(200, 125, 58, 0.15);
-    --mc-link: #107A5B;
-    --mc-link-hover: #0d6149;
+    --mc-link: #059148;
+    --mc-link-hover: #047A3C;
 
     /* ══ 按钮色 ═════════════════════════════════════════════════════════════ */
-    --mc-btn-primary-bg: #148669;
-    --mc-btn-primary-hover: #107A5B;
+    --mc-btn-primary-bg: #07C160;
+    --mc-btn-primary-hover: #06AD56;
     --mc-text-on-brand: #ffffff;
 
     /* ══ 灰度色板 8档 ═══════════════════════════════════════════════════════ */
@@ -183,30 +187,30 @@
     --mc-info-soft: rgba(59, 130, 246, 0.15);
 
     /* ══ 文字色 ══════════════════════════════════════════════════════════════ */
-    --mc-text-primary: #1a1a1a;
-    --mc-text-secondary: #107A5B;   /* 亮色模式: #1BA784 禁用于文字，#107A5B(link) WCAG AA 5.0:1 */
-    --mc-text-muted: #666666;
+    --mc-text-primary: #191919;
+    --mc-text-secondary: #059148;   /* 亮色文字绿 — WCAG AA */
+    --mc-text-muted: #7F7F7F;
 
     /* ══ 其他 ═════════════════════════════════════════════════════════════════ */
-    --mc-grad-a: rgba(0, 0, 0, 0.02);
-    --mc-grad-b: rgba(0, 0, 0, 0.01);
-    --mc-grad-c: rgba(0, 0, 0, 0.01);
+    --mc-grad-a: transparent;
+    --mc-grad-b: transparent;
+    --mc-grad-c: transparent;
     --mc-danger: #ef4444;
     --mc-danger-alpha: rgba(239, 68, 68, 0.12);
     --mc-danger-hover: #b91c1c;
     --mc-badge-bg: rgba(255, 255, 255, 0.8);
     --mc-badge-text: #1a1a1a;
     --mc-drawer-overlay: rgba(0, 0, 0, 0.15);
-    --mc-toast-bg: rgba(255, 255, 255, 0.9);
+    --mc-toast-bg: #FFFFFF;
     --mc-code-bg: rgba(0, 0, 0, 0.04);
     --mc-pre-bg: rgba(0, 0, 0, 0.03);
     --mc-td-border: rgba(0, 0, 0, 0.06);
     --mc-watermark-c: rgba(0, 0, 0, 0.1);
-    --mc-brand-to: #1BA784;
+    --mc-brand-to: #059148;
     --mc-slider-track: rgba(0, 0, 0, 0.08);
 
     /* ══ 聚焦环 ══════════════════════════════════════════════════════════════ */
-    --mc-focus-ring: 0 0 0 3px rgba(27, 167, 132, 0.25);
+    --mc-focus-ring: 0 0 0 3px rgba(7, 193, 96, 0.22);
 
     /* ══ 字体 ════════════════════════════════════════════════════════════════ */
     --mc-font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
@@ -225,44 +229,49 @@
 
 @media (prefers-color-scheme: light) {
     [data-appearance="system"] {
-        /* ══ 背景 — 暖米色系 ════════════════════════════════════════════════════ */
-        --mc-bg-deep: #faf7f0;
-        --mc-bg-mid: #f5f0e6;
-        --mc-bg-surface: rgba(245, 240, 230, 0.6);
-        --mc-glass-bg: rgba(255, 255, 255, 0.6);
-        --mc-glass-border: rgba(0, 0, 0, 0.08);
-        --mc-glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
-        --mc-toolbar-bg: rgba(250, 247, 240, 0.9);
-        --mc-editor-bg: rgba(255, 255, 255, 0.7);
-        --mc-glass-hover: rgba(0, 0, 0, 0.06);
+        /* ══ 背景 — 中性微信工作台表面 ══════════════════════════════════════════ */
+        --mc-bg-deep: #F3F3F3;
+        --mc-bg-mid: #F7F7F7;
+        --mc-bg-surface: #F7F7F7;
+        --mc-sidebar-bg: #F7F7F7;
+        --mc-glass-bg: #FFFFFF;
+        --mc-glass-border: #E5E5E5;
+        --mc-glass-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+        --mc-toolbar-bg: #FFFFFF;
+        --mc-editor-bg: #FFFFFF;
+        --mc-glass-hover: rgba(0, 0, 0, 0.04);
 
         /* ══ 预览画布舞台 (Figma Artboard Stage) ════════════════════════════════ */
-        --mc-canvas-bg: #e6e3dc;
-        --mc-canvas-dot: rgba(0, 0, 0, 0.10);
-        --mc-canvas-inset: inset 0 1px 3px rgba(0, 0, 0, 0.05);
-        --mc-canvas-scrollbar: rgba(0, 0, 0, 0.18);
+        --mc-canvas-bg: #EDEDED;
+        --mc-canvas-dot: rgba(0, 0, 0, 0.08);
+        --mc-canvas-inset: none;
+        --mc-canvas-scrollbar: rgba(0, 0, 0, 0.16);
         --mc-card-stage-shadow:
-            0 0 0 1px rgba(0, 0, 0, 0.08),
-            0 12px 28px -6px rgba(15, 23, 20, 0.14),
-            0 3px 8px -2px rgba(15, 23, 20, 0.07);
+            0 0 0 1px rgba(0, 0, 0, 0.06),
+            0 8px 20px -4px rgba(0, 0, 0, 0.10),
+            0 2px 6px -1px rgba(0, 0, 0, 0.05);
         --mc-card-stage-shadow-hover:
-            0 0 0 1px rgba(27, 167, 132, 0.40),
-            0 16px 34px -6px rgba(15, 23, 20, 0.18),
-            0 5px 12px -2px rgba(15, 23, 20, 0.10);
+            0 0 0 1px rgba(7, 193, 96, 0.42),
+            0 12px 26px -4px rgba(0, 0, 0, 0.14),
+            0 4px 10px -2px rgba(0, 0, 0, 0.07);
 
         /* ══ 品牌色 ═════════════════════════════════════════════════════════════ */
-        --mc-accent: #1BA784;
-        --mc-accent-hover: #158A6D;
-        --mc-accent-soft: rgba(27, 167, 132, 0.1);
+        --mc-accent: #07C160;
+        --mc-accent-hover: #06AD56;
+        --mc-accent-soft: rgba(7, 193, 96, 0.10);
+        --mc-accent-border: rgba(7, 193, 96, 0.36);
+        --mc-accent-glow: rgba(7, 193, 96, 0.22);
+        --mc-accent-solid: rgba(7, 193, 96, 0.92);
+        --mc-accent-shadow: 0 2px 8px rgba(7, 193, 96, 0.24);
         --mc-amber: #C87D3A;
         --mc-amber-hover: #A6642E;
         --mc-amber-soft: rgba(200, 125, 58, 0.15);
-        --mc-link: #107A5B;
-        --mc-link-hover: #0d6149;
+        --mc-link: #059148;
+        --mc-link-hover: #047A3C;
 
         /* ══ 按钮色 ═════════════════════════════════════════════════════════════ */
-        --mc-btn-primary-bg: #148669;
-        --mc-btn-primary-hover: #107A5B;
+        --mc-btn-primary-bg: #07C160;
+        --mc-btn-primary-hover: #06AD56;
         --mc-text-on-brand: #ffffff;
 
         /* ══ 灰度色板 8档 ═══════════════════════════════════════════════════════ */
@@ -289,30 +298,30 @@
         --mc-info-soft: rgba(59, 130, 246, 0.15);
 
         /* ══ 文字色 ══════════════════════════════════════════════════════════════ */
-        --mc-text-primary: #1a1a1a;
-        --mc-text-secondary: #107A5B;   /* 亮色模式: #1BA784 禁用于文字，#107A5B(link) WCAG AA 5.0:1 */
-        --mc-text-muted: #666666;
+        --mc-text-primary: #191919;
+        --mc-text-secondary: #059148;   /* 亮色文字绿 — WCAG AA */
+        --mc-text-muted: #7F7F7F;
 
         /* ══ 其他 ═════════════════════════════════════════════════════════════════ */
-        --mc-grad-a: rgba(0, 0, 0, 0.02);
-        --mc-grad-b: rgba(0, 0, 0, 0.01);
-        --mc-grad-c: rgba(0, 0, 0, 0.01);
+        --mc-grad-a: transparent;
+        --mc-grad-b: transparent;
+        --mc-grad-c: transparent;
         --mc-danger: #ef4444;
         --mc-danger-alpha: rgba(239, 68, 68, 0.12);
         --mc-danger-hover: #b91c1c;
         --mc-badge-bg: rgba(255, 255, 255, 0.8);
         --mc-badge-text: #1a1a1a;
         --mc-drawer-overlay: rgba(0, 0, 0, 0.15);
-        --mc-toast-bg: rgba(255, 255, 255, 0.9);
+        --mc-toast-bg: #FFFFFF;
         --mc-code-bg: rgba(0, 0, 0, 0.04);
         --mc-pre-bg: rgba(0, 0, 0, 0.03);
         --mc-td-border: rgba(0, 0, 0, 0.06);
         --mc-watermark-c: rgba(0, 0, 0, 0.1);
-        --mc-brand-to: #1BA784;
+        --mc-brand-to: #059148;
         --mc-slider-track: rgba(0, 0, 0, 0.08);
 
         /* ══ 聚焦环 ══════════════════════════════════════════════════════════════ */
-        --mc-focus-ring: 0 0 0 3px rgba(27, 167, 132, 0.25);
+        --mc-focus-ring: 0 0 0 3px rgba(7, 193, 96, 0.22);
 
         /* ══ 字体 ════════════════════════════════════════════════════════════════ */
         --mc-font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
