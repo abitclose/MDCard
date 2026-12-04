@@ -1,4 +1,5 @@
 import { t } from './i18n.js';
+import { stripFrontmatter } from './frontmatter.js';
 
 const DB_NAME = 'MDCardDraft';
 const DB_VERSION = 1;
@@ -28,10 +29,13 @@ function openDB() {
 
 export function generateTitle(md) {
     if (!md) return null;
-    const headingMatch = md.match(/^(?:>\s*)?#\s+(.+)/m);
+    const { body } = stripFrontmatter(md);
+    if (!body.trim()) return null;
+
+    const headingMatch = body.match(/^(?:>\s*)?#\s+(.+)/m);
     if (headingMatch) return headingMatch[1].trim().slice(0, 60);
 
-    const lines = md
+    const lines = body
         .trim()
         .split('\n')
         .map((line) => line.trim())

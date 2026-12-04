@@ -3,6 +3,7 @@
  * All SVGs are strictly pure ASCII so btoa() encoding is deterministic
  * and compatible with dom-to-image-more export.
  */
+import { stripFrontmatter } from './frontmatter.js';
 
 function svgToDataUrl(svg) {
     return `data:image/svg+xml;base64,${btoa(svg.trim())}`;
@@ -190,7 +191,7 @@ export function getDemoMarkdown(t) {
  * @returns {boolean}
  */
 export function isKnownDemoMarkdown(value) {
-    const trimmed = (value || '').trim();
+    const trimmed = stripFrontmatter(value || '').body.trim();
     return Boolean(trimmed) && knownDemoMarkdowns.has(trimmed);
 }
 

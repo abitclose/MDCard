@@ -1,10 +1,11 @@
 import { findImageAtCursor } from './image-syntax-editor.js';
 import { countCardImages } from './ui/card-render.js';
+import { stripFrontmatter } from './frontmatter.js';
 
 /**
  * Split raw Markdown into non-empty `===` sections while tracking exact UTF-16
  * character offsets (LF & CRLF safe). Mirrors `paginator.js`'s
- * `raw.split(/^===$/m).map(t => t.trim()).filter(Boolean)` 1:1.
+ * `body.split(/^===$/m).map(t => t.trim()).filter(Boolean)` 1:1.
  *
  * @param {string} md - Raw Markdown source
  * @returns {Array<{ sectionIndex: number, start: number, end: number, rawStart: number, rawEnd: number, text: string }>}
@@ -12,10 +13,11 @@ import { countCardImages } from './ui/card-render.js';
 export function splitMarkdownSectionsWithRanges(md) {
   if (typeof md !== 'string' || !md) return [];
 
+  const { bodyStart } = stripFrontmatter(md);
   const len = md.length;
   const rawChunks = [];
-  let pos = 0;
-  let chunkStart = 0;
+  let pos = bodyStart;
+  let chunkStart = bodyStart;
 
   while (pos <= len) {
     let lineEnd = pos;
@@ -82,7 +84,12 @@ export function splitMarkdownSectionsWithRanges(md) {
  * @returns {number} 0-based page index, or -1 if input/pages are empty
  */
 export function resolveActiveCardIndex(md, cursorPos, pages) {
-  if (typeof md !== 'string' || !md.trim() || !Array.isArray(pages) || pages.length === 0) {
+  if (
+    typeof md !== 'string' ||
+    !stripFrontmatter(md).body.trim() ||
+    !Array.isArray(pages) ||
+    pages.length === 0
+  ) {
     return -1;
   }
 

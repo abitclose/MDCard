@@ -310,4 +310,94 @@ describe('cursor-card-map', () => {
       }
     });
   });
+
+  describe('frontmatter offset awareness', () => {
+    it('snaps cursor inside Frontmatter to card 0 and maps sections 0/1/2 with exact UTF-16 offsets (LF)', () => {
+      const md = [
+        '---',
+        'format: 9:16',
+        'template: swiss-minimal',
+        'theme: bamboo',
+        '---',
+        '',
+        '# Section 0',
+        '',
+        'Alpha',
+        '',
+        '===',
+        '',
+        '# Section 1',
+        '',
+        'Beta',
+        '',
+        '===',
+        '',
+        '# Section 2',
+        '',
+        'Gamma',
+      ].join('\n');
+
+      const sections = splitMarkdownSectionsWithRanges(md);
+      expect(sections).toHaveLength(3);
+      expect(sections.map((s) => s.text)).toEqual([
+        '# Section 0\n\nAlpha',
+        '# Section 1\n\nBeta',
+        '# Section 2\n\nGamma',
+      ]);
+      expect(md.slice(sections[0].start, sections[0].end)).toBe('# Section 0\n\nAlpha');
+      expect(md.slice(sections[1].start, sections[1].end)).toBe('# Section 1\n\nBeta');
+      expect(md.slice(sections[2].start, sections[2].end)).toBe('# Section 2\n\nGamma');
+
+      const cards = paginateCards(md, 'story', createMockSettings());
+      expect(cards).toHaveLength(3);
+
+      // Cursor anywhere inside Frontmatter snaps to card 0
+      expect(resolveActiveCardIndex(md, 0, cards)).toBe(0);
+      expect(resolveActiveCardIndex(md, md.indexOf('format: 9:16'), cards)).toBe(0);
+      expect(resolveActiveCardIndex(md, md.indexOf('theme: bamboo'), cards)).toBe(0);
+
+      // Cursor in sections 0, 1, 2 maps to cards 0, 1, 2
+      expect(resolveActiveCardIndex(md, md.indexOf('Alpha'), cards)).toBe(0);
+      expect(resolveActiveCardIndex(md, md.indexOf('Beta'), cards)).toBe(1);
+      expect(resolveActiveCardIndex(md, md.indexOf('Gamma'), cards)).toBe(2);
+    });
+
+    it('maps sections accurately after Frontmatter with CRLF line endings', () => {
+      const md = [
+        '---',
+        'format: 3:4',
+        'template: editorial-default',
+        'theme: newsprint',
+        '---',
+        '',
+        '# One',
+        '',
+        '===',
+        '',
+        '# Two',
+      ].join('\r\n');
+
+      const sections = splitMarkdownSectionsWithRanges(md);
+      expect(sections).toHaveLength(2);
+      expect(md.slice(sections[0].start, sections[0].end)).toBe('# One');
+      expect(md.slice(sections[1].start, sections[1].end)).toBe('# Two');
+
+      const pages = [
+        { html: '<h1>One</h1>', image: null, cover: false, sectionIndex: 0 },
+        { html: '<h1>Two</h1>', image: null, cover: false, sectionIndex: 1 },
+      ];
+
+      expect(resolveActiveCardIndex(md, md.indexOf('format: 3:4'), pages)).toBe(0);
+      expect(resolveActiveCardIndex(md, md.indexOf('# One'), pages)).toBe(0);
+      expect(resolveActiveCardIndex(md, md.indexOf('# Two'), pages)).toBe(1);
+    });
+
+    it('returns empty sections and -1 active card for Frontmatter-only document with no body', () => {
+      const md = '---\nformat: 3:4\ntemplate: editorial-default\ntheme: newsprint\n---\n\n';
+      const mockPages = [{ html: '<p>Dummy</p>', image: null, cover: false, sectionIndex: 0 }];
+
+      expect(splitMarkdownSectionsWithRanges(md)).toEqual([]);
+      expect(resolveActiveCardIndex(md, 10, mockPages)).toBe(-1);
+    });
+  });
 });

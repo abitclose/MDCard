@@ -1,6 +1,7 @@
 import { normalizeFormat } from './config.js';
 import { applyCardVars, availableHeight } from './settings.js';
 import { splitSectionByCardImage, getSlotHeight } from './image-modes.js';
+import { stripFrontmatter } from './frontmatter.js';
 
 const UNSPLITTABLE_TAGS = new Set(['H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'HR']);
 
@@ -15,10 +16,11 @@ const UNSPLITTABLE_TAGS = new Set(['H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'HR']);
  * @returns {Array<{ html: string, image: { src: string, alt: string, caption: string, mode: string, variant: string } | null, cover: boolean, sectionIndex: number }>}
  */
 export function paginateCards(raw, fmt, s, onWarn, tplClass) {
-    if (!raw.trim()) return [];
+    const { body } = stripFrontmatter(raw || '');
+    if (!body.trim()) return [];
 
     const safeFmt = normalizeFormat(fmt);
-    const sections = raw.split(/^===$/m).map(t => t.trim()).filter(Boolean);
+    const sections = body.split(/^===$/m).map(t => t.trim()).filter(Boolean);
     const cards = [];
 
     const probe = document.createElement('div');
