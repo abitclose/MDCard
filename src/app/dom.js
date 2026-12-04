@@ -25,6 +25,8 @@ export const dom = {
     langDropdown: $('mc-lang-dropdown'),
     demoBtn:         $('mc-demo'),
     draftsBtn:       $('mc-drafts'),
+    workbenchBtn:    $('mc-workbench-btn'),
+    rail:            $('mc-rail'),
     workspace:       $('mc-workspace'),
     sidebar:         $('mc-sidebar'),
     sidebarList:     $('mc-sidebar-list'),

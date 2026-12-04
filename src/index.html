@@ -30,8 +30,8 @@
                         <path d="M 276,750 Q 276,318 296,290 Q 492,544 512,556 Q 532,544 728,290 Q 748,318 748,750" stroke="url(#mcBrandGrad)" stroke-width="100" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
                         <defs>
                             <linearGradient id="mcBrandGrad" x1="0" y1="0" x2="1024" y2="1024">
-                                <stop stop-color="#1BA784"/>
-                                <stop offset="1" stop-color="#6ee7c7"/>
+                                <stop stop-color="#07C160"/>
+                                <stop offset="1" stop-color="#25D366"/>
                             </linearGradient>
                         </defs>
                     </svg>
@@ -56,6 +56,9 @@
                 <button class="mc__btn mc__btn--primary" id="mc-export-png" disabled>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"/><polyline points="13 2 13 9 20 9"/><polyline points="12 18 12 12"/><polyline points="9 15 12 18 15 15"/></svg>
                     导出
+                </button>
+                <button type="button" class="mc__btn mc__btn--ghost mc__workbench-btn" id="mc-workbench-btn" data-i18n-title="workbench.toggle" aria-pressed="false">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="8" y1="3" x2="8" y2="21"/></svg>
                 </button>
                 <div class="mc__lang" id="mc-lang-area">
                     <button class="mc__btn mc__lang-btn" id="mc-lang-btn">
@@ -112,6 +115,27 @@
         </header>
 
         <main class="mc__workspace" id="mc-workspace">
+            <nav class="mc__rail" id="mc-rail" aria-label="Workspace Navigation">
+                <div class="mc__rail-top">
+                    <button type="button" class="mc__rail-btn mc__rail-btn--drafts" data-rail-action="drafts" data-i18n-title="draft.list">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    </button>
+                    <button type="button" class="mc__rail-btn" data-rail-action="new-draft" data-i18n-title="draft.new">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                    </button>
+                    <button type="button" class="mc__rail-btn" data-rail-action="demo" data-i18n-title="demoCards.tooltip">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                    </button>
+                    <button type="button" class="mc__rail-btn" data-rail-action="style" data-i18n-title="toolbar.style">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+                    </button>
+                </div>
+                <div class="mc__rail-bottom">
+                    <button type="button" class="mc__rail-btn" data-rail-action="toggle-workbench" data-i18n-title="workbench.toggle">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="8" y1="3" x2="8" y2="21"/></svg>
+                    </button>
+                </div>
+            </nav>
             <aside class="mc__sidebar mc__glass" id="mc-sidebar">
                 <div class="mc__sidebar-header">
                     <span class="mc__sidebar-title" data-i18n="draft.panelTitle">草稿列表</span>

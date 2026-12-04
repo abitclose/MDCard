@@ -7,6 +7,7 @@ import { refresh } from './ui/preview.js';
 import { bindEvents } from './ui/toolbar.js';
 import { initSheet } from './ui/sheet.js';
 import { initDraftSidebar, refreshDraftSidebar } from './ui/drafts-panel.js';
+import { initWorkbenchStyle } from './ui/workbench.js';
 import { initPreviewBar, syncPreviewBar } from './ui/preview-bar.js';
 import { initEditorToolbar, refreshEditorToolbarLabels, syncEditorToolbar } from './ui/editor-toolbar.js';
 import { syncUiFromFrontmatter, syncFrontmatterFromUi } from './ui/frontmatter-sync.js';
@@ -144,6 +145,7 @@ function init() {
     initEditorToolbar();
     initPreviewBar();
     initDraftSidebar();
+    initWorkbenchStyle();
     initSheet();
 }
 
