@@ -66,7 +66,7 @@ function renderOptionsHtml(activeKey) {
                               watermark: '',
                           })
                         : '';
-                    return `<button type="button" class="mc__img-dialog-opt${activeCls}" data-mode="${escHtml(opt.mode)}" data-variant="${escHtml(opt.variant)}" data-key="${escHtml(opt.key)}" title="${desc}" aria-pressed="${isActive ? 'true' : 'false'}"><span class="mc__img-dialog-thumb-stage" aria-hidden="true"><span class="mc__img-dialog-thumb-box" style="width:${thumbW}px;height:${thumbH}px" data-scale="${thumbScale}">${thumbCardHtml}</span></span><span class="mc__img-dialog-opt-footer"><span class="mc__img-dialog-opt-name">${name}</span><span class="mc__img-dialog-opt-check" aria-hidden="true">${CHECK_SVG}</span></span></button>`;
+                    return `<button type="button" class="mc__img-dialog-opt${activeCls}" style="width:${thumbW}px;height:${thumbH}px" data-scale="${thumbScale}" data-mode="${escHtml(opt.mode)}" data-variant="${escHtml(opt.variant)}" data-key="${escHtml(opt.key)}" title="${name} - ${desc}" aria-pressed="${isActive ? 'true' : 'false'}">${thumbCardHtml}<span class="mc__img-dialog-opt-label">${name}</span><span class="mc__img-dialog-opt-check" aria-hidden="true">${CHECK_SVG}</span></button>`;
                 })
                 .join('');
 
@@ -339,9 +339,9 @@ export function openImageStyleDialog({
 
     const el = ensureOverlayEl();
     el.innerHTML = renderDialogMarkup(initialKey);
-    el.querySelectorAll('.mc__img-dialog-thumb-box').forEach((box) => {
-        const scale = Number(box.dataset.scale) || 0.32;
-        const cardEl = box.querySelector('.mc__card');
+    el.querySelectorAll('.mc__img-dialog-opt').forEach((optEl) => {
+        const scale = Number(optEl.dataset.scale) || 0.32;
+        const cardEl = optEl.querySelector('.mc__card');
         if (cardEl) {
             applyCardVars(cardEl, store.opts);
             cardEl.style.transform = `scale(${scale})`;
